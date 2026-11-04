@@ -633,6 +633,7 @@ export default function App() {
             data-node-id="348:1255"
             ref={keyboardShellRef}
           >
+            <div aria-hidden className="keyboard-cast-shadow" />
             <div
               className="-translate-x-1/2 -translate-y-1/2 absolute h-[613.564px] left-[calc(50%+0.39px)] top-[calc(50%+0.41px)] w-[1497.229px]"
               data-node-id="348:1256"
@@ -1235,7 +1236,6 @@ export default function App() {
                 </a>
               </p>
               <p className="bsod-code">Stop code: SHIFT_THE_EXPECTED</p>
-              <p className="bsod-sign">Kurt Deduyo &middot; Art Director</p>
             </div>
           </div>
         </div>
@@ -4015,7 +4015,7 @@ export default function App() {
             Kurt Deduyo <span>Art Director</span>
           </p>
           <h2>
-            A <em>shift</em> could start here.
+            <em>Shift</em> the expected.
           </h2>
           <button
             aria-expanded={contactRevealed}

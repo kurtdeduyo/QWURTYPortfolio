@@ -106,16 +106,33 @@
   height: 100%;
   pointer-events: none;
   transform-origin: center;
-  transform-style: preserve-3d;
+  /* Flat keeps the base plate and keys composited as one layer, so the
+     coplanar back layer can't z-fight or tear while the keyboard tilts. */
+  transform-style: flat;
+  backface-visibility: hidden;
   will-change: transform;
 }
 
-/* Shadow drifts opposite the tilt so the keyboard reads as floating. */
+/* The base plate stays locked to the keys. */
 [data-node-id='348:1256'] {
-  filter: drop-shadow(0 38px 48px rgb(0 0 0 / 16%));
   opacity: var(--body-opacity);
-  transform: translate3d(var(--shadow-x, 0px), var(--shadow-y, 0px), 0)
-    scale(var(--shadow-blur, 1));
+}
+
+/* A separate soft cast shadow drifts opposite the tilt so the keyboard
+   reads as floating, without dragging the base plate out of alignment. */
+.keyboard-cast-shadow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1380px;
+  height: 540px;
+  border-radius: 48px;
+  background: rgb(0 0 0 / 20%);
+  filter: blur(42px);
+  opacity: var(--body-opacity);
+  transform: translate(-50%, -50%)
+    translate3d(var(--shadow-x, 0px), calc(44px + var(--shadow-y, 0px)), 0);
+  pointer-events: none;
 }
 
 [data-node-id='348:1260'] {
@@ -733,7 +750,11 @@
 
 .face {
   grid-area: 1 / 1;
-  transition: opacity 120ms steps(1);
+  transform-origin: 30% 60%;
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease,
+    filter 260ms ease;
 }
 
 .face-wink,
@@ -741,8 +762,37 @@
   opacity: 0;
 }
 
+.is-complete .face-smile {
+  transform: scale(0.7) rotate(-14deg);
+  filter: blur(6px);
+}
+
 .is-complete .face-wink {
   opacity: 1;
+  animation: face-wink-pop 900ms cubic-bezier(0.2, 0.9, 0.25, 1.25) both;
+}
+
+/* The wink lands with a squash, overshoot and a little head tilt. */
+@keyframes face-wink-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.5) rotate(10deg);
+    filter: blur(8px);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(0.88, 1.1) rotate(-6deg);
+    filter: blur(0);
+  }
+  55% {
+    transform: scale(1.08, 0.94) rotate(4deg);
+  }
+  75% {
+    transform: scale(0.98) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 .bsod-lead {
@@ -779,7 +829,7 @@
 
 .bsod-footer {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   gap: clamp(20px, 2.4vw, 38px);
 }
 
@@ -818,15 +868,6 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-}
-
-.bsod-info .bsod-sign {
-  margin-top: 26px;
-  font-family: 'Inter:Regular', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.72;
 }
 
 /* ───────────────────────── WORKS ───────────────────────── */
@@ -1066,41 +1107,65 @@
 }
 
 .contact-copy .enter-key {
+  --press: 0px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: min(100%, 520px);
   height: 66px;
-  padding: 0 22px;
-  border-radius: 10px;
+  padding: 0 14px 0 24px;
+  border-radius: 14px;
   color: #fff;
-  background: var(--orange);
+  background: linear-gradient(180deg, #ff7a35 0%, var(--orange) 55%, #f25708 100%);
+  /* Stacked: keycap skirt, contact shadow, ambient shadow, rim + highlight. */
   box-shadow:
-    0 8px 4px rgb(160 50 0 / 26%),
-    inset 0 3px 0 rgb(255 255 255 / 25%);
+    0 calc(7px - var(--press)) 0 #c84300,
+    0 calc(9px - var(--press)) 2px rgb(110 30 0 / 35%),
+    0 calc(22px - var(--press) * 2) calc(28px - var(--press) * 2) -8px
+      rgb(200 60 0 / 45%),
+    inset 0 2px 0 rgb(255 255 255 / 38%),
+    inset 0 -3px 6px rgb(150 40 0 / 22%),
+    inset 0 0 0 1px rgb(255 255 255 / 10%);
   font-family: 'Inter:Regular', sans-serif;
   font-size: 13px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 0 rgb(150 40 0 / 35%);
+  transform: translateY(var(--press));
   transition:
-    transform 160ms ease,
-    box-shadow 160ms ease;
+    transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 140ms ease;
 }
 
 .contact-copy .enter-key span:last-child {
-  font-size: 28px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgb(0 0 0 / 10%);
+  box-shadow:
+    inset 0 2px 3px rgb(120 30 0 / 30%),
+    0 1px 0 rgb(255 255 255 / 28%);
+  font-size: 24px;
   line-height: 1;
 }
 
 .contact-copy .enter-key:hover {
-  transform: translateY(-3px);
+  --press: -2px;
+  filter: brightness(1.04);
+}
+
+.contact-copy .enter-key:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 6px;
 }
 
 .contact-copy .enter-key:active {
-  box-shadow:
-    0 2px 2px rgb(160 50 0 / 25%),
-    inset 0 2px 3px rgb(0 0 0 / 12%);
-  transform: translateY(5px);
+  --press: 6px;
+  filter: brightness(0.97);
+  transition-duration: 60ms;
 }
 
 .contact-links {
@@ -1222,6 +1287,7 @@
 
   .bsod-footer {
     flex-direction: column;
+    align-items: flex-start;
   }
 
   .project-section > [data-name='Spine'] {
