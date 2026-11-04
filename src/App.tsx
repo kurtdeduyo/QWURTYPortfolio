@@ -15,7 +15,7 @@ import {
   setSoundEnabled,
 } from "./keySound"
 
-const assetPathPrefix = "/assets"
+const assetPathPrefix = `${import.meta.env.BASE_URL}assets`
 const imgGroup1171275355 = `${assetPathPrefix}/f55b5.png`
 const imgNoise = `${assetPathPrefix}/45901.png`
 const imgGroup1171275350 = `${assetPathPrefix}/b5033.png`
@@ -41,7 +41,7 @@ const imgFrame1597880621 = `${assetPathPrefix}/f78e1.png`
 const imgInstagramPost17 = `${assetPathPrefix}/24387.png`
 const imgUnion33 = `${assetPathPrefix}/2aee8.png`
 const imgGroup1171275351 = `${assetPathPrefix}/a605b.png`
-const imgRectangle6854 = `${assetPathPrefix}/2abb6.png`
+const imgRectangle6854 = `${assetPathPrefix}/2abb6.jpg`
 const imgShadows = `${assetPathPrefix}/24531.svg`
 const imgVector = `${assetPathPrefix}/732b0.svg`
 const imgVector1 = `${assetPathPrefix}/79143.svg`
@@ -244,7 +244,8 @@ export default function App() {
       const mobile = vw < 700
       const heroRect = hero.getBoundingClientRect()
       const progress = clamp01(window.scrollY / Math.max(vh * 0.72, 1))
-      const baseScale = Math.min(
+      // 0.93 keeps a little breathing room around the keyboard.
+      const baseScale = 0.93 * Math.min(
         1,
         (vw - (mobile ? 24 : 64)) / KEYBOARD_WIDTH,
         (heroRect.height - (mobile ? 150 : 170)) / KEYBOARD_HEIGHT,
@@ -1025,15 +1026,20 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="relative shrink-0 size-[19px]"
-                    data-node-id="348:1295"
-                    data-name="Vector"
+                    className="flex h-[28.962px] items-center justify-center relative shrink-0 w-[25.264px]"
+                    data-node-id="348:1298"
                   >
-                    <img
-                      alt=""
-                      className="absolute block inset-0 max-w-none size-full"
-                      src={imgVector1}
-                    />
+                    <div className="flex-none rotate-[0.53deg]">
+                      <div className="h-[28.732px] relative w-[25px]">
+                        <div className="absolute inset-[4.98%_3.05%_3.89%_3.54%]">
+                          <img
+                            alt=""
+                            className="block max-w-none size-full"
+                            src={imgVector4}
+                          />
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[30px]"
@@ -1058,20 +1064,15 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="flex h-[28.962px] items-center justify-center relative shrink-0 w-[25.264px]"
-                    data-node-id="348:1298"
+                    className="relative shrink-0 size-[19px]"
+                    data-node-id="348:1295"
+                    data-name="Vector"
                   >
-                    <div className="flex-none rotate-[0.53deg]">
-                      <div className="h-[28.732px] relative w-[25px]">
-                        <div className="absolute inset-[4.98%_3.05%_3.89%_3.54%]">
-                          <img
-                            alt=""
-                            className="block max-w-none size-full"
-                            src={imgVector4}
-                          />
-                        </div>
-                      </div>
-                    </div>
+                    <img
+                      alt=""
+                      className="absolute block inset-0 max-w-none size-full"
+                      src={imgVector1}
+                    />
                   </div>
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[31px]"
@@ -1181,8 +1182,11 @@ export default function App() {
       >
         <div className="bsod-inner">
           <p aria-hidden className="bsod-face">
-            <span className="face face-smile">:)</span>
-            <span className="face face-wink">;)</span>
+            <span className="face-eyes">
+              <span className="eye eye-open">:</span>
+              <span className="eye eye-wink">;</span>
+            </span>
+            <span className="face-mouth">)</span>
           </p>
           <h2 className="bsod-lead">
             Not every idea needs to start from scratch. Sometimes, it just needs
@@ -4017,20 +4021,23 @@ export default function App() {
           <h2>
             <em>Shift</em> the expected.
           </h2>
-          <button
-            aria-expanded={contactRevealed}
-            className="enter-key"
-            onClick={() => {
-              playKeyTap("large")
-              setContactRevealed((open) => !open)
-            }}
-            type="button"
-          >
-            <span>{contactRevealed ? "CLOSE CONTACTS" : "PRESS ENTER"}</span>
-            <span aria-hidden className="enter-glyph">
-              {contactRevealed ? "×" : "↵"}
-            </span>
-          </button>
+          <div className="enter-plate">
+            <button
+              aria-expanded={contactRevealed}
+              className="enter-key"
+              data-hint={contactRevealed ? "CLOSE" : "CONTACT"}
+              onClick={() => {
+                playKeyTap("large")
+                setContactRevealed((open) => !open)
+              }}
+              type="button"
+            >
+              <span>{contactRevealed ? "close contacts" : "press enter"}</span>
+              <span aria-hidden className="enter-glyph">
+                {contactRevealed ? "×" : "↵"}
+              </span>
+            </button>
+          </div>
           <div
             className={`contact-links ${contactRevealed ? "is-revealed" : ""}`}
           >
