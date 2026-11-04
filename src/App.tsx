@@ -15,7 +15,7 @@ import {
   setSoundEnabled,
 } from "./keySound"
 
-const assetPathPrefix = `${import.meta.env.BASE_URL}assets`
+const assetPathPrefix = "/assets"
 const imgGroup1171275355 = `${assetPathPrefix}/f55b5.png`
 const imgNoise = `${assetPathPrefix}/45901.png`
 const imgGroup1171275350 = `${assetPathPrefix}/b5033.png`
