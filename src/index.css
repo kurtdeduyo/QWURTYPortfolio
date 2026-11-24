@@ -960,14 +960,7 @@
 }
 
 .project-section > [data-name='Spine']::before {
-  position: absolute;
-  top: 44px;
-  left: 145px;
-  content: var(--project-index);
-  color: rgb(52 52 52 / 52%);
-  font-family: 'Inter:Regular', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  display: none;
 }
 
 .project-section > :last-child {
