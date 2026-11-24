@@ -1047,6 +1047,8 @@
 
 .project-details b {
   font-weight: 800;
+  -webkit-text-stroke: 0.35px currentcolor;
+  paint-order: stroke fill;
 }
 
 .project-credits {
