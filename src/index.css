@@ -726,7 +726,7 @@
 
 .about-bsod {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   min-height: 100svh;
   padding: clamp(110px, 11vw, 200px) clamp(24px, 9vw, 180px);
   overflow: hidden;
@@ -737,7 +737,10 @@
 }
 
 .bsod-inner {
+  display: flex;
+  flex-direction: column;
   width: min(100%, 1180px);
+  min-height: calc(100svh - clamp(220px, 22vw, 400px));
 }
 
 .bsod-face {
@@ -887,6 +890,7 @@
   display: flex;
   align-items: flex-end;
   gap: clamp(20px, 2.4vw, 38px);
+  margin-top: auto;
 }
 
 .bsod-qr {
@@ -931,8 +935,18 @@
 /* ───────────────────────── WORKS ───────────────────────── */
 
 .project-section {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  overflow: clip;
+  background: #efefef;
   border-top: 1px solid rgb(52 52 52 / 14%);
   transition: filter 220ms ease;
+}
+
+.project-section.is-visual-left {
+  flex-direction: row-reverse;
 }
 
 .project-section:focus-visible {
@@ -941,6 +955,7 @@
 
 .project-section > [data-name='Spine'] {
   position: sticky;
+  top: 0;
   isolation: isolate;
 }
 
@@ -948,30 +963,133 @@
   position: absolute;
   top: 44px;
   left: 145px;
+  content: var(--project-index);
   color: rgb(52 52 52 / 52%);
   font-family: 'Inter:Regular', sans-serif;
   font-size: 11px;
   letter-spacing: 0.14em;
 }
 
-[data-node-id='348:1309'] > [data-name='Spine']::before {
-  content: '01 / WORKS';
-}
-
-[data-node-id='348:1312'] {
-  flex-direction: row-reverse;
-}
-
-[data-node-id='348:1312'] > [data-name='Spine']::before {
-  content: '02 / WORKS';
-}
-
-[data-node-id='348:1923'] > [data-name='Spine']::before {
-  content: '03 / WORKS';
-}
-
 .project-section > :last-child {
   box-shadow: 0 0 0 1px rgb(52 52 52 / 8%);
+}
+
+.project-spine {
+  display: flex;
+  flex: 0 0 42%;
+  align-items: center;
+  min-width: 560px;
+  height: 100svh;
+  padding: clamp(100px, 9vw, 170px) clamp(54px, 7.5vw, 145px);
+  background: #efefef;
+}
+
+.project-spine-content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.5vh, 40px);
+  width: 100%;
+  max-width: 560px;
+}
+
+.project-spine [data-name='Hero Section'] {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 6vh, 67px);
+}
+
+.project-spine h2 {
+  color: #343434;
+  font-size: clamp(48px, 3.35vw, 64px);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+
+.project-subtitle {
+  position: relative;
+  max-width: 440px;
+  padding-left: 18px;
+  color: #343434;
+  font-size: clamp(20px, 1.25vw, 24px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.project-subtitle::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--orange);
+  content: '';
+}
+
+.project-rule {
+  width: 100%;
+  height: 1px;
+  background: rgb(52 52 52 / 18%);
+}
+
+.project-details {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4vh, 54px);
+  color: #343434;
+  font-size: clamp(17px, 1.05vw, 20px);
+  line-height: 1.55;
+}
+
+.project-details > div,
+.project-credits > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.project-details strong,
+.project-credits strong {
+  color: #3d3a37;
+  font-weight: 600;
+}
+
+.project-details b {
+  font-weight: 700;
+}
+
+.project-credits {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  color: #343434;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.project-credits > div:first-child {
+  font-size: 16px;
+}
+
+.project-credits span {
+  color: #3d3a37;
+  font-weight: 600;
+}
+
+.project-credits strong,
+.project-credits p {
+  text-align: right;
+}
+
+.project-visual {
+  flex: 1 1 58%;
+  min-width: 0;
+  margin: 0;
+  background: #e8e8e6;
+}
+
+.project-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @supports (animation-timeline: view()) {
@@ -1328,7 +1446,8 @@
 }
 
 @media (max-width: 1200px) {
-  .project-section {
+  .project-section,
+  .project-section.is-visual-left {
     flex-direction: column;
   }
 
@@ -1336,6 +1455,7 @@
     position: relative;
     top: auto;
     width: 100%;
+    min-width: 0;
     height: auto;
     min-height: 760px;
     padding: 130px max(7vw, 36px);
@@ -1352,6 +1472,10 @@
 
   .project-section > :last-child {
     align-self: center;
+  }
+
+  .project-visual {
+    width: 100%;
   }
 
   .contact-section {
@@ -1429,6 +1553,11 @@
 
   .project-section > :last-child {
     zoom: calc((100vw) / 1114);
+  }
+
+  .project-visual {
+    width: 100%;
+    zoom: 1;
   }
 
   .project-workspace {
