@@ -47,9 +47,6 @@ const imgPaanoFlat = `${assetPathPrefix}/paano-ka-mamamatay.jpg`
 const imgSansFlat = `${assetPathPrefix}/sans-spirit.jpg`
 const imgChuneFlat = `${assetPathPrefix}/chune.jpg`
 const imgShadows = `${assetPathPrefix}/24531.svg`
-const imgVector = `${assetPathPrefix}/732b0.svg`
-const imgVector1 = `${assetPathPrefix}/79143.svg`
-const imgVector4 = `${assetPathPrefix}/187cc.svg`
 const imgRectangle6885 = `${assetPathPrefix}/fd708.svg`
 const imgVector80 = `${assetPathPrefix}/d7389.svg`
 const imgChuneAccent = `${assetPathPrefix}/chune-accent.svg`
@@ -161,14 +158,8 @@ const imgGroup35 = `${assetPathPrefix}/e060e.svg`
 const imgGroup39 = `${assetPathPrefix}/5c662.svg`
 
 type SectionName = "home" | "about" | "works" | "contact"
-type ProjectName = "pangramatika" | "paano" | "sans"
 
 const SECTIONS: SectionName[] = ["home", "about", "works", "contact"]
-const PROJECT_KEYS: Record<string, ProjectName> = {
-  "1": "pangramatika",
-  "2": "paano",
-  "3": "sans",
-}
 
 // Keyboard geometry from the Figma frame (px, relative to hero centre).
 const KEYBOARD_WIDTH = 1497.229
@@ -533,15 +524,6 @@ export default function App() {
       case "ad":
         goTo("contact")
         break
-      case "1":
-      case "2":
-      case "3":
-        document
-          .getElementById(
-            key === "1" ? "works" : `project-${PROJECT_KEYS[key]}`,
-          )
-          ?.scrollIntoView({ behavior: "smooth", block: "start" })
-        break
       case "option":
         setSoundOn((value) => !value)
         break
@@ -582,9 +564,6 @@ export default function App() {
       } else if (key === "u" && isShifted) {
         tapKey("e")
         runKeyAction("e")
-      } else if (key in PROJECT_KEYS) {
-        tapKey(key)
-        runKeyAction(key)
       } else if (key === "arrowleft" || key === "arrowright") {
         event.preventDefault()
         const id = key === "arrowleft" ? "left" : "right"
@@ -1076,30 +1055,15 @@ export default function App() {
                   </div>
                   <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
                 </button>
-                <button
-                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col gap-[27px] items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                <div
+                  aria-hidden
+                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] pointer-events-none relative rounded-[13.338px] shrink-0 size-[160.06px]"
                   data-node-id="348:1291"
-                  data-key="1"
-                  data-hint="OPEN"
-                  data-weight="medium"
-                  aria-label="Open project 1, Pangramatika"
-                  type="button"
                 >
                   <div
                     aria-hidden
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
-                  <div
-                    className="h-[19px] relative shrink-0 w-[22px]"
-                    data-node-id="348:1292"
-                    data-name="Vector"
-                  >
-                    <img
-                      alt=""
-                      className="absolute block inset-0 max-w-none size-full"
-                      src={imgVector4}
-                    />
-                  </div>
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[51px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[23px]"
                     data-node-id="348:1293"
@@ -1108,36 +1072,16 @@ export default function App() {
                     <p className="leading-[80.03px]">1</p>
                   </div>
                   <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
-                </button>
-                <button
-                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col gap-[27px] items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                </div>
+                <div
+                  aria-hidden
+                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] pointer-events-none relative rounded-[13.338px] shrink-0 size-[160.06px]"
                   data-node-id="348:1294"
-                  data-key="2"
-                  data-hint="OPEN"
-                  data-weight="medium"
-                  aria-label="Open project 2, Paano Ka Mamamatay?"
-                  type="button"
                 >
                   <div
                     aria-hidden
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
-                  <div
-                    className="flex h-[28.962px] items-center justify-center relative shrink-0 w-[25.264px]"
-                    data-node-id="348:1298"
-                  >
-                    <div className="flex-none rotate-[0.53deg]">
-                      <div className="h-[28.732px] relative w-[25px]">
-                        <div className="absolute inset-[4.98%_3.05%_3.89%_3.54%]">
-                          <img
-                            alt=""
-                            className="block max-w-none size-full"
-                            src={imgVector1}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[30px]"
                     data-node-id="348:1296"
@@ -1146,31 +1090,16 @@ export default function App() {
                     <p className="leading-[80.03px]">2</p>
                   </div>
                   <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
-                </button>
-                <button
-                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col gap-[27px] items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                </div>
+                <div
+                  aria-hidden
+                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] pointer-events-none relative rounded-[13.338px] shrink-0 size-[160.06px]"
                   data-node-id="348:1297"
-                  data-key="3"
-                  data-hint="OPEN"
-                  data-weight="medium"
-                  aria-label="Open project 3, Sans Spirit"
-                  type="button"
                 >
                   <div
                     aria-hidden
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
-                  <div
-                    className="relative shrink-0 size-[19px]"
-                    data-node-id="348:1295"
-                    data-name="Vector"
-                  >
-                    <img
-                      alt=""
-                      className="absolute block inset-0 max-w-none size-full"
-                      src={imgVector}
-                    />
-                  </div>
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[31px]"
                     data-node-id="348:1299"
@@ -1179,7 +1108,7 @@ export default function App() {
                     <p className="leading-[80.03px]">3</p>
                   </div>
                   <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
-                </button>
+                </div>
               </div>
               <div
                 className="absolute content-stretch drop-shadow-[0px_1.667px_1.667px_rgba(0,0,0,0.1)] flex gap-[20.008px] items-start left-[39.88px] top-[483.87px] w-[1334px]"
