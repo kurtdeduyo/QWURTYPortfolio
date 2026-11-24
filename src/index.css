@@ -979,15 +979,15 @@
   flex: 0 0 42%;
   align-items: center;
   min-width: 560px;
-  height: 100svh;
-  padding: clamp(100px, 9vw, 170px) clamp(54px, 7.5vw, 145px);
+  min-height: 100svh;
+  padding: clamp(84px, 9vh, 140px) clamp(54px, 6vw, 120px);
   background: #efefef;
 }
 
 .project-spine-content {
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 3.5vh, 40px);
+  gap: clamp(24px, 3vh, 40px);
   width: 100%;
   max-width: 560px;
 }
@@ -995,7 +995,7 @@
 .project-spine [data-name='Hero Section'] {
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 6vh, 67px);
+  gap: clamp(24px, 4vh, 50px);
 }
 
 .project-spine h2 {
@@ -1033,7 +1033,7 @@
 .project-details {
   display: flex;
   flex-direction: column;
-  gap: clamp(24px, 4vh, 54px);
+  gap: clamp(20px, 3vh, 40px);
   color: #343434;
   font-size: clamp(17px, 1.05vw, 20px);
   line-height: 1.55;
@@ -1457,8 +1457,8 @@
     width: 100%;
     min-width: 0;
     height: auto;
-    min-height: 760px;
-    padding: 130px max(7vw, 36px);
+    min-height: 0;
+    padding: 120px max(7vw, 36px) 100px;
   }
 
   .project-section > [data-name='Spine']::before {
@@ -1467,7 +1467,7 @@
   }
 
   .project-section > [data-name='Spine'] > div {
-    max-width: 620px;
+    max-width: 680px;
   }
 
   .project-section > :last-child {
@@ -1489,15 +1489,28 @@
     scroll-padding-top: 72px;
   }
 
+  .hero {
+    min-height: max(560px, 100svh);
+  }
+
+  .keyboard-cast-shadow {
+    filter: blur(30px);
+  }
+
   .hero [data-hint]::after {
     display: none;
   }
 
-
-
-
   .about-bsod {
-    padding: 120px 24px 96px;
+    padding: 104px 24px 80px;
+  }
+
+  .bsod-inner {
+    min-height: calc(100svh - 184px);
+  }
+
+  .bsod-face {
+    margin-bottom: 36px;
   }
 
   .bsod-footer {
@@ -1506,8 +1519,8 @@
   }
 
   .project-section > [data-name='Spine'] {
-    min-height: 700px;
-    padding: 110px 24px 80px;
+    min-height: 0;
+    padding: 92px 24px 72px;
   }
 
   .project-section > [data-name='Spine']::before {
@@ -1516,46 +1529,55 @@
   }
 
   .project-section > [data-name='Spine'] > div {
-    gap: 26px;
+    gap: 24px;
     width: 100%;
   }
 
   .project-section > [data-name='Spine'] [data-name='Hero Section'] {
-    gap: 38px;
+    gap: 30px;
   }
 
-  .project-section > [data-name='Spine'] [data-name='Hero Section'] > p {
+  .project-section > [data-name='Spine'] h2 {
     width: 100%;
-    font-size: 44px;
-    line-height: 0.98;
+    font-size: clamp(40px, 13vw, 52px);
+    line-height: 1;
   }
 
-  .project-section > [data-name='Spine'] [data-name='Project Description'] p {
-    width: calc(100vw - 74px);
+  .project-subtitle {
+    width: 100%;
+    padding-left: 15px;
     font-size: 19px;
-    line-height: 1.3;
+    line-height: 1.35;
   }
 
   .project-section > [data-name='Spine'] [data-name='Spine Section'] {
-    gap: 28px;
+    gap: 24px;
     width: 100%;
     font-size: 16px;
   }
 
   .project-section > [data-name='Spine'] [data-name='Spine Section'] > div {
-    gap: 20px;
-    line-height: 1.35;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 14px;
+    line-height: 1.4;
   }
 
   .project-section > [data-name='Spine'] [data-name='Credits Section'] {
-    display: none;
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .project-credits > div {
+    grid-template-columns: minmax(88px, 0.75fr) minmax(0, 1.25fr);
+    gap: 14px;
+  }
+
+  .project-credits > div:first-child {
+    font-size: 13px;
   }
 
   .project-section > :last-child {
-    zoom: calc((100vw) / 1114);
-  }
-
-  .project-visual {
     width: 100%;
     zoom: 1;
   }
@@ -1587,12 +1609,13 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    padding: 96px 24px 110px;
+    gap: 36px;
+    padding: 88px 24px 96px;
   }
 
   .contact-portrait {
     width: min(80vw, 360px);
-    margin-bottom: 24px;
+    margin-bottom: 0;
   }
 
   .contact-copy {
@@ -1600,7 +1623,7 @@
   }
 
   .contact-copy h2 {
-    margin-bottom: 44px;
+    margin-bottom: 36px;
     font-size: clamp(54px, 16vw, 76px);
   }
 
@@ -1617,6 +1640,95 @@
     grid-template-columns: 82px minmax(0, 1fr) 18px;
     gap: 10px;
     min-height: 72px;
+  }
+}
+
+@media (max-width: 400px) {
+  .about-bsod {
+    padding-inline: 18px;
+  }
+
+  .bsod-face {
+    font-size: 104px;
+  }
+
+  .project-section > [data-name='Spine'] {
+    padding-inline: 18px;
+  }
+
+  .project-section > [data-name='Spine']::before {
+    left: 18px;
+  }
+
+  .project-section > [data-name='Spine'] h2 {
+    font-size: 38px;
+  }
+
+  .project-details > div {
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .contact-section {
+    padding-inline: 18px;
+  }
+
+  .contact-copy h2 {
+    font-size: clamp(48px, 15vw, 60px);
+  }
+
+  .contact-copy .enter-key {
+    height: 72px;
+    font-size: 19px;
+  }
+
+  .contact-links a {
+    grid-template-columns: 66px minmax(0, 1fr) 16px;
+  }
+}
+
+@media (min-width: 1201px) and (max-height: 850px) {
+  .project-spine {
+    min-height: 100svh;
+    padding: 64px clamp(48px, 5vw, 92px);
+  }
+
+  .project-spine-content {
+    gap: 16px;
+  }
+
+  .project-spine [data-name='Hero Section'] {
+    gap: 18px;
+  }
+
+  .project-spine h2 {
+    font-size: clamp(40px, 3vw, 54px);
+  }
+
+  .project-subtitle {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
+  .project-details {
+    gap: 13px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .project-details > div,
+  .project-credits > div {
+    grid-template-columns: 94px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .project-credits {
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .project-credits > div:first-child {
+    font-size: 13px;
   }
 }
 
