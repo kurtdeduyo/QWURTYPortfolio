@@ -946,7 +946,7 @@
 }
 
 .project-section + .project-section {
-  border-top: 5px solid rgb(52 52 52 / 55%);
+  border-top: 16px solid rgb(52 52 52 / 55%);
 }
 
 .project-section.is-visual-left {
