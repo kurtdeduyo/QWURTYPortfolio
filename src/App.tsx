@@ -1337,10 +1337,10 @@ export default function App() {
       <ProjectSection
         brief="To develop a resource that makes type testing more relevant to Filipino design practices and languages."
         credits={[
-          { label: "Project Manager, UI/UX Designer", names: "Ali Cabato" },
-          { label: "Internal Operations, Research", names: "Celina Felizardo" },
+          { label: "Project Manager", names: "Ali Cabato" },
+          { label: "Internals Operation", names: "Celina Felizardo" },
           {
-            label: "External Communication, Copywriter",
+            label: "Externals Communication",
             names: "Gabrielle Papa",
           },
         ]}
@@ -1352,7 +1352,7 @@ export default function App() {
         role="Art Direction, Brand & UI/UX Designer"
         shiftBody="Connecting Filipino Design Culture and Philippine Languages."
         shiftLead="Tipo Natin, Teksto Natin."
-        subtitle="Web-based Philippine Specimen Texts Resource for Filipino Typography Practice"
+        subtitle="Web-based Resource for Filipino Typography Practice"
         title="Pangramatika"
         year="2025"
       />
