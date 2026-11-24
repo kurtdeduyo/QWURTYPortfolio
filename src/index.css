@@ -1020,7 +1020,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 5px;
-  background: var(--orange);
+  background: var(--project-accent);
   content: '';
 }
 

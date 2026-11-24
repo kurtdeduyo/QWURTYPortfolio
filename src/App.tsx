@@ -186,6 +186,7 @@ const easeInOutCubic = (x: number) =>
   x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
 
 type ProjectSectionProps = {
+  accent: string
   id: string
   index: string
   title: string
@@ -203,6 +204,7 @@ type ProjectSectionProps = {
 }
 
 function ProjectSection({
+  accent,
   id,
   index,
   title,
@@ -222,7 +224,12 @@ function ProjectSection({
     <section
       className={`project-section ${visualLeft ? "is-visual-left" : ""}`}
       id={id}
-      style={{ "--project-index": `"${index} / WORKS"` } as CSSProperties}
+      style={
+        {
+          "--project-accent": accent,
+          "--project-index": `"${index} / WORKS"`,
+        } as CSSProperties
+      }
     >
       <div className="project-spine" data-name="Spine">
         <div className="project-spine-content">
@@ -1335,6 +1342,7 @@ export default function App() {
         </div>
       </section>
       <ProjectSection
+        accent="#ffe500"
         brief="To develop a resource that makes type testing more relevant to Filipino design practices and languages."
         credits={[
           { label: "Project Manager", names: "Ali Cabato" },
@@ -1357,6 +1365,7 @@ export default function App() {
         year="2025"
       />
       <ProjectSection
+        accent="#ca3ee0"
         brief="Filipinos often avoid talking about death, making important plans harder to discuss before they are needed."
         credits={[
           {
@@ -1379,6 +1388,7 @@ export default function App() {
         year="2025"
       />
       <ProjectSection
+        accent="#ff0080"
         brief="Introduce a non-alcoholic mocktail brand made specifically for campus life."
         credits={[
           {
@@ -1400,6 +1410,7 @@ export default function App() {
         year="2026"
       />
       <ProjectSection
+        accent="#3738c9"
         brief="Create a playlist-sharing app that makes music discovery more personal."
         credits={[
           {
