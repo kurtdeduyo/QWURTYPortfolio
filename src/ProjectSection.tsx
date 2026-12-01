@@ -179,12 +179,6 @@ export default function ProjectSection({
               <ProjectTitle title={title} />
             )}
             <p className="project-subtitle">{subtitle}</p>
-            {recognition && (
-              <div className="project-recognition">
-                <img {...recognition.stamp} />
-                <span>{recognition.label}</span>
-              </div>
-            )}
           </div>
           {(brief || insight || shiftLead || shiftBody) && (
             <>
@@ -237,6 +231,12 @@ export default function ProjectSection({
               </ul>
             )}
           </div>
+          {recognition && (
+            <div className="project-recognition">
+              <img {...recognition.stamp} />
+              <span>{recognition.label}</span>
+            </div>
+          )}
         </div>
       </div>
       <figure className={paired ? "project-visual is-paired" : "project-visual"}>
