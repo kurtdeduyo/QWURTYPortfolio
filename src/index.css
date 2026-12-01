@@ -1225,10 +1225,10 @@
   left: 3.91061%;
   top: 4.23729%;
   width: 92.17877%;
-  height: 88.13559%;
+  height: 86.44068%;
   border-radius: 26.677px;
   background: linear-gradient(110deg, #b0b1ac, #92958c);
-  transform: translateZ(-12px);
+  transform: translateZ(-16px);
   box-shadow: 0 24px 36px -8px rgb(0 0 0 / 23%), 0 2px 4px rgb(0 0 0 / 16%);
   content: '';
 }
@@ -1236,9 +1236,9 @@
 .contact-hardware::after {
   position: absolute;
   left: 3.91061%;
-  top: 92.37288%;
+  top: 90.67797%;
   width: 92.17877%;
-  height: 12px;
+  height: 16px;
   border-radius: 0 0 17px 17px;
   background: linear-gradient(#d0d1cc, #b9bbb3 30%, #969a8e);
   transform: rotateX(-90deg);
@@ -1253,9 +1253,9 @@
   width: 85.75419%;
   height: 43.22034%;
   border-radius: 19px;
-  transform: translateZ(12px);
+  transform: translateZ(20px);
   transform-style: preserve-3d;
-  box-shadow: 0 8px 10px -6px rgb(0 0 0 / 28%);
+  box-shadow: 0 13px 14px -7px rgb(0 0 0 / 30%);
   pointer-events: none;
 }
 
@@ -1264,7 +1264,7 @@
   left: 0;
   top: 100%;
   width: 100%;
-  height: 12px;
+  height: 20px;
   border-radius: 0 0 8px 8px;
   background: linear-gradient(#c8c8c5, #999c94);
   border-bottom: 1px solid #898c83;
@@ -1276,7 +1276,7 @@
 .contact-key-row {
   position: absolute;
   left: 7.12291%;
-  top: 55.08475%;
+  top: 52.54237%;
   width: 85.75419%;
   height: 32.42938%;
   display: grid;
@@ -1295,7 +1295,7 @@
   border-radius: 13.338px;
   background: transparent;
   color: var(--orange);
-  transform: translateZ(8px);
+  transform: translateZ(12px);
   transform-style: preserve-3d;
   cursor: pointer;
   transform-origin: center;
@@ -1311,7 +1311,7 @@
   border-radius: inherit;
   background: #adafa8;
   box-shadow: 0 8px 9px -3px rgb(0 0 0 / 24%), 0 0 2px rgb(0 0 0 / 30%);
-  transform: translateZ(-8px);
+  transform: translateZ(-12px);
   content: '';
 }
 
@@ -1345,7 +1345,7 @@
   left: 0;
   top: 100%;
   width: 100%;
-  height: 8px;
+  height: 12px;
   border-radius: 0 0 8px 8px;
   background: linear-gradient(#d6d8d1, #a6ac9d);
   transform: rotateX(-90deg);
@@ -1357,7 +1357,7 @@
   position: absolute;
   left: 100%;
   top: 0;
-  width: 8px;
+  width: 12px;
   height: 100%;
   border-radius: 0 6px 6px 0;
   background: linear-gradient(90deg, #d6d8d1, #a6ac9d);
@@ -1375,7 +1375,7 @@
 .hardware-key:focus-visible {
   outline: 3px solid #29231f;
   outline-offset: 5px;
-  transform: translateZ(12px);
+  transform: translateZ(17px);
 }
 
 .hardware-key-label {
@@ -1398,7 +1398,7 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hardware-key:hover {
-    transform: translateZ(12px);
+    transform: translateZ(17px);
   }
 
   .hardware-key:hover .hardware-key-label {
@@ -1415,8 +1415,20 @@
 }
 
 .hardware-key:active {
-  transform: translateZ(2px) scale(0.985);
+  transform: translateZ(3px) scale(0.985);
   transition-duration: 85ms;
+}
+
+.hardware-case-side {
+  position: absolute;
+  left: 3.91061%;
+  top: 4.23729%;
+  width: 16px;
+  height: 86.44068%;
+  background: linear-gradient(90deg, #c7c9c2, #94998c);
+  transform: rotateY(90deg);
+  transform-origin: left center;
+  pointer-events: none;
 }
 
 .contact-section {
