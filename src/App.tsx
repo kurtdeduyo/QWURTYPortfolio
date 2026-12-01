@@ -17,7 +17,7 @@ import {
 } from "./keySound"
 
 const assetPathPrefix = "/assets"
-const imgGroup1171275355 = `${assetPathPrefix}/f55b5.png`
+const imgCuttingMat = `${assetPathPrefix}/cutting-mat.svg`
 const imgGroup1171275350 = `${assetPathPrefix}/b5033.png`
 const imgUnion = `${assetPathPrefix}/eefa4.png`
 const imgUnion1 = `${assetPathPrefix}/cce8f.png`
@@ -786,7 +786,7 @@ export default function App() {
             <img
               alt=""
               className="absolute left-0 max-w-none size-full top-0"
-              src={imgGroup1171275355}
+              src={imgCuttingMat}
             />
           </div>
         </div>

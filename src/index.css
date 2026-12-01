@@ -1518,7 +1518,7 @@
   padding: clamp(96px, 8vw, 144px) clamp(24px, 9vw, 172px);
   overflow: hidden;
   color: var(--ink);
-  background: #d9d9d9 url('/assets/f55b5.png') center / cover no-repeat;
+  background: #d9d9d9 url('/assets/cutting-mat.svg') center / cover no-repeat;
   font-family: var(--font-editorial);
 }
 
