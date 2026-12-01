@@ -11,7 +11,7 @@ import qrcode from "qrcode-generator"
 import { Link, useNavigate } from "react-router"
 import ContactDevice from "./ContactDevice"
 import ProjectSection from "./ProjectSection"
-import { keyboardSceneTransform, POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
+import { POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
 import {
   type KeyWeight,
   isSoundEnabled,
@@ -180,6 +180,75 @@ const TOP_ROW_LABEL_SIZE = 28
 const TOP_ROW_LINK_SHARE = 223 / (TOP_ROW.width - 3 * TOP_ROW_GAP)
 const TOP_ROW_CONTACT_SHARE = 1 - 3 * TOP_ROW_LINK_SHARE
 const SHIFT_CENTER = { x: 471.8, y: -12.1 }
+const LANDING_SCALE_LIMIT = 0.88
+const CUTTING_MAT = { width: 1920, height: 1111, scale: 1.04 }
+const BOARD_OUTLINE = { x: 0.39, y: 0.42, halfWidth: 715.91, halfHeight: 306.79, radius: 26.677 }
+
+// These guide positions come from cutting-mat.svg, relative to the hero centre.
+const MAT_GRID_STEP = 32 * CUTTING_MAT.scale
+const MAT_GRID_ROW = (27.35 - CUTTING_MAT.height / 2) * CUTTING_MAT.scale
+const MAT_DIAGONALS = [
+  [365, 0, 67, 1111],
+  [1275, 0, 164, 1111],
+  [645, 0, 1756, 1111],
+  [528, 1111, 1856, 755],
+  [599, 0, 1710, 1111],
+  [735, 0, 1846, 1111],
+  [750, 0, 108.5, 1111],
+  [263, 1111, 1856, 191.5],
+].map(([x1, y1, x2, y2]) => {
+  const length = Math.hypot(x2 - x1, y2 - y1)
+  const nx = (y2 - y1) / length
+  const ny = (x1 - x2) / length
+  const offset = (nx * (CUTTING_MAT.width / 2 - x1) + ny * (CUTTING_MAT.height / 2 - y1)) * CUTTING_MAT.scale
+  const center = nx * BOARD_OUTLINE.x + ny * BOARD_OUTLINE.y
+  const { halfWidth, halfHeight, radius } = BOARD_OUTLINE
+  const reach = Math.abs(nx) * (halfWidth - radius) + Math.abs(ny) * (halfHeight - radius) + radius
+  return { offset, center, reach }
+})
+
+function scaleBetweenMatLines(preferred: number) {
+  const gridGap = (offset: number, origin: number) => {
+    const distance = offset - origin
+    return Math.abs(distance - Math.round(distance / MAT_GRID_STEP) * MAT_GRID_STEP)
+  }
+  const clearance = (scale: number) => {
+    const { x, y, halfWidth, halfHeight } = BOARD_OUTLINE
+    let gap = Math.min(
+      gridGap((x - halfWidth) * scale, 0),
+      gridGap((x + halfWidth) * scale, 0),
+      gridGap((y - halfHeight) * scale, MAT_GRID_ROW),
+      gridGap((y + halfHeight) * scale, MAT_GRID_ROW),
+    )
+    for (const { offset, center, reach } of MAT_DIAGONALS) {
+      gap = Math.min(gap, Math.abs(Math.abs(offset + center * scale) - reach * scale))
+    }
+    return gap
+  }
+
+  const desiredGap = 11
+  let best = preferred
+  let bestGap = clearance(best)
+  if (bestGap >= desiredGap) return best
+
+  // Keep the size close to its original fit and choose the smallest adjustment
+  // that clears the guides. On tight viewports, use the best available gap.
+  const minScale = preferred * 0.93
+  const maxScale = Math.min(LANDING_SCALE_LIMIT, preferred * 1.052)
+  for (let i = 0; i <= 80; i++) {
+    const candidate = minScale + (maxScale - minScale) * (i / 80)
+    const gap = clearance(candidate)
+    if (
+      (gap >= desiredGap && (bestGap < desiredGap || Math.abs(candidate - preferred) < Math.abs(best - preferred))) ||
+      (bestGap < desiredGap && gap > bestGap)
+    ) {
+      best = candidate
+      bestGap = gap
+    }
+  }
+  return best
+}
+
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value))
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t
 const smoothstep = (edge0: number, edge1: number, value: number) => {
@@ -200,8 +269,9 @@ function CuttingMat({ nodeId }: { nodeId?: string }) {
       className="cutting-mat"
       data-node-id={nodeId}
       src={imgCuttingMat}
-      width={1920}
-      height={1111}
+      width={CUTTING_MAT.width}
+      height={CUTTING_MAT.height}
+      style={{ "--cutting-mat-scale": CUTTING_MAT.scale } as CSSProperties}
       draggable={false}
     />
   )
@@ -215,7 +285,6 @@ export default function App() {
   const requestHeroFrame = useRef<(() => void) | null>(null)
   const aboutRef = useRef<HTMLElement>(null)
   const contactRef = useRef<HTMLElement>(null)
-  const contactSceneRef = useRef<HTMLDivElement>(null)
   const percentRef = useRef<HTMLSpanElement>(null)
   const [shifted, setShifted] = useState(false)
   const [activeSection, setActiveSection] = useState<SectionName>("home")
@@ -314,7 +383,7 @@ export default function App() {
     const about = aboutRef.current
     if (!hero || !shell || !nav) return
 
-    const scene = hero.querySelector<HTMLElement>(".hero-keyboard-scene")
+    const mat = hero.querySelector<HTMLElement>(".cutting-mat")
     const wave = hero.querySelector<HTMLElement>(".hero-shift-wave")
     const shadow = hero.querySelector<HTMLElement>(".hero-ground-shadow")
     const sectionNodes = [...SECTIONS].reverse().map((section) => ({
@@ -330,6 +399,8 @@ export default function App() {
     let lastNavVisible = false
     let lastPercent = -1
     let lastNavY: number | undefined
+    let preferredScale = -1
+    let baseScale = 0
 
     const measure = () => {
       const vw = window.innerWidth
@@ -347,14 +418,17 @@ export default function App() {
       const handoff = reduceMotion
         ? smoothstep(0.12, 0.25, progress)
         : smoothstep(0.045, 0.12, progress)
-      // 0.88 leaves more breathing room around the keyboard.
-      const baseScale =
-        0.88 *
+      const fit =
+        LANDING_SCALE_LIMIT *
         Math.min(
           1,
           (vw - (mobile ? 24 : 64)) / KEYBOARD_WIDTH,
           (heroRect.height - (mobile ? 150 : 170)) / KEYBOARD_HEIGHT,
         )
+      if (fit !== preferredScale) {
+        preferredScale = fit
+        baseScale = scaleBetweenMatLines(fit)
+      }
       const scale = baseScale * (1 - travel * (mobile ? 0.3 : 0.6))
       return {
         vw, vh, mobile, reduceMotion, heroRect, current, aboutRect, progress, travel, handoff, scale,
@@ -389,11 +463,17 @@ export default function App() {
         m.dip += m.velocity
       }
 
+      const rotateX = tilt.pitch + m.dip * 0.35
+      const rotateY = tilt.yaw
+      const rotateZ = tilt.roll
       const translateY = reduceMotion ? 0 : travel * -72 + m.dip * 2.2
 
-      if (scene) scene.style.transform = keyboardSceneTransform(tilt.pitch, tilt.yaw, tilt.roll)
-      shell.style.transform = `translate3d(0, ${translateY}px, 0) rotateX(${m.dip * 0.35}deg) scale(${scale})`
+      shell.style.transform = `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`
+      shadow?.style.setProperty("--ground-shadow-x", `${-rotateY * 0.7 * scale}px`)
+      shadow?.style.setProperty("--ground-shadow-y", `${travel * -72 + m.dip * 0.55}px`)
       wave?.style.setProperty("--kb-y", `${translateY}px`)
+      mat?.style.setProperty("--bg-x", `${-m.x * 18 * live}px`)
+      mat?.style.setProperty("--bg-y", `${-m.y * 12 * live}px`)
 
       // Hand off in place, then let the row dock while the arrows merge into Contact.
       const t = reduceMotion ? 1 : smoothstep(0.115, 0.68, progress)
@@ -418,7 +498,6 @@ export default function App() {
       const heroStyle = hero.style
       wave?.style.setProperty("--kb-scale", scale.toString())
       shadow?.style.setProperty("--ground-shadow-scale", scale.toString())
-      shadow?.style.setProperty("--ground-shadow-y", `${travel * -72}px`)
       heroStyle.setProperty("--top-row-opacity", `${1 - handoff}`)
       heroStyle.setProperty("--body-opacity", `${1 - smoothstep(0.12, 0.46, progress)}`)
       heroStyle.setProperty("--detail-opacity", `${1 - smoothstep(0, 0.22, progress)}`)
@@ -750,9 +829,9 @@ export default function App() {
           } as CSSProperties
         }
       >
-        <div className="keyboard-scene hero-keyboard-scene">
-          <CuttingMat nodeId="348:2057" />
-          <div aria-hidden className="hero-shift-wave" />
+        <CuttingMat nodeId="348:2057" />
+        <div aria-hidden className="hero-shift-wave" />
+        <div className="keyboard-center">
           <div aria-hidden className="keyboard-ground-shadow hero-ground-shadow" />
           <div
             className="hero-keyboard-shell"
@@ -1409,14 +1488,8 @@ export default function App() {
         data-name="Contact"
         ref={contactRef}
       >
-        <div ref={contactSceneRef} className="keyboard-scene contact-keyboard-scene">
-          <CuttingMat />
-          <ContactDevice
-            portrait={contactPortrait}
-            pointerSurface={contactRef}
-            sceneRef={contactSceneRef}
-          />
-        </div>
+        <CuttingMat />
+        <ContactDevice portrait={contactPortrait} pointerSurface={contactRef} />
       </section>
     </div>
   )

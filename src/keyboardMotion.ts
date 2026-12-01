@@ -1,9 +1,5 @@
 export const POINTER_FRAME_MS = 1000 / 60
 
-export function keyboardSceneTransform(pitch: number, yaw: number, roll: number) {
-  return `perspective(var(--keyboard-perspective)) rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${roll}deg)`
-}
-
 type Point = { x: number; y: number }
 type PointerSurface = Pick<DOMRectReadOnly, "left" | "top" | "width" | "height">
 

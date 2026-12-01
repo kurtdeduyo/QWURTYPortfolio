@@ -127,16 +127,10 @@ html:has(.portfolio-root) {
   --detail-opacity: 1;
   --rows-opacity: 1;
   min-height: 620px;
+  perspective: 1800px;
 }
 
-.keyboard-scene {
-  --keyboard-perspective: 1800px;
-  transform: perspective(var(--keyboard-perspective));
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.hero-keyboard-scene::before {
+.hero::after {
   position: absolute;
   inset: 0;
   content: '';
@@ -144,7 +138,6 @@ html:has(.portfolio-root) {
   background:
     radial-gradient(circle at 50% 54%, transparent 0 25%, rgb(0 0 0 / 9%) 78%),
     linear-gradient(180deg, rgb(255 255 255 / 12%), transparent 40%);
-  transform: translateZ(-17.5px);
   mix-blend-mode: multiply;
 }
 
@@ -157,12 +150,16 @@ html:has(.portfolio-root) {
   max-width: none;
   pointer-events: none;
   translate: -50% -50%;
-  /* Compensate for the recess so the flat mat keeps its original 1.04 framing. */
-  transform: translateZ(-18px) scale(1.0504);
+  transform: translate3d(var(--bg-x, 0px), var(--bg-y, 0px), 0) scale(var(--cutting-mat-scale, 1.04));
 }
 
-.hero-keyboard-scene {
+.hero .cutting-mat {
+  will-change: transform;
+}
+
+.keyboard-center {
   position: absolute;
+  z-index: 1;
   inset: 0;
   pointer-events: none;
 }
@@ -210,7 +207,7 @@ html:has(.portfolio-root) {
   border-radius: 26.677px;
   opacity: var(--body-opacity);
   transform: translate(-50%, -50%)
-    translate3d(0, var(--ground-shadow-y, 0px), -17px)
+    translate3d(var(--ground-shadow-x, 0px), var(--ground-shadow-y, 0px), 0)
     scale(var(--ground-shadow-scale, 0));
 }
 
@@ -1442,13 +1439,14 @@ html:has(.portfolio-root) {
 
 .contact-hardware-stage {
   position: relative;
-  transform-style: preserve-3d;
+  z-index: 1;
 }
 
 .contact-hardware {
   position: relative;
   transform-style: preserve-3d;
-  transform: translateY(var(--device-lift, 0px));
+  transform: perspective(1800px) translateY(var(--device-lift, 0px)) rotateX(var(--device-rx, 0deg)) rotateY(var(--device-ry, 0deg)) rotateZ(var(--device-rz, 0deg));
+  transform-origin: center;
   will-change: transform;
 }
 
@@ -1467,7 +1465,6 @@ html:has(.portfolio-root) {
 .contact-ground-shadow {
   --ground-shadow-unit: clamp(0.6px, 0.1vw, 0.85px);
   scale: 0.993 0.987;
-  transform: translateZ(-17px);
 }
 
 .hardware-chassis-surface {
@@ -1759,22 +1756,15 @@ html:has(.portfolio-root) {
 
 .contact-section {
   display: flex;
-  min-height: 100svh;
-  overflow: clip;
-  color: var(--ink);
-  background: #d9d9d9;
-  font-family: var(--font-editorial);
-}
-
-.contact-keyboard-scene {
-  position: relative;
-  display: flex;
-  flex: 1;
-  min-width: 0;
   justify-content: center;
   align-items: center;
   gap: clamp(48px, 7vw, 132px);
+  min-height: 100svh;
   padding: clamp(54px, calc((100dvh - 602px) / 2), 144px) clamp(24px, 9vw, 172px);
+  overflow: hidden;
+  color: var(--ink);
+  background: #d9d9d9;
+  font-family: var(--font-editorial);
 }
 
 @media (max-width: 1200px) {
@@ -1819,7 +1809,7 @@ html:has(.portfolio-root) {
     width: 100%;
   }
 
-  .contact-keyboard-scene {
+  .contact-section {
     gap: 56px;
     padding-inline: 7vw;
   }
@@ -1930,7 +1920,8 @@ html:has(.portfolio-root) {
     right: 16px;
   }
 
-  .contact-keyboard-scene {
+  .contact-section {
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 48px;
@@ -1965,7 +1956,7 @@ html:has(.portfolio-root) {
     gap: 12px;
   }
 
-  .contact-keyboard-scene {
+  .contact-section {
     padding-inline: 18px;
   }
 
