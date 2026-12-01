@@ -574,10 +574,10 @@ export default function App() {
         goTo("home")
         break
       case "name":
-        goTo("about")
+        goTo("contact")
         break
       case "ad":
-        goTo("contact")
+        goTo("about")
         break
       case "option":
         setSoundOn((value) => !value)
@@ -1101,9 +1101,9 @@ export default function App() {
                   className="content-stretch flex flex-col h-[160.06px] items-start justify-end p-[20.008px] relative rounded-[13.338px] shrink-0 w-[400.15px]"
                   data-node-id="348:1289"
                   data-key="name"
-                  data-hint="ABOUT"
+                  data-hint="CONTACT"
                   data-weight="small"
-                  aria-label="About Kurt Deduyo"
+                  aria-label="Contact Kurt Deduyo"
                   type="button"
                 >
                   <div
@@ -1153,9 +1153,9 @@ export default function App() {
                   className="content-stretch flex flex-col h-[80.03px] items-start justify-end p-[20.008px] relative rounded-[13.338px] shrink-0 w-[160.06px]"
                   data-node-id="348:1301"
                   data-key="ad"
-                  data-hint="CONTACT"
+                  data-hint="ABOUT"
                   data-weight="small"
-                  aria-label="Contact the art director"
+                  aria-label="About the art director"
                   type="button"
                 >
                   <div
