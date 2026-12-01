@@ -1225,7 +1225,7 @@
   position: relative;
   isolation: isolate;
   width: min(100%, 720px);
-  padding: clamp(18px, 3vw, 30px);
+  padding: clamp(22px, 3vw, 30px);
   border: 1px solid rgb(255 255 255 / 60%);
   border-radius: 16px;
   background:
@@ -1262,10 +1262,10 @@
 .console-main {
   position: relative;
   transform: perspective(1000px) rotateX(-13deg);
-  transform-origin: center bottom;
+  transform-origin: center top;
   backface-visibility: hidden;
-  top: -6px;
-  margin: 4px 4px -6px;
+  top: 0;
+  margin: 6px 6px 0;
   padding: clamp(18px, 2.8vw, 30px);
   min-height: 250px;
   border: 10px solid #5d605c;
