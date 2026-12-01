@@ -51,10 +51,10 @@ const imgInstagramPost17 = `${assetPathPrefix}/24387.png`
 const imgUnion33 = `${assetPathPrefix}/2aee8.png`
 const imgGroup1171275351 = `${assetPathPrefix}/a605b.png`
 const contactPortrait = `${assetPathPrefix}/contact-portrait.jpg`
-const imgPangramatika = `${assetPathPrefix}/pangramatika.jpg`
-const imgPaanoFlat = `${assetPathPrefix}/paano-ka-mamamatay.jpg`
-const imgSansFlat = `${assetPathPrefix}/sans-spirit.jpg`
-const imgChuneFlat = `${assetPathPrefix}/chune.jpg`
+const imgPangramatika = `${assetPathPrefix}/pangramatika.png`
+const imgPaanoFlat = `${assetPathPrefix}/paano-ka-mamamatay.png`
+const imgSansFlat = `${assetPathPrefix}/sans-spirit.png`
+const imgChuneFlat = `${assetPathPrefix}/chune.png`
 const imgShadows = `${assetPathPrefix}/24531.svg`
 const imgRectangle6885 = `${assetPathPrefix}/fd708.svg`
 const imgVector80 = `${assetPathPrefix}/d7389.svg`
@@ -1206,7 +1206,14 @@ export default function App() {
           },
         ]}
         id="works"
-        images={[{ src: imgPangramatika, alt: "Pangramatika brand and web design project board" }]}
+        images={[
+          {
+            src: imgPangramatika,
+            alt: "Pangramatika brand and web design project board",
+            width: 1114,
+            height: 4987,
+          },
+        ]}
         insight="We put Filipino culture into the way our type looks, but not always into the words it speaks."
         role="Art Direction, Brand & UI/UX Designer"
         shiftBody="Connecting Filipino Design Culture and Philippine Languages."
@@ -1226,7 +1233,14 @@ export default function App() {
           { label: "Illustration", names: "Khalil Amaga, Trisha De Ocampo" },
         ]}
         id="project-paano"
-        images={[{ src: imgPaanoFlat, alt: "Paano Ka Mamamatay campaign project board" }]}
+        images={[
+          {
+            src: imgPaanoFlat,
+            alt: "Paano Ka Mamamatay campaign project board",
+            width: 1114,
+            height: 3277,
+          },
+        ]}
         insight="We put off talking about death until a lamay gives us a reason to confront it."
         role="Art Direction, Brand and Layout Design"
         shiftBody="Shifting conversations about death to the moments when families can still prepare for it together."
@@ -1247,7 +1261,14 @@ export default function App() {
           { label: "Graphic Design", names: "Jotham Bunda" },
         ]}
         id="project-sans"
-        images={[{ src: imgSansFlat, alt: "Sans Spirit brand and packaging project board" }]}
+        images={[
+          {
+            src: imgSansFlat,
+            alt: "Sans Spirit brand and packaging project board",
+            width: 1114,
+            height: 3701,
+          },
+        ]}
         insight="Campus has reasons to celebrate, but no drink of its own."
         role="Art Direction, Brand and Packaging Design"
         shiftBody="A fresh take on campus drinking through playful, alcohol-free mocktails."
@@ -1267,7 +1288,14 @@ export default function App() {
           { label: "Graphic Design", names: "Jotham Bunda" },
         ]}
         id="project-chune"
-        images={[{ src: imgChuneFlat, alt: "CHUNE music app project board" }]}
+        images={[
+          {
+            src: imgChuneFlat,
+            alt: "CHUNE music app project board",
+            width: 1114,
+            height: 2884,
+          },
+        ]}
         insight="We express who we are through what we choose to share, and music is no exception."
         role="Art Direction, Product Design"
         shiftBody="Turning the act of choosing and sharing songs into a way of expressing yourself through music."
