@@ -92,7 +92,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       id: "2025-year-log",
       title: "2025 Year Log",
       subtitle:
-        "A personal year in review, told through everyday routines, watchlists, music, and the things I carried.",
+        "Consider this my 2025 highlight reel, minus the actual highlights. A little archive of places, people, projects, and moments that made their way into the year. Basically, 2025 as I remember it.",
       year: "2025",
       role: "Graphic Design, Editorial Layout",
       prioritizeCover: true,
