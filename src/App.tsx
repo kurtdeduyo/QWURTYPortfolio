@@ -1379,8 +1379,44 @@ export default function App() {
         data-name="Contact"
       >
         <figure className="contact-portrait">
-          <div className="portrait-frame">
-            <img alt="Portrait of Kurt Deduyo" src={imgRectangle6854} />
+          <div className="portrait-device">
+            <div className="device-topline" aria-hidden>
+              <span>QWURTY / DISPLAY 01</span>
+              <span className="device-screw" />
+            </div>
+            <div className="device-bezel">
+              <div className="portrait-frame">
+                <img
+                  alt="Portrait of Kurt Deduyo on a retro display"
+                  src={imgRectangle6854}
+                  onError={(event) => {
+                    event.currentTarget.style.display = "none"
+                  }}
+                />
+                <span className="portrait-fallback" aria-hidden>KD</span>
+              </div>
+            </div>
+            <div className="device-controls">
+              <button
+                className="device-contact-key"
+                type="button"
+                aria-label={contactRevealed ? "Hide contact links" : "Reveal contact links"}
+                aria-expanded={contactRevealed}
+                aria-controls="contact-links"
+                onClick={() => {
+                  playKeyTap("large")
+                  setContactRevealed((open) => !open)
+                }}
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <path d="M19 5v9H5m0 0 5-5m-5 5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <div className="device-speaker" aria-hidden />
+              <span className="device-wordmark" aria-hidden>qwurty</span>
+              <span className={`device-status ${contactRevealed ? "is-on" : ""}`} aria-hidden />
+            </div>
+            <div className="device-foot" aria-hidden />
           </div>
           <figcaption className="contact-name">
             Kurt Deduyo <span>Art Director</span>
