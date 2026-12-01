@@ -269,7 +269,7 @@ export default function ContactDevice({
   }, [pointerSurface])
 
   return (
-    <div className="contact-hardware-stage w-full max-w-[760px]">
+    <div className="contact-hardware-stage w-full">
       <div className="keyboard-ground-shadow contact-ground-shadow" aria-hidden />
       <div ref={deviceRef} className="contact-hardware w-full">
         <div
@@ -283,7 +283,7 @@ export default function ContactDevice({
         />
         <svg
           className="pointer-events-none block h-auto w-full"
-          viewBox="-28 -25 716 566"
+          viewBox="-28 -25 716 500"
           aria-hidden
         >
           <defs>

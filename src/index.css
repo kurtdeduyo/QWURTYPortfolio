@@ -1438,8 +1438,12 @@ html:has(.portfolio-root) {
 /* ───────────────── CONTACT: landing texture / orange ───────────────── */
 
 .contact-hardware-stage {
+  --case-top: 5%;
+  --case-bottom: 91.6%;
+  --case-height: calc(var(--case-bottom) - var(--case-top));
   position: relative;
   z-index: 1;
+  max-width: var(--contact-stage-width);
 }
 
 .contact-hardware {
@@ -1455,9 +1459,9 @@ html:has(.portfolio-root) {
 .contact-ground-shadow {
   position: absolute;
   left: 3.91061%;
-  top: 4.41696%;
+  top: var(--case-top);
   width: 92.17877%;
-  height: 85.86572%;
+  height: var(--case-height);
   border-radius: 26.677px;
   pointer-events: none;
 }
@@ -1492,7 +1496,7 @@ html:has(.portfolio-root) {
 .contact-hardware::after {
   position: absolute;
   left: calc(3.91061% + 26.677px);
-  top: 90.28269%;
+  top: var(--case-bottom);
   width: calc(92.17877% - 53.354px);
   height: 16px;
   border-radius: 0;
@@ -1507,9 +1511,9 @@ html:has(.portfolio-root) {
   --display-corner: clamp(9px, 2.5vw, 19px);
   position: absolute;
   left: 7.12291%;
-  top: 5.12367%;
+  top: 5.8%;
   width: 85.75419%;
-  height: 41.87279%;
+  height: 47.4%;
   border-radius: var(--display-corner);
   transform: translateZ(var(--display-depth));
   transform-style: preserve-3d;
@@ -1592,13 +1596,11 @@ html:has(.portfolio-root) {
 .contact-key-row {
   position: absolute;
   left: 7.12291%;
-  top: 50.53004%;
+  top: 57.4%;
   width: 85.75419%;
-  height: 33.80448%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: center;
-  gap: 3.25733%;
+  gap: 2.1%;
   transform: translateZ(0);
   transform-style: preserve-3d;
 }
@@ -1744,9 +1746,9 @@ html:has(.portfolio-root) {
 .hardware-case-side {
   position: absolute;
   left: 3.91061%;
-  top: calc(4.41696% + 26.677px);
+  top: calc(var(--case-top) + 26.677px);
   width: 16px;
-  height: calc(85.86572% - 53.354px);
+  height: calc(var(--case-height) - 53.354px);
   background: linear-gradient(90deg, var(--keyboard-metal), var(--keyboard-metal-side));
   transform: rotateY(90deg);
   transform-origin: left center;
@@ -1758,12 +1760,16 @@ html:has(.portfolio-root) {
 }
 
 .contact-section {
+  --contact-stage-width: 880px;
+  --contact-stage-height: calc(var(--contact-stage-width) * 500 / 716);
   display: flex;
   justify-content: center;
   align-items: center;
   gap: clamp(48px, 7vw, 132px);
   min-height: 100svh;
-  padding: clamp(54px, calc((100dvh - 602px) / 2), 144px) clamp(24px, 9vw, 172px);
+  padding:
+    clamp(54px, calc((100dvh - var(--contact-stage-height)) / 2), 144px)
+    clamp(24px, 9vw, 172px);
   overflow: hidden;
   color: var(--ink);
   background: #d9d9d9;
@@ -1928,7 +1934,7 @@ html:has(.portfolio-root) {
     flex-direction: column;
     align-items: stretch;
     gap: 48px;
-    padding: 88px 24px 96px;
+    padding: 88px 18px 96px;
   }
 
   .hardware-key-hint {
@@ -1969,7 +1975,7 @@ html:has(.portfolio-root) {
   }
 
   .contact-section {
-    padding-inline: 18px;
+    padding-inline: 14px;
   }
 
   .hardware-key svg {
