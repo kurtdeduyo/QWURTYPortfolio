@@ -2,10 +2,11 @@ import { type PointerEvent, useEffect, useRef, useState } from "react"
 import { playKeyTap } from "./keySound"
 
 const contacts = [
-  { label: "Email", href: "mailto:workwithkart@gmail.com" },
-  { label: "Instagram", href: "https://instagram.com/qwurty" },
+  { label: "Mail", detail: "workwithkart@gmail.com", href: "mailto:workwithkart@gmail.com" },
+  { label: "Instagram", detail: "@qwurty", href: "https://instagram.com/qwurty" },
   {
     label: "LinkedIn",
+    detail: "Kurt Deduyo",
     href: "https://ph.linkedin.com/in/kurt-deduyo-b09761377",
   },
 ]
@@ -21,7 +22,7 @@ function ContactIcon({ label }: { label: string }) {
       strokeLinejoin="round"
       aria-hidden
     >
-      {label === "Email" ? (
+      {label === "Mail" ? (
         <>
           <rect x="2" y="4" width="20" height="16" rx="2" />
           <path d="m3 6 9 7 9-7" />
@@ -241,7 +242,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
               <stop offset="1" stopColor="#f9faf6" />
             </linearGradient>
             <clipPath id="hw-portrait-clip">
-              <rect x="34" y="28" width="192" height="181" rx="5" />
+              <rect x="36" y="30" width="188" height="177" rx="7" />
             </clipPath>
           </defs>
 
@@ -301,16 +302,18 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
                 width="204"
                 height="193"
                 rx="9"
-                fill="url(#hw-portrait-rim)"
+                fill="#f7f7f3"
+                stroke="#b7bcb1"
+                strokeWidth="1"
               />
               <rect
-                x="32"
-                y="26"
-                width="196"
-                height="185"
-                rx="6"
-                fill="#eef2e8"
-                stroke="#8c9685"
+                x="35"
+                y="29"
+                width="190"
+                height="179"
+                rx="8"
+                fill="#fff"
+                stroke="#d5d8ce"
                 strokeWidth=".6"
               />
               <text
@@ -326,11 +329,11 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
               {!portraitFailed && (
                 <image
                   href={portrait}
-                  x="34"
-                  y="28"
-                  width="192"
-                  height="181"
-                  preserveAspectRatio="xMidYMin slice"
+                  x="36"
+                  y="30"
+                  width="188"
+                  height="177"
+                  preserveAspectRatio="xMidYMid meet"
                   clipPath="url(#hw-portrait-clip)"
                   onError={() => setPortraitFailed(true)}
                 />
@@ -385,13 +388,13 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
           </svg>
         </div>
         <nav className="contact-key-row" aria-label="Contact Kurt Deduyo">
-          {contacts.map(({ label, href }, index) => (
+          {contacts.map(({ label, detail, href }, index) => (
             <a
               key={label}
               href={href}
               target={index ? "_blank" : undefined}
               rel={index ? "noreferrer" : undefined}
-              aria-label={`${label} — contact Kurt Deduyo`}
+              aria-label={`${label} — ${detail}`}
               className="hardware-key"
               onPointerEnter={(event) => {
                 if (event.pointerType !== "touch") playKeyTap("small")
@@ -410,6 +413,10 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
             >
               <span className="hardware-key-face">
                 <ContactIcon label={label} />
+                <span className="hardware-key-hint" aria-hidden>
+                  <span>{label}</span>
+                  <span>{detail}</span>
+                </span>
               </span>
               <span className="hardware-key-side" aria-hidden />
             </a>
