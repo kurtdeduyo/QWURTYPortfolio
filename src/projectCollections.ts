@@ -1,27 +1,73 @@
+import type { ProjectMedia, ProjectSectionProps } from "./ProjectSection"
+
+export const PROJECTS_PATH = "/projects"
+
 export const PROJECT_COLLECTIONS = {
   "1": {
     key: "1",
     title: "Graphic Design",
-    path: "/projects/graphic-design",
-    description: "Typography, layouts, and visual communication.",
+    id: "graphic-design",
   },
   "2": {
     key: "2",
     title: "Illustration",
-    path: "/projects/illustration",
-    description: "Image-making, drawing, and visual storytelling.",
+    id: "illustration",
   },
   "3": {
     key: "3",
     title: "Branding",
-    path: "/projects/branding",
-    description: "Visual identities, packaging, and brand systems.",
+    id: "branding",
   },
 } as const
 
 export type ProjectKey = keyof typeof PROJECT_COLLECTIONS
 export type ProjectCollection = (typeof PROJECT_COLLECTIONS)[ProjectKey]
 
+export const projectCollectionPath = (id: ProjectCollection["id"]) =>
+  `${PROJECTS_PATH}#${id}`
+
 export function isProjectKey(key: string): key is ProjectKey {
   return Object.prototype.hasOwnProperty.call(PROJECT_COLLECTIONS, key)
+}
+
+const yearLogSpread = (
+  file: string,
+  alt: string,
+  width = 1080,
+  height = 1350,
+): ProjectMedia => ({
+  src: `${import.meta.env.BASE_URL}assets/2025-year-log/${file}.webp`,
+  alt,
+  width,
+  height,
+})
+
+export const PROJECTS_BY_COLLECTION: Record<
+  ProjectCollection["id"],
+  readonly ProjectSectionProps[]
+> = {
+  "graphic-design": [
+    {
+      id: "2025-year-log",
+      title: "2025 Year Log",
+      subtitle:
+        "A personal year in review, told through everyday routines, watchlists, music, and the things I carried.",
+      year: "2025",
+      role: "Graphic Design, Editorial Layout",
+      prioritizeCover: true,
+      images: [
+        yearLogSpread("01-cover", "2025 Year Log cover with an orange folder, paper clippings, and a portrait"),
+        yearLogSpread("02-top-activities", "Top Activities collage on a cutting mat"),
+        yearLogSpread("03-watchlist", "Favorite first watches arranged like postage stamps on a notebook sheet"),
+        yearLogSpread("04-heavy-rotation", "Heavy Rotation spread with albums, artists, and songs on file tabs", 1082, 1352),
+        yearLogSpread("05-app-rotation", "App Rotation presented as a receipt on orange paper"),
+        yearLogSpread("06-everyday-carry", "Everyday Carry flat lay of a cap, phone, notebook, and other personal objects", 1083, 1353),
+        yearLogSpread("07-coffee-wrapped", "Coffee Wrapped spread with a clipped sheet of coffee photos", 1082, 1352),
+        yearLogSpread("08-recap", "2025 Recap photo collage", 1082, 1352),
+        yearLogSpread("09-closing", "My 2025 Was All About closing spread, styled as a note in an envelope"),
+      ],
+    },
+  ],
+  illustration: [],
+  branding: [],
 }

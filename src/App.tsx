@@ -10,6 +10,7 @@ import {
 import qrcode from "qrcode-generator"
 import { Link, useNavigate } from "react-router"
 import ContactDevice from "./ContactDevice"
+import ProjectSection from "./ProjectSection"
 import {
   type KeyWeight,
   isSoundEnabled,
@@ -18,7 +19,11 @@ import {
   playShiftChime,
   setSoundEnabled,
 } from "./keySound"
-import { isProjectKey, PROJECT_COLLECTIONS } from "./projectCollections"
+import {
+  isProjectKey,
+  PROJECT_COLLECTIONS,
+  projectCollectionPath,
+} from "./projectCollections"
 
 const assetPathPrefix = "/assets"
 const imgCuttingMat = `${assetPathPrefix}/cutting-mat.svg`
@@ -186,189 +191,6 @@ const approachDock = (top: number, dockTop: number) => {
   // Ease the last few pixels instead of stopping abruptly at the dock.
   const cushion = clamp01(distance / 24)
   return dockTop + distance * cushion * (2 - cushion)
-}
-
-type ProjectSectionProps = {
-  caretColor: string
-  id: string
-  index: string
-  title: string
-  subtitle: string
-  brief: string
-  insight: string
-  shiftLead: string
-  shiftBody: string
-  year: string
-  role: string
-  credits: Array<{ label: string; names: string }>
-  image: string
-  imageAlt: string
-  visualLeft?: boolean
-}
-
-function ProjectTitle({ title }: { title: string }) {
-  const headingRef = useRef<HTMLHeadingElement>(null)
-  const characters = useMemo(() => Array.from(title), [title])
-  // -1 waits offscreen; null shows the finished title without a caret.
-  const [typedLength, setTypedLength] = useState<number | null>(null)
-
-  useEffect(() => {
-    const heading = headingRef.current
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
-    if (!heading || !("IntersectionObserver" in window)) {
-      return
-    }
-
-    let hasPlayed = false
-    let timer: number | undefined
-    const stopTyping = () => {
-      window.clearTimeout(timer)
-      timer = undefined
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (preference.matches) return
-        const { intersectionRatio } = entries[entries.length - 1]
-        if (intersectionRatio < 0.15) {
-          stopTyping()
-          hasPlayed = false
-          setTypedLength(-1)
-          return
-        }
-        if (intersectionRatio < 0.65 || hasPlayed) return
-
-        hasPlayed = true
-        let typed = 0
-        const typeNext = () => {
-          typed += 1
-          setTypedLength(typed)
-          if (typed === characters.length) {
-            timer = window.setTimeout(() => setTypedLength(null), 550)
-          } else {
-            const delay =
-              characters[typed] === " " ? 110 : 48 + ((typed * 17) % 27)
-            timer = window.setTimeout(typeNext, delay)
-          }
-        }
-        setTypedLength(0)
-        timer = window.setTimeout(typeNext, 160)
-      },
-      { threshold: [0.15, 0.65] },
-    )
-
-    const handlePreference = () => {
-      observer.disconnect()
-      stopTyping()
-      hasPlayed = false
-      setTypedLength(preference.matches ? null : -1)
-      if (!preference.matches) observer.observe(heading)
-    }
-    handlePreference()
-    preference.addEventListener("change", handlePreference)
-
-    return () => {
-      observer.disconnect()
-      stopTyping()
-      preference.removeEventListener("change", handlePreference)
-    }
-  }, [characters])
-
-  const caretIndex =
-    typedLength === null || typedLength < 0 ? -1 : Math.max(0, typedLength - 1)
-
-  return (
-    <h2 ref={headingRef} aria-label={title}>
-      <span aria-hidden>
-        {characters.map((character, index) => (
-          <span
-            key={index}
-            className={
-              typedLength !== null && index >= typedLength ? "invisible" : undefined
-            }
-            data-caret={
-              index === caretIndex ? (typedLength === 0 ? "before" : "after") : undefined
-            }
-          >
-            {character}
-          </span>
-        ))}
-      </span>
-    </h2>
-  )
-}
-
-function ProjectSection({
-  caretColor,
-  id,
-  index,
-  title,
-  subtitle,
-  brief,
-  insight,
-  shiftLead,
-  shiftBody,
-  year,
-  role,
-  credits,
-  image,
-  imageAlt,
-  visualLeft = false,
-}: ProjectSectionProps) {
-  return (
-    <section
-      className={`project-section ${visualLeft ? "is-visual-left" : ""}`}
-      id={id}
-      style={
-        {
-          "--project-caret-color": caretColor,
-          "--project-index": `"${index} / WORKS"`,
-        } as CSSProperties
-      }
-    >
-      <div className="project-spine" data-name="Spine">
-        <div className="project-spine-content">
-          <div data-name="Hero Section">
-            <ProjectTitle title={title} />
-            <p className="project-subtitle">{subtitle}</p>
-          </div>
-          <div className="project-rule" />
-          <div className="project-details" data-name="Spine Section">
-            <div>
-              <strong>Brief</strong>
-              <p>{brief}</p>
-            </div>
-            <div>
-              <strong>Insight</strong>
-              <p>{insight}</p>
-            </div>
-            <div>
-              <strong>Shift</strong>
-              <p>
-                <b>{shiftLead}</b> {shiftBody}
-              </p>
-            </div>
-          </div>
-          <div className="project-credit-block" data-name="Credits Section">
-            <p className="project-meta">
-              <time dateTime={year}>{year}</time>
-              <strong>{role}</strong>
-            </p>
-            <ul className="project-credits" role="list">
-              {credits.map(({ label, names }) => (
-                <li key={label}>
-                  <strong>{label}</strong>
-                  <span>{names}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-      <figure className="project-visual">
-        <img alt={imageAlt} loading="lazy" src={image} />
-      </figure>
-    </section>
-  )
 }
 
 export default function App() {
@@ -703,7 +525,7 @@ export default function App() {
           "(prefers-reduced-motion: reduce)",
         ).matches
         projectShortcutTimer = window.setTimeout(() => {
-          void navigate(PROJECT_COLLECTIONS[key].path)
+          void navigate(projectCollectionPath(PROJECT_COLLECTIONS[key].id))
         }, reduced ? 0 : 85)
       } else if (key === "arrowleft" || key === "arrowright") {
         event.preventDefault()
@@ -1191,10 +1013,10 @@ export default function App() {
                   </div>
                   <div className="hero-cap-highlight" />
                 </button>
-                {Object.values(PROJECT_COLLECTIONS).map(({ key, title, path }) => (
+                {Object.values(PROJECT_COLLECTIONS).map(({ key, title, id }) => (
                   <Link
                     key={key}
-                    to={path}
+                    to={projectCollectionPath(id)}
                     aria-label={`View ${title.toLowerCase()} projects`}
                     aria-keyshortcuts={key}
                     className="project-key relative flex items-center justify-center rounded-[13.338px] shrink-0 size-[160.06px]"
@@ -1384,9 +1206,7 @@ export default function App() {
           },
         ]}
         id="works"
-        image={imgPangramatika}
-        imageAlt="Pangramatika brand and web design project board"
-        index="01"
+        images={[{ src: imgPangramatika, alt: "Pangramatika brand and web design project board" }]}
         insight="We put Filipino culture into the way our type looks, but not always into the words it speaks."
         role="Art Direction, Brand & UI/UX Designer"
         shiftBody="Connecting Filipino Design Culture and Philippine Languages."
@@ -1406,9 +1226,7 @@ export default function App() {
           { label: "Illustration", names: "Khalil Amaga, Trisha De Ocampo" },
         ]}
         id="project-paano"
-        image={imgPaanoFlat}
-        imageAlt="Paano Ka Mamamatay campaign project board"
-        index="02"
+        images={[{ src: imgPaanoFlat, alt: "Paano Ka Mamamatay campaign project board" }]}
         insight="We put off talking about death until a lamay gives us a reason to confront it."
         role="Art Direction, Brand and Layout Design"
         shiftBody="Shifting conversations about death to the moments when families can still prepare for it together."
@@ -1429,9 +1247,7 @@ export default function App() {
           { label: "Graphic Design", names: "Jotham Bunda" },
         ]}
         id="project-sans"
-        image={imgSansFlat}
-        imageAlt="Sans Spirit brand and packaging project board"
-        index="03"
+        images={[{ src: imgSansFlat, alt: "Sans Spirit brand and packaging project board" }]}
         insight="Campus has reasons to celebrate, but no drink of its own."
         role="Art Direction, Brand and Packaging Design"
         shiftBody="A fresh take on campus drinking through playful, alcohol-free mocktails."
@@ -1451,9 +1267,7 @@ export default function App() {
           { label: "Graphic Design", names: "Jotham Bunda" },
         ]}
         id="project-chune"
-        image={imgChuneFlat}
-        imageAlt="CHUNE music app project board"
-        index="04"
+        images={[{ src: imgChuneFlat, alt: "CHUNE music app project board" }]}
         insight="We express who we are through what we choose to share, and music is no exception."
         role="Art Direction, Product Design"
         shiftBody="Turning the act of choosing and sharing songs into a way of expressing yourself through music."

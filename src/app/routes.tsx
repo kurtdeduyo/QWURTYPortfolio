@@ -1,7 +1,8 @@
-import { createBrowserRouter, Link, Outlet, ScrollRestoration } from "react-router"
+import { createBrowserRouter, Link, Outlet, redirect, ScrollRestoration } from "react-router"
 import Portfolio from "../App"
 import ProjectCollectionPage from "../ProjectCollectionPage"
-import { PROJECT_COLLECTIONS } from "../projectCollections"
+import { ProjectTitle } from "../ProjectSection"
+import { PROJECT_COLLECTIONS, PROJECTS_PATH, projectCollectionPath } from "../projectCollections"
 
 function PortfolioLayout() {
   return (
@@ -14,12 +15,13 @@ function PortfolioLayout() {
 
 function NotFound() {
   return (
-    <main className="collection-page collection-not-found">
-      <p className="collection-kicker">404 / Work archive</p>
-      <h1>Page not found</h1>
-      <Link className="collection-return" to="/">
-        <span aria-hidden>←</span> Back to keyboard
-      </Link>
+    <main className="project-section project-category-empty">
+      <div className="project-spine" data-name="Spine">
+        <div className="project-spine-content">
+          <ProjectTitle title="Page not found" heading="h1" animate={false} />
+          <Link className="project-subtitle" to="/">home</Link>
+        </div>
+      </div>
     </main>
   )
 }
@@ -31,9 +33,10 @@ export const router = createBrowserRouter(
       Component: PortfolioLayout,
       children: [
         { index: true, Component: Portfolio },
-        ...Object.values(PROJECT_COLLECTIONS).map((collection) => ({
-          path: collection.path.slice(1),
-          Component: () => <ProjectCollectionPage collection={collection} />,
+        { path: PROJECTS_PATH, Component: ProjectCollectionPage },
+        ...Object.values(PROJECT_COLLECTIONS).map(({ id }) => ({
+          path: `${PROJECTS_PATH}/${id}`,
+          loader: () => redirect(projectCollectionPath(id)),
         })),
         { path: "*", Component: NotFound },
       ],
