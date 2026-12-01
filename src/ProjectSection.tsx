@@ -40,7 +40,7 @@ export function ProjectTitle({
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const characters = useMemo(() => Array.from(title), [title])
-  // -1 waits offscreen; null shows the full title with a steady caret.
+  // -1 waits offscreen; null shows the full title with a trailing caret.
   const [typedLength, setTypedLength] = useState<number | null>(null)
 
   useEffect(() => {

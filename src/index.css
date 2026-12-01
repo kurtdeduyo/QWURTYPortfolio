@@ -1126,8 +1126,10 @@
   content: '';
 }
 
-.project-spine h2 :is([data-caret='before'], [data-caret='after'])::after {
-  animation: hardware-caret-blink 0.72s step-end infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .project-spine h2 [data-caret]::after {
+    animation: hardware-caret-blink 0.72s step-end infinite;
+  }
 }
 
 .project-spine h2 [data-caret='before']::after {
