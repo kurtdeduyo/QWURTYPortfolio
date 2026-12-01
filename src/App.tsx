@@ -771,7 +771,7 @@ export default function App() {
                   className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
-                  className="flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px]"
+                  className="hero-key-legend flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0"
                   data-node-id="348:1264"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -793,7 +793,7 @@ export default function App() {
                   className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
-                  className="flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px]"
+                  className="hero-key-legend flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0"
                   data-node-id="348:1266"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -815,7 +815,7 @@ export default function App() {
                   className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
-                  className="flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px]"
+                  className="hero-key-legend flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0"
                   data-node-id="348:1268"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -838,7 +838,7 @@ export default function App() {
                   className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
+                  className="hero-key-legend [word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-center whitespace-nowrap"
                   data-node-id="348:1270"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -861,7 +861,7 @@ export default function App() {
                   className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
+                  className="hero-key-legend [word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-center whitespace-nowrap"
                   data-node-id="348:1272"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -884,7 +884,7 @@ export default function App() {
                   className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
+                  className="hero-key-legend [word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-center whitespace-nowrap"
                   data-node-id="348:1274"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -910,7 +910,7 @@ export default function App() {
                     className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[41px]"
+                    className="hero-key-legend [word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-center uppercase w-[41px]"
                     data-node-id="348:1277"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -932,7 +932,7 @@ export default function App() {
                     className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[51px]"
+                    className="hero-key-legend [word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-center uppercase w-[51px]"
                     data-node-id="348:1279"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -964,7 +964,7 @@ export default function App() {
                     ))}
                   </span>
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[40px]"
+                    className="hero-key-legend [word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-center uppercase w-[40px]"
                     data-node-id="348:1281"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -989,7 +989,7 @@ export default function App() {
                     className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[35px]"
+                    className="hero-key-legend [word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-center uppercase w-[35px]"
                     data-node-id="348:1283"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1011,7 +1011,7 @@ export default function App() {
                     className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[35px]"
+                    className="hero-key-legend [word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-center uppercase w-[35px]"
                     data-node-id="348:1285"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1033,7 +1033,7 @@ export default function App() {
                     className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[36px]"
+                    className="hero-key-legend [word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-center uppercase w-[36px]"
                     data-node-id="348:1287"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1060,7 +1060,7 @@ export default function App() {
                     className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0 text-[32px] text-center w-[189px]"
+                    className="hero-key-legend flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0"
                     data-node-id="348:1290"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1085,7 +1085,7 @@ export default function App() {
                     />
                     <span
                       aria-hidden
-                      className="relative font-['Inter:Regular'] text-[48px] leading-[80.03px]"
+                      className="hero-key-legend relative font-['Inter:Regular'] leading-[80.03px]"
                       style={{ fontFeatureSettings: '"ss03" 1' }}
                     >
                       {key}
@@ -1112,7 +1112,7 @@ export default function App() {
                     className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[47px]"
+                    className="hero-key-legend [word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0 text-center w-[47px]"
                     data-node-id="348:1302"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1149,7 +1149,7 @@ export default function App() {
                     className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[32px] w-[45px]"
+                    className="hero-key-legend [word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 w-[45px]"
                     data-node-id="348:1306"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1173,7 +1173,7 @@ export default function App() {
                     src={imgRectangle6885}
                   />
                 </div>
-                <span className="shift-key-legend" aria-hidden>
+                <span className="hero-key-legend shift-key-legend" aria-hidden>
                   <span className="shift-symbol">⇧</span>
                   <span>SHIFT</span>
                 </span>
