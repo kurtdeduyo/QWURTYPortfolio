@@ -10,6 +10,12 @@ import {
 import qrcode from "qrcode-generator"
 import ContactDevice from "./ContactDevice"
 import {
+  aimKeyboardMotion,
+  createKeyboardMotion,
+  releaseKeyboardMotion,
+  stepKeyboardMotion,
+} from "./keyboardMotion"
+import {
   type KeyWeight,
   playKeyTap,
   playShiftChime,
@@ -18,7 +24,6 @@ import {
 
 const assetPathPrefix = "/assets"
 const imgGroup1171275355 = `${assetPathPrefix}/f55b5.png`
-const imgNoise = `${assetPathPrefix}/45901.png`
 const imgGroup1171275350 = `${assetPathPrefix}/b5033.png`
 const imgUnion = `${assetPathPrefix}/eefa4.png`
 const imgUnion1 = `${assetPathPrefix}/cce8f.png`
@@ -280,11 +285,7 @@ export default function App() {
   const [soundOn, setSoundOn] = useState(true)
 
   const motion = useRef({
-    targetX: 0,
-    targetY: 0,
-    x: 0,
-    y: 0,
-    hovering: false,
+    ...createKeyboardMotion(),
     dip: 0,
     velocity: 0,
   })
@@ -310,9 +311,15 @@ export default function App() {
   // One animation loop drives keyboard motion, the keyboard-to-nav morph,
   // scroll-linked state and the About "% complete" counter.
   useEffect(() => {
-    const reduceMotion = window.matchMedia(
+    const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
-    ).matches
+    )
+    const stopMotion = () => {
+      Object.assign(motion.current, createKeyboardMotion(), { dip: 0, velocity: 0 })
+    }
+    const handleVisibility = () => {
+      if (document.hidden) stopMotion()
+    }
     let frameId = 0
     let lastSection = ""
     let lastNavVisible = false
@@ -342,28 +349,31 @@ export default function App() {
       const m = motion.current
       const settle = 1 - smoothstep(0, 0.12, progress)
 
-      m.x += (m.targetX - m.x) * 0.07
-      m.y += (m.targetY - m.y) * 0.07
+      stepKeyboardMotion(m, now)
       m.velocity += -m.dip * 0.14
       m.velocity *= 0.8
       m.dip += m.velocity
 
-      const live = reduceMotion ? 0 : settle
-      const rotateX = -m.y * 8 * live + m.dip * 0.35
-      const rotateY = m.x * 10 * live
-      const rotateZ = m.x * 0.9 * live
-      const lift = progress * -72
-      const translateY = lift + m.dip * 2.2
+      const live = motionPreference.matches ? 0 : settle
+      const dip = motionPreference.matches ? 0 : m.dip
+      const rotateX = m.x * live + dip * 0.35
+      const rotateY = m.y * live
+      const lift = m.lift * live
+      const translateY = progress * -72 + lift + dip * 2.2
 
-      shell.style.transform = `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`
-      shell.style.setProperty("--shadow-x", `${-rotateY * 4}px`)
-      shell.style.setProperty("--shadow-y", `${m.dip * -2}px`)
+      shell.style.transform = `perspective(1800px) translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${scale})`
+      const shadowScale = Math.max(scale, 0.1)
+      shell.style.setProperty("--shadow-x", `${(-rotateY * 1.5) / shadowScale}px`)
+      shell.style.setProperty(
+        "--shadow-y",
+        `${(rotateX * 0.8 - lift) / shadowScale - dip * 2}px`,
+      )
 
       const heroStyle = hero.style
       heroStyle.setProperty("--kb-scale", scale.toString())
       heroStyle.setProperty("--kb-y", `${translateY}px`)
-      heroStyle.setProperty("--bg-x", `${-m.x * 18 * live}px`)
-      heroStyle.setProperty("--bg-y", `${-m.y * 12 * live}px`)
+      heroStyle.setProperty("--bg-x", `${-m.y * live}px`)
+      heroStyle.setProperty("--bg-y", `${(m.x * 12 / 14) * live}px`)
       heroStyle.setProperty(
         "--top-row-opacity",
         `${1 - smoothstep(0.015, 0.06, progress)}`,
@@ -463,7 +473,15 @@ export default function App() {
     }
 
     frameId = requestAnimationFrame(frame)
-    return () => cancelAnimationFrame(frameId)
+    window.addEventListener("blur", stopMotion)
+    document.addEventListener("visibilitychange", handleVisibility)
+    motionPreference.addEventListener("change", stopMotion)
+    return () => {
+      cancelAnimationFrame(frameId)
+      window.removeEventListener("blur", stopMotion)
+      document.removeEventListener("visibilitychange", handleVisibility)
+      motionPreference.removeEventListener("change", stopMotion)
+    }
   }, [])
 
   const goTo = (section: SectionName) => {
@@ -612,19 +630,15 @@ export default function App() {
   }
 
   const handleHeroPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch") return
+    if (event.pointerType !== "mouse") return
     const bounds = event.currentTarget.getBoundingClientRect()
     const x = clamp01((event.clientX - bounds.left) / bounds.width)
     const y = clamp01((event.clientY - bounds.top) / bounds.height)
-    motion.current.targetX = x - 0.5
-    motion.current.targetY = y - 0.5
-    motion.current.hovering = true
+    aimKeyboardMotion(motion.current, x - 0.5, y - 0.5)
   }
 
   const resetHeroPointer = () => {
-    motion.current.targetX = 0
-    motion.current.targetY = 0
-    motion.current.hovering = false
+    releaseKeyboardMotion(motion.current)
   }
 
   const navKeyLabels: Record<SectionName, string> = {
@@ -680,7 +694,9 @@ export default function App() {
         className="hero bg-[#d9d9d9] content-stretch flex flex-col gap-[10px] h-svh min-h-[720px] items-center justify-center overflow-clip relative shrink-0 w-full"
         data-node-id="348:1251"
         data-name="HERO"
+        onPointerEnter={handleHeroPointer}
         onPointerLeave={resetHeroPointer}
+        onPointerCancel={resetHeroPointer}
         onPointerMove={handleHeroPointer}
         ref={heroRef}
         style={
@@ -733,16 +749,11 @@ export default function App() {
             >
               <div
                 aria-hidden
-                className="absolute inset-0 pointer-events-none rounded-[26.677px]"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(102.06275545828896deg, rgba(255, 255, 255, 0.3) 2.8637%, rgba(255, 255, 255, 0) 30.589%, rgba(255, 255, 255, 0.3) 48.179%, rgba(255, 255, 255, 0.243) 64.303%, rgba(255, 255, 255, 0.3) 96.674%), linear-gradient(90deg, rgb(196, 196, 196) 0%, rgb(196, 196, 196) 100%)",
-                }}
+                className="keyboard-plate-finish absolute inset-0 pointer-events-none rounded-[26.677px]"
               />
               <div
                 className="absolute bg-size-[366.80434465408325px_366.80434465408325px] bg-top-left h-[1193.781px] left-0 mix-blend-screen opacity-30 top-[-40.02px] w-[1505.565px]"
                 data-node-id="348:1261"
-                style={{ backgroundImage: `url("${imgNoise}")` }}
                 data-name="Noise"
               />
               <div

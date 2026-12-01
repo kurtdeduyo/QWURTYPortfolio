@@ -1,4 +1,10 @@
 import { type PointerEvent, useEffect, useRef, useState } from "react"
+import {
+  aimKeyboardMotion,
+  createKeyboardMotion,
+  releaseKeyboardMotion,
+  stepKeyboardMotion,
+} from "./keyboardMotion"
 import { playKeyTap } from "./keySound"
 
 const contacts = [
@@ -148,40 +154,11 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
   const deviceRef = useRef<HTMLDivElement>(null)
   const frameRef = useRef(0)
   const reducedMotion = useRef(false)
-  const motion = useRef({
-    x: 0,
-    y: 0,
-    lift: 0,
-    vx: 0,
-    vy: 0,
-    vlift: 0,
-    targetX: 0,
-    targetY: 0,
-    targetLift: 0,
-    lastTime: 0,
-  })
+  const motion = useRef(createKeyboardMotion())
 
   const animateTilt = (now: number) => {
     const m = motion.current
-    const dt = (m.lastTime ? Math.min(now - m.lastTime, 32) : 16) / 1000
-    m.lastTime = now
-    m.vx += ((m.targetX - m.x) * 180 - m.vx * 23) * dt
-    m.vy += ((m.targetY - m.y) * 180 - m.vy * 23) * dt
-    m.vlift += ((m.targetLift - m.lift) * 160 - m.vlift * 21) * dt
-    m.x += m.vx * dt
-    m.y += m.vy * dt
-    m.lift += m.vlift * dt
-    const settled =
-      Math.abs(m.targetX - m.x) +
-        Math.abs(m.targetY - m.y) +
-        Math.abs(m.targetLift - m.lift) <
-        0.015 && Math.abs(m.vx) + Math.abs(m.vy) + Math.abs(m.vlift) < 0.04
-    if (settled) {
-      m.x = m.targetX
-      m.y = m.targetY
-      m.lift = m.targetLift
-      m.vx = m.vy = m.vlift = 0
-    }
+    const settled = stepKeyboardMotion(m, now)
     const style = deviceRef.current?.style
     style?.setProperty("--device-rx", `${m.x}deg`)
     style?.setProperty("--device-ry", `${m.y}deg`)
@@ -201,7 +178,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
     }
   }
   const resetTilt = () => {
-    Object.assign(motion.current, { targetX: 0, targetY: 0, targetLift: 0 })
+    releaseKeyboardMotion(motion.current)
     startTilt()
   }
   const pressDevice = () => {
@@ -214,18 +191,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
     const stopMotion = () => {
       cancelAnimationFrame(frameRef.current)
       frameRef.current = 0
-      Object.assign(motion.current, {
-        x: 0,
-        y: 0,
-        lift: 0,
-        vx: 0,
-        vy: 0,
-        vlift: 0,
-        targetX: 0,
-        targetY: 0,
-        targetLift: 0,
-        lastTime: 0,
-      })
+      motion.current = createKeyboardMotion()
       const style = deviceRef.current?.style
       style?.setProperty("--device-rx", "0deg")
       style?.setProperty("--device-ry", "0deg")
@@ -264,11 +230,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
       -0.5,
       Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5),
     )
-    Object.assign(motion.current, {
-      targetX: -y * 14,
-      targetY: x * 18,
-      targetLift: -9,
-    })
+    aimKeyboardMotion(motion.current, x, y)
     startTilt()
   }
   return (
@@ -280,13 +242,17 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
       onPointerCancel={resetTilt}
     >
       <div ref={deviceRef} className="contact-hardware w-full">
+        <div
+          className="hardware-chassis-surface keyboard-plate-finish"
+          aria-hidden
+        />
         <span className="hardware-case-side" aria-hidden />
         <span
           className="hardware-case-side hardware-case-side-right"
           aria-hidden
         />
         <svg
-          className="hardware-chassis block h-auto w-full overflow-visible"
+          className="pointer-events-none block h-auto w-full"
           viewBox="-28 -25 716 566"
           aria-hidden
         >
@@ -308,14 +274,6 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
               <stop offset=".5" stopColor="#fff" stopOpacity=".12" />
               <stop offset="1" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
-            <pattern
-              id="hw-grain"
-              width="366"
-              height="366"
-              patternUnits="userSpaceOnUse"
-            >
-              <image href="/assets/45901.png" width="366" height="366" />
-            </pattern>
             <pattern
               id="hw-display-lines"
               width="4"
@@ -339,26 +297,6 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
             </clipPath>
           </defs>
 
-          {/* Keep surfaces flat here; depth is supplied once by the CSS chassis. */}
-          <g>
-            <rect
-              width="660"
-              height="486"
-              rx="26.677"
-              fill="url(#hw-silver)"
-              stroke="#f6f6f2"
-              strokeWidth="2"
-            />
-            <rect
-              width="660"
-              height="486"
-              rx="26.677"
-              fill="url(#hw-grain)"
-              opacity=".22"
-              style={{ mixBlendMode: "screen" }}
-              pointerEvents="none"
-            />
-          </g>
         </svg>
         <div className="hardware-display-layer">
           <span className="hardware-display-side" aria-hidden />
