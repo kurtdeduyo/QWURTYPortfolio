@@ -821,7 +821,7 @@ html:has(.portfolio-root) {
   display: grid;
   place-items: center;
   font-family: var(--font-editorial);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -1039,7 +1039,7 @@ html:has(.portfolio-root) {
 
 .project-category-nav .nav-label {
   padding-inline: 2px;
-  font-size: clamp(8px, 2.75vw, 14px);
+  font-size: clamp(8px, 2.5vw, 12px);
   text-align: center;
   text-wrap: balance;
 }
