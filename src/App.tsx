@@ -201,40 +201,52 @@ function ProjectTitle({ title }: { title: string }) {
   useEffect(() => {
     const heading = headingRef.current
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
-    if (!heading || preference.matches || !("IntersectionObserver" in window)) {
+    if (!heading || !("IntersectionObserver" in window)) {
       return
     }
 
-    let typed = 0
+    let hasPlayed = false
     let timer: number | undefined
-    const finish = () => {
-      observer.disconnect()
+    const stopTyping = () => {
       window.clearInterval(timer)
-      setTypedLength(title.length)
+      timer = undefined
     }
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio < 0.65) return
-        observer.disconnect()
+      (entries) => {
+        if (preference.matches) return
+        const { intersectionRatio } = entries[entries.length - 1]
+        if (intersectionRatio < 0.15) {
+          stopTyping()
+          hasPlayed = false
+          setTypedLength(0)
+          return
+        }
+        if (intersectionRatio < 0.65 || hasPlayed) return
+
+        hasPlayed = true
+        let typed = 0
         timer = window.setInterval(() => {
           typed += 1
-          if (typed >= title.length) finish()
-          else setTypedLength(typed)
+          setTypedLength(typed)
+          if (typed >= title.length) stopTyping()
         }, 58)
       },
-      { threshold: 0.65 },
+      { threshold: [0.15, 0.65] },
     )
 
-    setTypedLength(0)
-    observer.observe(heading)
     const handlePreference = () => {
-      if (preference.matches) finish()
+      observer.disconnect()
+      stopTyping()
+      hasPlayed = false
+      setTypedLength(preference.matches ? title.length : 0)
+      if (!preference.matches) observer.observe(heading)
     }
+    handlePreference()
     preference.addEventListener("change", handlePreference)
 
     return () => {
       observer.disconnect()
-      window.clearInterval(timer)
+      stopTyping()
       preference.removeEventListener("change", handlePreference)
     }
   }, [title])
@@ -314,7 +326,8 @@ function ProjectSection({
             <ul className="project-credits" role="list">
               {credits.map(({ label, names }) => (
                 <li key={label}>
-                  <strong>{label}:</strong> {names}
+                  <strong>{label}</strong>
+                  <span>{names}</span>
                 </li>
               ))}
             </ul>

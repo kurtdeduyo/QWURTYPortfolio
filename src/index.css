@@ -1111,6 +1111,17 @@
   line-height: 1.55;
 }
 
+.project-credits li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: clamp(10px, 1.4vw, 20px);
+}
+
+.project-credits li > span {
+  text-align: end;
+}
+
 .project-visual {
   flex: 1 1 58%;
   min-width: 0;
@@ -1539,6 +1550,24 @@
 
   .project-section > [data-name='Spine'] > div {
     max-width: 680px;
+  }
+
+  .project-section.is-visual-left > .project-spine {
+    justify-content: flex-end;
+  }
+
+  .is-visual-left .project-spine [data-name='Hero Section'] {
+    align-items: flex-end;
+    text-align: end;
+  }
+
+  .is-visual-left .project-subtitle {
+    padding-left: 0;
+    padding-right: 18px;
+  }
+
+  .is-visual-left .project-subtitle::before {
+    inset: 0 0 0 auto;
   }
 
   .project-section > :last-child {
