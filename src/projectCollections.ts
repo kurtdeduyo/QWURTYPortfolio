@@ -128,6 +128,12 @@ export const PROJECTS_BY_COLLECTION: Record<
           "03-portrait-poster",
           "Portrait Grid & Chaos poster with orange ellipses and cutout images on a silver grid",
         ),
+        {
+          src: `${import.meta.env.BASE_URL}assets/grid-and-chaos/04-woven-poster.webp`,
+          alt: "The finished Grid & Chaos poster, woven from orange and silver printed strips and photographed on concrete",
+          width: 1800,
+          height: 1800,
+        },
       ],
     },
     {
