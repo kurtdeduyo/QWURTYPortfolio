@@ -1023,6 +1023,20 @@
   letter-spacing: -0.045em;
 }
 
+.project-title-caret {
+  position: relative;
+}
+
+.project-title-caret::after {
+  position: absolute;
+  top: 0.13em;
+  left: 0.1em;
+  width: 0.055em;
+  height: 0.83em;
+  background: var(--orange);
+  content: '';
+}
+
 .project-subtitle {
   position: relative;
   max-width: 440px;
@@ -1056,14 +1070,14 @@
   line-height: 1.65;
 }
 
-.project-details > div,
-.project-credits > div {
+.project-details > div {
   display: grid;
   grid-template-columns: 110px minmax(0, 1fr);
   gap: 24px;
 }
 
 .project-details strong,
+.project-meta strong,
 .project-credits strong {
   color: #3d3a37;
   font-weight: 600;
@@ -1073,30 +1087,28 @@
   font-weight: 700;
 }
 
-.project-credits {
+.project-credit-block {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 14px;
+}
+
+.project-meta {
+  padding-block: 12px;
+  border-block: 1px solid rgb(52 52 52 / 18%);
   color: #343434;
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.project-credits > div:first-child {
-  margin-bottom: 4px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid rgb(52 52 52 / 22%);
-  font-size: 16px;
-}
-
-.project-credits span {
-  color: #3d3a37;
-  font-weight: 600;
-}
-
-.project-credits strong,
-.project-credits p {
-  text-align: right;
+.project-credits {
+  display: grid;
+  gap: 8px;
+  color: #343434;
+  font-size: 0.8125rem;
+  line-height: 1.55;
 }
 
 .project-visual {
@@ -1621,21 +1633,6 @@
     line-height: 1.4;
   }
 
-  .project-section > [data-name='Spine'] [data-name='Credits Section'] {
-    display: flex;
-    gap: 12px;
-    font-size: 14px;
-  }
-
-  .project-credits > div {
-    grid-template-columns: minmax(88px, 0.75fr) minmax(0, 1.25fr);
-    gap: 14px;
-  }
-
-  .project-credits > div:first-child {
-    font-size: 14px;
-  }
-
   .project-section > :last-child {
     width: 100%;
     zoom: 1;
@@ -1735,20 +1732,11 @@
     line-height: 1.35;
   }
 
-  .project-details > div,
-  .project-credits > div {
+  .project-details > div {
     grid-template-columns: 94px minmax(0, 1fr);
     gap: 18px;
   }
 
-  .project-credits {
-    gap: 7px;
-    font-size: 14px;
-  }
-
-  .project-credits > div:first-child {
-    font-size: 14px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

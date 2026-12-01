@@ -194,6 +194,66 @@ type ProjectSectionProps = {
   visualLeft?: boolean
 }
 
+function ProjectTitle({ title }: { title: string }) {
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const [typedLength, setTypedLength] = useState(title.length)
+
+  useEffect(() => {
+    const heading = headingRef.current
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
+    if (!heading || preference.matches || !("IntersectionObserver" in window)) {
+      return
+    }
+
+    let typed = 0
+    let timer: number | undefined
+    const finish = () => {
+      observer.disconnect()
+      window.clearInterval(timer)
+      setTypedLength(title.length)
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio < 0.65) return
+        observer.disconnect()
+        timer = window.setInterval(() => {
+          typed += 1
+          if (typed >= title.length) finish()
+          else setTypedLength(typed)
+        }, 58)
+      },
+      { threshold: 0.65 },
+    )
+
+    setTypedLength(0)
+    observer.observe(heading)
+    const handlePreference = () => {
+      if (preference.matches) finish()
+    }
+    preference.addEventListener("change", handlePreference)
+
+    return () => {
+      observer.disconnect()
+      window.clearInterval(timer)
+      preference.removeEventListener("change", handlePreference)
+    }
+  }, [title])
+
+  return (
+    <h2 ref={headingRef} aria-label={title}>
+      <span aria-hidden>{title.slice(0, typedLength)}</span>
+      {typedLength < title.length && (
+        <>
+          <span className="project-title-caret" aria-hidden />
+          <span className="invisible" aria-hidden>
+            {title.slice(typedLength)}
+          </span>
+        </>
+      )}
+    </h2>
+  )
+}
+
 function ProjectSection({
   accent,
   id,
@@ -225,7 +285,7 @@ function ProjectSection({
       <div className="project-spine" data-name="Spine">
         <div className="project-spine-content">
           <div data-name="Hero Section">
-            <h2>{title}</h2>
+            <ProjectTitle title={title} />
             <p className="project-subtitle">{subtitle}</p>
           </div>
           <div className="project-rule" />
@@ -245,18 +305,19 @@ function ProjectSection({
               </p>
             </div>
           </div>
-          <div className="project-rule" />
-          <div className="project-credits" data-name="Credits Section">
-            <div>
-              <span>{year}</span>
+          <div className="project-credit-block" data-name="Credits Section">
+            <p className="project-meta">
+              <time dateTime={year}>{year}</time>
+              {" · "}
               <strong>{role}</strong>
-            </div>
-            {credits.map((credit) => (
-              <div key={credit.label}>
-                <span>{credit.label}</span>
-                <p>{credit.names}</p>
-              </div>
-            ))}
+            </p>
+            <ul className="project-credits" role="list">
+              {credits.map(({ label, names }) => (
+                <li key={label}>
+                  <strong>{label}:</strong> {names}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
