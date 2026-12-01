@@ -43,7 +43,7 @@ function ScreenIdentity() {
       let delay = deleting ? 42 : 85
       if (!deleting && length === phrase.length) {
         deleting = true
-        delay = phraseIndex === screenPhrases.length - 1 ? 4200 : 1550
+        delay = phraseIndex === screenPhrases.length - 1 ? 6210 : 1550
       } else if (deleting && length === 0) {
         deleting = false
         phraseIndex = (phraseIndex + 1) % screenPhrases.length
