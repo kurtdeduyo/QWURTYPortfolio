@@ -57,7 +57,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
   }
   return (
     <div className="contact-hardware w-full max-w-[760px]" onPointerMove={tiltDevice} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
-      <svg className="block h-auto w-full overflow-visible" viewBox="-28 -25 716 590" aria-labelledby="contact-device-title">
+      <svg className="hardware-chassis block h-auto w-full overflow-visible" viewBox="-28 -25 716 590" aria-labelledby="contact-device-title">
         <title id="contact-device-title">Kurt Deduyo — Art Director. Shift the expected. Contact keyboard.</title>
         <defs>
           <linearGradient id="hw-silver" x1="0" y1="0" x2="1" y2="1">
@@ -112,6 +112,9 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
           <rect width="660" height="500" rx="22" fill="url(#hw-grain)" opacity=".3" style={{ mixBlendMode: "screen" }} pointerEvents="none" />
         </g>
 
+      </svg>
+      <div className="hardware-display-layer">
+      <svg className="block h-full w-full overflow-visible" viewBox="-28 -25 716 590" aria-label="Kurt Deduyo, Art Director. Shift the expected.">
         {/* A shallow silver screen recess, not a standing orange wedge. */}
         <polygon points={polygon([[632, 22, 0], [632, 22, 24], [632, 260, 18], [632, 260, 0]])} fill="#a4a4a4" />
         <polygon points={polygon([[28, 22, 0], [28, 22, 24], [28, 260, 18], [28, 260, 0]])} fill="#bcbcbc" />
@@ -139,6 +142,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
         </g>
 
       </svg>
+      </div>
       <nav className="contact-key-row" aria-label="Contact Kurt Deduyo">
         {contacts.map(({ label, href }, index) => (
           <a
@@ -151,7 +155,8 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
             className={`hardware-key ${index === 0 ? "is-accent" : ""}`}
             onClick={() => playKeyTap("medium")}
           >
-            <ContactIcon label={label} />
+            <span className="hardware-key-face"><ContactIcon label={label} /></span>
+            <span className="hardware-key-side" aria-hidden />
           </a>
         ))}
       </nav>

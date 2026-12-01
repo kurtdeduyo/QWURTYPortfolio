@@ -1210,10 +1210,37 @@
 
 .contact-hardware {
   position: relative;
-  transform: perspective(1400px) rotateX(0deg) rotateY(0deg);
+  transform-style: preserve-3d;
+  transform: perspective(1400px) rotateX(8deg) rotateY(-6deg);
   transform-origin: center;
   transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: transform;
+}
+
+.hardware-chassis {
+  transform: translateZ(-8px);
+}
+
+.hardware-display-layer {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(24px);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.hardware-display-layer::after {
+  position: absolute;
+  left: 7.1229%;
+  top: 47.8%;
+  width: 85.7542%;
+  height: 24px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(#c8c8c5, #8f938a);
+  border-bottom: 1px solid #70776a;
+  transform: rotateX(-90deg);
+  transform-origin: center top;
+  content: '';
 }
 
 .contact-key-row {
@@ -1225,9 +1252,12 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3.31126%;
+  transform: translateZ(12px);
+  transform-style: preserve-3d;
 }
 
 .hardware-key {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: 44px;
@@ -1235,18 +1265,81 @@
   border-radius: 13.338px;
   background: #f1f1ef;
   color: #666;
-  box-shadow: inset 0 5.002px 0 #fff;
-  filter: drop-shadow(0 6.669px 3.335px rgb(0 0 0 / 25%))
-    drop-shadow(0 0 2.501px rgb(0 0 0 / 45%));
+  box-shadow: inset 0 5.002px 0 #fff, inset 0 -2px 3px rgb(0 0 0 / 6%);
+  transform: translateZ(14px);
+  transform-style: preserve-3d;
   cursor: pointer;
   transform-origin: center;
   transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 150ms ease;
+}
+
+.hardware-key::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: #a9ada3;
+  box-shadow: 0 12px 12px -3px rgb(0 0 0 / 30%), 0 0 2px rgb(0 0 0 / 30%);
+  transform: translateZ(-14px);
+  content: '';
+}
+
+.hardware-key-face {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: #f1f1ef;
+  box-shadow: inset 0 5.002px 0 #fff, inset 0 -2px 3px rgb(0 0 0 / 6%);
+  transform: translateZ(1px);
+}
+
+.hardware-key.is-accent .hardware-key-face {
+  background: var(--orange);
+  box-shadow: inset 0 5.002px 0 #ffb28a;
+}
+
+.hardware-key::after {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 14px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(#d6d8d1, #a6ac9d);
+  transform: rotateX(-90deg);
+  transform-origin: center top;
+  content: '';
+}
+
+.hardware-key-side {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: 14px;
+  height: 100%;
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(90deg, #d6d8d1, #a6ac9d);
+  transform: rotateY(90deg);
+  transform-origin: left center;
+  pointer-events: none;
 }
 
 .hardware-key.is-accent {
   background: var(--orange);
   color: #29231f;
   box-shadow: inset 0 5.002px 0 #ffb28a;
+}
+
+.hardware-key.is-accent::before {
+  background: #a43c0a;
+}
+
+.hardware-key.is-accent::after,
+.hardware-key.is-accent .hardware-key-side {
+  background: linear-gradient(#ed5b13, #a43c0a);
 }
 
 .hardware-key svg {
@@ -1261,20 +1354,16 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .contact-hardware:hover {
-    transform: perspective(1400px) translateY(-5px) rotateX(var(--device-rx, 0deg)) rotateY(var(--device-ry, 0deg));
+    transform: perspective(1400px) translateY(-5px) rotateX(calc(8deg + var(--device-rx, 0deg))) rotateY(calc(-6deg + var(--device-ry, 0deg)));
   }
 
   .hardware-key:hover {
-    transform: translateY(-4px);
-    filter: brightness(1.035) drop-shadow(0 6.669px 3.335px rgb(0 0 0 / 25%))
-      drop-shadow(0 0 2.501px rgb(0 0 0 / 45%));
+    transform: translateZ(18px);
   }
 }
 
 .hardware-key:active {
-  transform: translateY(6px) scale(0.985);
-  filter: brightness(0.95) drop-shadow(0 6.669px 3.335px rgb(0 0 0 / 25%))
-    drop-shadow(0 0 2.501px rgb(0 0 0 / 45%));
+  transform: translateZ(5px) scale(0.985);
   transition-duration: 60ms;
 }
 
