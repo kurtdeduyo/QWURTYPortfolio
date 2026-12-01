@@ -270,6 +270,11 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
               <stop offset=".64" stopColor="#d5d5d3" />
               <stop offset="1" stopColor="#cececc" />
             </linearGradient>
+            <linearGradient id="hw-display-recess" x1="0" y1="0" x2="0" y2="1">
+              <stop stopColor="#252824" />
+              <stop offset=".4" stopColor="#424640" />
+              <stop offset="1" stopColor="#797d75" />
+            </linearGradient>
             <linearGradient id="hw-glass" x1="0" y1="0" x2="1" y2="1">
               <stop stopColor="#fafaf7" />
               <stop offset="1" stopColor="#e5e7e2" />
@@ -305,6 +310,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
 
         </svg>
         <div className="hardware-display-layer">
+          <span className="hardware-display-seat" aria-hidden />
           <span className="hardware-display-side" aria-hidden />
           <svg
             className="block h-full w-full overflow-visible"
@@ -324,6 +330,14 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
                 strokeWidth="2"
               />
               <rect width="604" height="220" rx="15" fill="#575a55" />
+              <rect
+                x="7"
+                y="7"
+                width="590"
+                height="206"
+                rx="13"
+                fill="url(#hw-display-recess)"
+              />
               <rect
                 x="14"
                 y="14"
