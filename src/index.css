@@ -25,9 +25,24 @@
   --orange: #ff6215;
   --ink: #1d1d1b;
   --cap: #f1f1ef;
+  --keyboard-metal: #bdbdbd;
+  --keyboard-metal-side: #a3a3a3;
+  --keyboard-cap-side: #c5c5c2;
   --keyboard-grain: url('/assets/45901.png');
   --keyboard-plate-edge: inset 0 1px 1px rgb(255 255 255 / 72%), inset 0 -2px 5px rgb(0 0 0 / 10%);
-  --keyboard-cap-shadow: drop-shadow(0 6.669px 3.335px rgb(0 0 0 / 25%)) drop-shadow(0 0 2.501px rgb(0 0 0 / 45%));
+  --keyboard-cap-shadow-y: 7px;
+  --keyboard-cap-shadow-blur: 3.5px;
+  --keyboard-cap-shadow-opacity: 0.37;
+  --keyboard-cap-highlight: 2.5px;
+  --keyboard-cap-cel-depth: 5px;
+  --keyboard-cap-cel-opacity: 0.23;
+  --keyboard-cap-ink: #6e6e6e;
+  --keyboard-cap-shadow: drop-shadow(
+    0 var(--keyboard-cap-shadow-y) var(--keyboard-cap-shadow-blur)
+    rgb(25 21 18 / var(--keyboard-cap-shadow-opacity))
+  );
+  --keyboard-cap-bevel: inset 0 var(--keyboard-cap-highlight) 0 rgb(255 255 255 / 66%),
+    inset 0 calc(-1 * var(--keyboard-cap-cel-depth)) 0 rgb(44 39 33 / var(--keyboard-cap-cel-opacity));
   --font-editorial: 'Inter', Arial, sans-serif;
   --type-title: clamp(36px, 2.9vw, 54px);
   --type-body: clamp(16px, 1vw, 18px);
@@ -64,13 +79,6 @@
 }
 
 .portfolio-root {
-  --hero-cap-shadow-y: 7px;
-  --hero-cap-shadow-blur: 3.5px;
-  --hero-cap-shadow-opacity: 0.37;
-  --hero-cap-highlight: 2.5px;
-  --hero-cap-cel-depth: 5px;
-  --hero-cap-cel-opacity: 0.23;
-  --hero-cap-ink: #6e6e6e;
   min-height: 100dvh;
   isolation: isolate;
 }
@@ -83,7 +91,7 @@
     rgb(255 255 255 / 30%) 48.179%,
     rgb(255 255 255 / 24.3%) 64.303%,
     rgb(255 255 255 / 30%) 96.674%
-  ) #c4c4c4;
+  ) var(--keyboard-metal);
 }
 
 /* ───────────────────────── HERO ───────────────────────── */
@@ -160,10 +168,6 @@
   pointer-events: none;
 }
 
-.hero .keyboard-plate-finish {
-  background-color: #bdbdbd;
-}
-
 [data-node-id='348:1260'] {
   pointer-events: auto;
   box-shadow: var(--keyboard-plate-edge);
@@ -208,11 +212,8 @@
 /* ───────────────────────── KEYS ───────────────────────── */
 
 .hero [data-key] {
-  --hero-key-shadow: drop-shadow(
-    0 var(--hero-cap-shadow-y) var(--hero-cap-shadow-blur)
-    var(--hero-key-shadow-color, rgb(25 21 18 / var(--hero-cap-shadow-opacity)))
-  );
-  color: var(--hero-cap-ink);
+  --hero-key-shadow: var(--keyboard-cap-shadow);
+  color: var(--keyboard-cap-ink);
   cursor: pointer;
   filter: var(--hero-key-shadow);
   transition:
@@ -224,9 +225,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow:
-    inset 0 var(--hero-cap-highlight) 0 rgb(255 255 255 / 66%),
-    inset 0 calc(-1 * var(--hero-cap-cel-depth)) 0 rgb(44 39 33 / var(--hero-cap-cel-opacity));
+  box-shadow: var(--keyboard-cap-bevel);
   pointer-events: none;
 }
 
@@ -306,8 +305,11 @@
   box-shadow: inset 0 1px 1px rgb(0 0 0 / 18%);
 }
 
-.shift-key {
-  --hero-key-shadow-color: rgb(85 36 13 / var(--hero-cap-shadow-opacity));
+.hero .shift-key {
+  --hero-key-shadow: drop-shadow(
+    0 var(--keyboard-cap-shadow-y) var(--keyboard-cap-shadow-blur)
+    rgb(85 36 13 / var(--keyboard-cap-shadow-opacity))
+  );
   z-index: 4;
   border-radius: 13px;
 }
@@ -329,7 +331,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 10px;
   color: var(--cap);
   font-family: 'Inter:Regular', sans-serif;
   font-size: 25px;
@@ -653,7 +655,7 @@
       rgb(255 255 255 / 8%) 44%,
       rgb(255 255 255 / 30%)
     ),
-    rgb(196 196 196 / 92%);
+    color-mix(in srgb, var(--keyboard-metal) 92%, transparent);
   box-shadow:
     0 24px 56px rgb(0 0 0 / 19%),
     inset 0 1px 1px white,
@@ -674,19 +676,23 @@
   min-width: 0;
   height: var(--nav-key-h);
   border-radius: var(--nav-key-r);
-  color: var(--hero-cap-ink);
-  background: rgb(241 241 239 / var(--cap-alpha));
-  box-shadow:
-    0 calc(var(--hero-cap-shadow-y) * var(--nav-ks))
-      calc(var(--hero-cap-shadow-blur) * var(--nav-ks)) rgb(25 21 18 / calc(var(--hero-cap-shadow-opacity) * var(--cap-alpha))),
-    inset 0 calc(var(--hero-cap-highlight) * var(--nav-ks)) 0 rgb(255 255 255 / calc(66% * var(--cap-alpha))),
-    inset 0 calc(-1 * var(--hero-cap-cel-depth) * var(--nav-ks)) 0 rgb(44 39 33 / calc(var(--hero-cap-cel-opacity) * var(--cap-alpha)));
+  color: var(--keyboard-cap-ink);
+  background-color: color-mix(in srgb, var(--cap) calc(var(--cap-alpha) * 100%), transparent);
   font-family: 'Inter:Regular', sans-serif;
   font-feature-settings: 'ss03' 1;
   transition:
     transform 150ms ease,
     color 150ms ease,
     background-color 150ms ease;
+}
+
+.compact-keyboard button,
+.nav-arrows i {
+  box-shadow:
+    0 calc(var(--keyboard-cap-shadow-y) * var(--nav-ks))
+      calc(var(--keyboard-cap-shadow-blur) * var(--nav-ks)) rgb(25 21 18 / calc(var(--keyboard-cap-shadow-opacity) * var(--cap-alpha))),
+    inset 0 calc(var(--keyboard-cap-highlight) * var(--nav-ks)) 0 rgb(255 255 255 / calc(66% * var(--cap-alpha))),
+    inset 0 calc(-1 * var(--keyboard-cap-cel-depth) * var(--nav-ks)) 0 rgb(44 39 33 / calc(var(--keyboard-cap-cel-opacity) * var(--cap-alpha)));
 }
 
 .compact-keyboard button[data-section='contact'] {
@@ -705,7 +711,11 @@
 
 .compact-keyboard button.is-active {
   color: var(--ink);
-  background-color: #e8e8e5;
+  background-color: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--cap), #e8e8e5 calc(var(--nav-label) * 100%)) calc(var(--cap-alpha) * 100%),
+    transparent
+  );
 }
 
 .compact-keyboard button.is-active .nav-label::after {
@@ -724,11 +734,11 @@
   position: absolute;
   top: 50%;
   left: var(--nav-key-pad);
-  color: #888;
+  color: var(--keyboard-cap-ink);
   font-size: var(--nav-key-font);
   line-height: 1;
   white-space: nowrap;
-  opacity: calc(1 - var(--nav-merge));
+  opacity: calc(1 - var(--nav-label));
   transform: translateY(-50%);
 }
 
@@ -742,17 +752,13 @@
 }
 
 .nav-arrows i {
+  --cap-alpha: 1;
   display: grid;
   flex: 1;
   place-items: center;
   border-radius: var(--nav-key-r);
-  color: #888;
+  color: var(--keyboard-cap-ink);
   background: var(--cap);
-  box-shadow:
-    0 calc(6.669px * var(--nav-ks)) calc(3.335px * var(--nav-ks))
-      rgb(0 0 0 / 25%),
-    0 0 calc(2.5px * var(--nav-ks)) rgb(0 0 0 / 45%),
-    inset 0 calc(5px * var(--nav-ks)) 0 white;
   font-size: var(--nav-key-font);
   font-style: normal;
 }
@@ -1302,7 +1308,7 @@
 }
 
 .contact-hardware::before {
-  background: #a3a3a3;
+  background: var(--keyboard-metal-side);
   transform: translateZ(-16px);
   box-shadow: var(--device-shadow-x, 0px) var(--device-shadow-y, 24px) 36px -8px rgb(0 0 0 / 20%);
   content: '';
@@ -1315,7 +1321,7 @@
   width: calc(92.17877% - 53.354px);
   height: 16px;
   border-radius: 0;
-  background: linear-gradient(#c4c4c4, #a3a3a3);
+  background: linear-gradient(var(--keyboard-metal), var(--keyboard-metal-side));
   transform: rotateX(-90deg);
   transform-origin: center top;
   content: '';
@@ -1341,7 +1347,7 @@
   width: calc(100% - 38px);
   height: 20px;
   border-radius: 0;
-  background: linear-gradient(#c4c4c4, #a3a3a3);
+  background: linear-gradient(var(--keyboard-metal), var(--keyboard-metal-side));
   transform: rotateX(-90deg);
   transform-origin: center top;
   content: '';
@@ -1353,7 +1359,7 @@
   top: 19px;
   width: 20px;
   height: calc(100% - 38px);
-  background: linear-gradient(90deg, #c4c4c4, #a3a3a3);
+  background: linear-gradient(90deg, var(--keyboard-metal), var(--keyboard-metal-side));
   transform: rotateY(90deg);
   transform-origin: left center;
   pointer-events: none;
@@ -1405,7 +1411,7 @@
   min-height: 44px;
   border-radius: 13.338px;
   background: transparent;
-  color: #888;
+  color: var(--keyboard-cap-ink);
   transform: translateZ(12px);
   transform-style: preserve-3d;
   cursor: pointer;
@@ -1420,7 +1426,7 @@
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background: #c5c5c2;
+  background: var(--keyboard-cap-side);
   transform: translateZ(-12px);
   content: '';
 }
@@ -1433,7 +1439,7 @@
   place-items: center;
   border-radius: inherit;
   background: var(--cap);
-  box-shadow: inset 0 5.002px 0 #fff;
+  box-shadow: var(--keyboard-cap-bevel);
   transform: translateZ(1px);
   filter: brightness(var(--key-light, 1)) var(--keyboard-cap-shadow);
   transition: filter 150ms ease;
@@ -1446,7 +1452,7 @@
   width: calc(100% - 26.676px);
   height: 12px;
   border-radius: 0;
-  background: linear-gradient(#e0e0dd, #c5c5c2);
+  background: linear-gradient(#e0e0dd, var(--keyboard-cap-side));
   transform: rotateX(-90deg);
   transform-origin: center top;
   content: '';
@@ -1459,7 +1465,7 @@
   width: 12px;
   height: calc(100% - 26.676px);
   border-radius: 0;
-  background: linear-gradient(90deg, #e0e0dd, #c5c5c2);
+  background: linear-gradient(90deg, #e0e0dd, var(--keyboard-cap-side));
   transform: rotateY(90deg);
   transform-origin: left center;
   pointer-events: none;
@@ -1505,7 +1511,7 @@
   }
 
   .hardware-key:hover .hardware-key-face {
-    --key-light: 1.035;
+    --key-light: 1.025;
   }
 }
 
@@ -1525,7 +1531,7 @@
   top: calc(4.41696% + 26.677px);
   width: 16px;
   height: calc(85.86572% - 53.354px);
-  background: linear-gradient(90deg, #c4c4c4, #a3a3a3);
+  background: linear-gradient(90deg, var(--keyboard-metal), var(--keyboard-metal-side));
   transform: rotateY(90deg);
   transform-origin: left center;
   pointer-events: none;

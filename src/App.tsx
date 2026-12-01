@@ -165,6 +165,9 @@ const SECTIONS: SectionName[] = ["home", "about", "works", "contact"]
 const KEYBOARD_WIDTH = 1497.229
 const KEYBOARD_HEIGHT = 640
 const TOP_ROW = { width: 1331, height: 70, offsetX: -9.36, offsetY: -238.48 }
+const TOP_ROW_GAP = 20
+const TOP_ROW_LINK_SHARE = 223 / (TOP_ROW.width - 3 * TOP_ROW_GAP)
+const TOP_ROW_CONTACT_SHARE = 1 - 3 * TOP_ROW_LINK_SHARE
 const SHIFT_CENTER = { x: 471.8, y: -12.1 }
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value))
@@ -173,8 +176,12 @@ const smoothstep = (edge0: number, edge1: number, value: number) => {
   const x = clamp01((value - edge0) / (edge1 - edge0))
   return x * x * (3 - 2 * x)
 }
-const easeInOutCubic = (x: number) =>
-  x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
+const approachDock = (top: number, dockTop: number) => {
+  const distance = Math.max(0, top - dockTop)
+  // Ease the last few pixels instead of stopping abruptly at the dock.
+  const cushion = clamp01(distance / 24)
+  return dockTop + distance * cushion * (2 - cushion)
+}
 
 type ProjectSectionProps = {
   caretColor: string
@@ -400,9 +407,9 @@ export default function App() {
   // One animation loop drives keyboard motion, the keyboard-to-nav morph,
   // scroll-linked state and the About "% complete" counter.
   useEffect(() => {
-    const reduceMotion = window.matchMedia(
+    const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
-    ).matches
+    )
     let frameId = 0
     let lastSection = ""
     let lastNavVisible = false
@@ -418,8 +425,13 @@ export default function App() {
       const vw = window.innerWidth
       const vh = window.innerHeight
       const mobile = vw < 700
+      const reduceMotion = motionPreference.matches
       const heroRect = hero.getBoundingClientRect()
       const progress = clamp01(window.scrollY / Math.max(vh * 0.72, 1))
+      const travel = reduceMotion ? 0 : progress
+      const handoff = reduceMotion
+        ? smoothstep(0.12, 0.25, progress)
+        : smoothstep(0.045, 0.12, progress)
       // 0.88 leaves more breathing room around the keyboard.
       const baseScale =
         0.88 *
@@ -428,9 +440,9 @@ export default function App() {
           (vw - (mobile ? 24 : 64)) / KEYBOARD_WIDTH,
           (heroRect.height - (mobile ? 150 : 170)) / KEYBOARD_HEIGHT,
         )
-      const scale = baseScale * (1 - progress * (mobile ? 0.3 : 0.6))
+      const scale = baseScale * (1 - travel * (mobile ? 0.3 : 0.6))
       const m = motion.current
-      const settle = 1 - smoothstep(0, 0.12, progress)
+      const settle = 1 - smoothstep(0, 0.075, progress)
 
       m.x += (m.targetX - m.x) * 0.07
       m.y += (m.targetY - m.y) * 0.07
@@ -439,47 +451,44 @@ export default function App() {
       m.dip += m.velocity
 
       const live = reduceMotion ? 0 : settle
-      const rotateX = -m.y * 8 * live + m.dip * 0.35
+      const rotateX = -m.y * 8 * live + (reduceMotion ? 0 : m.dip * 0.35)
       const rotateY = m.x * 10 * live
       const rotateZ = m.x * 0.9 * live
-      const lift = progress * -72
-      const translateY = lift + m.dip * 2.2
+      const translateY = reduceMotion ? 0 : travel * -72 + m.dip * 2.2
 
       shell.style.transform = `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`
       shell.style.setProperty("--shadow-x", `${-rotateY * 4}px`)
-      shell.style.setProperty("--shadow-y", `${m.dip * -2}px`)
+      shell.style.setProperty("--shadow-y", `${reduceMotion ? 0 : m.dip * -2}px`)
 
       const heroStyle = hero.style
       heroStyle.setProperty("--kb-scale", scale.toString())
       heroStyle.setProperty("--kb-y", `${translateY}px`)
       heroStyle.setProperty("--bg-x", `${-m.x * 18 * live}px`)
       heroStyle.setProperty("--bg-y", `${-m.y * 12 * live}px`)
-      heroStyle.setProperty(
-        "--top-row-opacity",
-        `${1 - smoothstep(0.015, 0.06, progress)}`,
-      )
+      heroStyle.setProperty("--top-row-opacity", `${1 - handoff}`)
       heroStyle.setProperty(
         "--body-opacity",
-        `${1 - smoothstep(0.08, 0.42, progress)}`,
+        `${1 - smoothstep(0.12, 0.46, progress)}`,
       )
       heroStyle.setProperty(
         "--detail-opacity",
         `${1 - smoothstep(0, 0.22, progress)}`,
       )
-      heroStyle.setProperty("--row-one-lift", `${progress * -28}px`)
-      heroStyle.setProperty("--row-two-lift", `${progress * -96}px`)
-      heroStyle.setProperty("--row-three-lift", `${progress * -164}px`)
-      heroStyle.setProperty("--row-one-scale", `${1 - progress * 0.08}`)
-      heroStyle.setProperty("--row-two-scale", `${1 - progress * 0.1}`)
-      heroStyle.setProperty("--row-three-scale", `${1 - progress * 0.12}`)
+      heroStyle.setProperty("--row-one-lift", `${travel * -28}px`)
+      heroStyle.setProperty("--row-two-lift", `${travel * -96}px`)
+      heroStyle.setProperty("--row-three-lift", `${travel * -164}px`)
+      heroStyle.setProperty("--row-one-scale", `${1 - travel * 0.08}`)
+      heroStyle.setProperty("--row-two-scale", `${1 - travel * 0.1}`)
+      heroStyle.setProperty("--row-three-scale", `${1 - travel * 0.12}`)
       heroStyle.setProperty(
         "--rows-opacity",
-        `${1 - smoothstep(0.03, 0.32, progress)}`,
+        `${1 - smoothstep(0.07, 0.37, progress)}`,
       )
 
-      // Navigation starts exactly on top of the keyboard's top row and morphs
-      // into the compact docked bar as the hero scrolls away.
-      const t = easeInOutCubic(clamp01((progress - 0.03) / 0.9))
+      // Hand off in place, then let the row dock while the arrows merge into Contact.
+      const t = reduceMotion ? 1 : smoothstep(0.115, 0.68, progress)
+      const merge = reduceMotion ? 1 : smoothstep(0.16, 0.50, progress)
+      const labels = reduceMotion ? 1 : smoothstep(0.27, 0.56, progress)
       const rowCenterX =
         heroRect.left + heroRect.width / 2 + TOP_ROW.offsetX * scale
       const rowCenterY =
@@ -492,11 +501,10 @@ export default function App() {
       const endKeyHeight = mobile ? 44 : 42
       const navStyle = nav.style
       navStyle.setProperty("--nav-x", `${lerp(rowCenterX, vw / 2, t)}px`)
-      // The row rides up with the page, then docks at the top edge.
       const dockTop = mobile ? 8 : 14
       navStyle.setProperty(
         "--nav-y",
-        `${Math.max(dockTop, lerp(rowCenterY - startHeight / 2, dockTop, t))}px`,
+        `${approachDock(lerp(rowCenterY - startHeight / 2, dockTop, t), dockTop)}px`,
       )
       navStyle.setProperty(
         "--nav-w",
@@ -507,22 +515,23 @@ export default function App() {
         `${lerp(startHeight, endKeyHeight, t)}px`,
       )
       navStyle.setProperty("--nav-pad", `${lerp(0, 5, t)}px`)
-      navStyle.setProperty("--nav-gap", `${lerp(20 * scale, 4, t)}px`)
+      navStyle.setProperty("--nav-gap", `${lerp(TOP_ROW_GAP * scale, 4, t)}px`)
       navStyle.setProperty("--nav-key-r", `${lerp(13.338 * scale, 7, t)}px`)
       navStyle.setProperty("--nav-ks", `${lerp(scale, 0.6, t)}`)
       navStyle.setProperty("--nav-key-font", `${33.346 * scale}px`)
       navStyle.setProperty("--nav-key-pad", `${20 * scale}px`)
-      navStyle.setProperty("--g-key", `${lerp(223, 1, t)}`)
-      navStyle.setProperty("--g-contact", `${lerp(602, 1, t)}`)
-      navStyle.setProperty("--nav-t", t.toString())
-      navStyle.setProperty("--nav-merge", `${clamp01(t / 0.35)}`)
-      navStyle.setProperty("--nav-label", `${clamp01((t - 0.22) / 0.33)}`)
+      // Interpolate proportions rather than raw flex weights, which bunch up at the end.
+      navStyle.setProperty("--g-key", `${lerp(TOP_ROW_LINK_SHARE, 0.25, merge)}`)
       navStyle.setProperty(
-        "--nav-opacity",
-        `${smoothstep(0.015, 0.06, progress)}`,
+        "--g-contact",
+        `${lerp(TOP_ROW_CONTACT_SHARE, 0.25, merge)}`,
       )
+      navStyle.setProperty("--nav-t", t.toString())
+      navStyle.setProperty("--nav-merge", `${merge}`)
+      navStyle.setProperty("--nav-label", `${labels}`)
+      navStyle.setProperty("--nav-opacity", `${handoff}`)
 
-      const navIsVisible = progress > 0.04
+      const navIsVisible = handoff >= 0.5
       if (navIsVisible !== lastNavVisible) {
         lastNavVisible = navIsVisible
         setNavVisible(navIsVisible)
@@ -733,6 +742,7 @@ export default function App() {
       <nav
         className={`compact-keyboard ${navVisible ? "is-visible" : ""}`}
         aria-label="Primary navigation"
+        inert={!navVisible}
         ref={navRef}
       >
         {SECTIONS.map((section) => (
@@ -836,13 +846,14 @@ export default function App() {
                 className="key-hit absolute content-stretch flex flex-col h-[70px] items-start justify-center left-[40.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[223px]"
                 data-node-id="348:1263"
                 data-key="home"
+                inert={navVisible}
                 data-weight="small"
                 aria-label="Go to home"
                 type="button"
               >
                 <div
                   aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
                   className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[88px]"
@@ -857,13 +868,14 @@ export default function App() {
                 className="key-hit absolute content-stretch flex flex-col h-[70px] items-start justify-center left-[283.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[223px]"
                 data-node-id="348:1265"
                 data-key="about"
+                inert={navVisible}
                 data-weight="small"
                 aria-label="Go to about"
                 type="button"
               >
                 <div
                   aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
                   className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[91px]"
@@ -878,13 +890,14 @@ export default function App() {
                 className="key-hit absolute content-stretch flex flex-col h-[70px] items-start justify-center left-[526.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[223px]"
                 data-node-id="348:1267"
                 data-key="works"
+                inert={navVisible}
                 data-weight="small"
                 aria-label="Go to works"
                 type="button"
               >
                 <div
                   aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
                   className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[128px]"
@@ -899,6 +912,7 @@ export default function App() {
                 className="absolute content-stretch flex flex-col h-[71px] items-center justify-center left-[769.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[187px]"
                 data-node-id="348:1269"
                 data-key="left"
+                inert={navVisible}
                 data-hint="PREV"
                 data-weight="small"
                 aria-label="Previous section"
@@ -906,7 +920,7 @@ export default function App() {
               >
                 <div
                   aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <p
                   className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
@@ -921,6 +935,7 @@ export default function App() {
                 className="absolute content-stretch flex flex-col h-[71px] items-center justify-center left-[976.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[188px]"
                 data-node-id="348:1271"
                 data-key="up"
+                inert={navVisible}
                 data-hint="TOP"
                 data-weight="small"
                 aria-label="Back to top"
@@ -928,7 +943,7 @@ export default function App() {
               >
                 <div
                   aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <p
                   className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
@@ -943,6 +958,7 @@ export default function App() {
                 className="absolute content-stretch flex flex-col h-[71px] items-center justify-center left-[1184.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[187px]"
                 data-node-id="348:1273"
                 data-key="right"
+                inert={navVisible}
                 data-hint="NEXT"
                 data-weight="small"
                 aria-label="Next section"
@@ -950,7 +966,7 @@ export default function App() {
               >
                 <div
                   aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <p
                   className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
@@ -976,7 +992,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[41px]"
@@ -998,7 +1014,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[51px]"
@@ -1020,7 +1036,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="key-cap absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="key-cap absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <span aria-hidden className="shift-ring" />
                   <span aria-hidden className="shift-ring shift-ring-late" />
@@ -1055,7 +1071,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[35px]"
@@ -1077,7 +1093,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[35px]"
@@ -1099,7 +1115,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[36px]"
@@ -1126,7 +1142,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0 text-[32px] text-center w-[189px]"
@@ -1147,7 +1163,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[51px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[23px]"
@@ -1168,7 +1184,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[30px]"
@@ -1189,7 +1205,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[31px]"
@@ -1216,7 +1232,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[47px]"
@@ -1238,7 +1254,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 rounded-[13.338px]"
                   />
                   <div className="hero-cap-highlight" />
                 </button>
@@ -1253,7 +1269,7 @@ export default function App() {
                 >
                   <div
                     aria-hidden
-                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
                     className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[32px] w-[45px]"
