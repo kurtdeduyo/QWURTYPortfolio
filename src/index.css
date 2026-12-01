@@ -64,9 +64,9 @@
 }
 
 .portfolio-root {
-  --landing-cap-depth: 4px;
-  --landing-cap-shadow-offset: 9px;
-  --landing-cap-shadow-blur: 4.5px;
+  --hero-cap-shadow-y: 7px;
+  --hero-cap-shadow-blur: 3.5px;
+  --hero-cap-highlight: 2.5px;
   min-height: 100dvh;
   isolation: isolate;
 }
@@ -134,6 +134,11 @@
   will-change: transform;
 }
 
+/* The base plate stays locked to the keys. */
+[data-node-id='348:1256'] {
+  opacity: var(--body-opacity);
+}
+
 /* A separate soft cast shadow drifts opposite the tilt so the keyboard
    reads as floating, without dragging the base plate out of alignment. */
 .keyboard-cast-shadow {
@@ -143,64 +148,41 @@
   width: 1380px;
   height: 540px;
   border-radius: 48px;
-  background: rgb(0 0 0 / 24%);
-  filter: blur(38px);
+  background: rgb(0 0 0 / 20%);
+  filter: blur(42px);
   opacity: var(--body-opacity);
   transform: translate(-50%, -50%)
-    translate3d(var(--shadow-x, 0px), calc(54px + var(--shadow-y, 0px)), 0);
+    translate3d(var(--shadow-x, 0px), calc(48px + var(--shadow-y, 0px)), 0);
   pointer-events: none;
 }
 
-.landing-keyboard-plate {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  grid-template-rows: var(--landing-nav-height) repeat(2, var(--landing-cap)) var(--landing-modifier-height);
-  gap: var(--landing-gap);
-  padding: var(--landing-rim);
-  border-radius: 26.677px;
-  box-shadow:
-    0 6px 0 #a3a39f,
-    0 14px 24px rgb(0 0 0 / 19%);
-  opacity: var(--body-opacity);
+[data-node-id='348:1260'] {
   pointer-events: auto;
-  transform: translate(-50%, -50%);
-}
-
-.landing-keyboard-plate .keyboard-plate-finish {
   box-shadow: var(--keyboard-plate-edge);
+  opacity: var(--body-opacity);
 }
 
-.landing-keyboard-grain {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--keyboard-grain) left -40px / 366.8px 366.8px;
-  mix-blend-mode: screen;
-  opacity: 0.3;
-  pointer-events: none;
+[data-node-id='348:1261'] {
+  background-image: var(--keyboard-grain);
 }
 
 /* Top row hands off to the floating navigation. */
-.landing-keyboard-nav {
-  position: relative;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: repeat(3, 223px) repeat(3, minmax(0, 1fr));
-  gap: var(--landing-gap);
+[data-node-id='348:1263'],
+[data-node-id='348:1265'],
+[data-node-id='348:1267'],
+[data-node-id='348:1269'],
+[data-node-id='348:1271'],
+[data-node-id='348:1273'] {
   opacity: var(--top-row-opacity);
 }
 
-.landing-keyboard-row {
-  position: relative;
-  display: flex;
-  gap: var(--landing-gap);
+[data-node-id='348:1275'],
+[data-node-id='348:1288'],
+[data-node-id='348:1300'] {
   opacity: var(--rows-opacity);
 }
 
 [data-node-id='348:1275'] {
-  width: max-content;
   transform: translateY(var(--row-one-lift, 0px))
     scale(var(--row-one-scale, 1));
 }
@@ -217,43 +199,33 @@
 
 /* ───────────────────────── KEYS ───────────────────────── */
 
-.landing-keyboard-plate .key-cap,
-.compact-keyboard button {
-  background-image: linear-gradient(
-    rgb(255 255 255 / calc(14% * var(--cap-alpha, 1))),
-    transparent 48%,
-    rgb(48 44 38 / calc(12% * var(--cap-alpha, 1)))
-  );
-  box-shadow:
-    inset 0 calc(1px * var(--cap-scale, 1)) 0 rgb(255 255 255 / calc(52% * var(--cap-alpha, 1))),
-    inset 0 calc(-1.5px * var(--cap-scale, 1)) 0 rgb(100 93 83 / calc(32% * var(--cap-alpha, 1))),
-    0 calc(var(--landing-cap-depth) * var(--cap-scale, 1)) 0 rgb(151 147 141 / var(--cap-alpha, 1)),
-    0 calc(var(--landing-cap-shadow-offset) * var(--cap-scale, 1))
-      calc(var(--landing-cap-shadow-blur) * var(--cap-scale, 1)) rgb(39 35 30 / calc(35% * var(--cap-alpha, 1)));
-}
-
-.landing-keyboard-plate .key-cap {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-color: var(--cap);
-  pointer-events: none;
-}
-
 .hero [data-key] {
+  --hero-key-shadow: drop-shadow(
+    0 var(--hero-cap-shadow-y) var(--hero-cap-shadow-blur)
+    var(--hero-key-shadow-color, rgb(25 21 18 / 33%))
+  );
   cursor: pointer;
+  filter: var(--hero-key-shadow);
   transition:
     transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
     filter 150ms ease;
 }
 
+.hero-cap-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 var(--hero-cap-highlight) 0 rgb(255 255 255 / 66%);
+  pointer-events: none;
+}
+
 .hero [data-key]:hover {
-  filter: brightness(1.035);
+  filter: brightness(1.025) var(--hero-key-shadow);
   transform: translateY(-4px);
 }
 
 .hero [data-key]:active {
-  filter: brightness(0.95);
+  filter: brightness(0.95) var(--hero-key-shadow);
   transform: translateY(6px) scale(0.985);
   transition-duration: 60ms;
 }
@@ -268,7 +240,7 @@
     transform: none;
   }
   35% {
-    filter: brightness(0.94);
+    filter: brightness(0.94) var(--hero-key-shadow);
     transform: translateY(7px) scale(0.98);
   }
 }
@@ -324,64 +296,40 @@
 }
 
 .shift-key {
-  --shift-key-shadow: drop-shadow(0 var(--landing-cap-depth) 0 #a83910)
-    drop-shadow(0 var(--landing-cap-shadow-offset) var(--landing-cap-shadow-blur) rgb(75 29 11 / 35%));
-  position: absolute;
+  --hero-key-shadow-color: rgb(85 36 13 / 33%);
   z-index: 4;
-  filter: var(--shift-key-shadow);
-  pointer-events: none;
-}
-
-.shift-key-cap {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* The cap, not the transparent corner of the L, receives pointer input. */
-.shift-key-face {
-  pointer-events: visiblePainted;
-}
-
-.shift-key:focus-visible {
-  outline: none;
-}
-
-.shift-key:focus-visible .shift-key-face {
-  stroke: #4b2211;
-  stroke-width: 7px;
+  border-radius: 13px;
 }
 
 .hero .shift-key:hover {
-  filter: brightness(1.045) var(--shift-key-shadow);
+  filter: saturate(1.08) brightness(1.025) var(--hero-key-shadow);
 }
 
 .hero .shift-key:active {
-  filter: brightness(0.95) var(--shift-key-shadow);
+  filter: brightness(0.95) var(--hero-key-shadow);
   transform: translateY(10px) scale(0.99);
 }
 
 .shift-key-legend {
   position: absolute;
-  bottom: 24px;
-  right: 24px;
-  display: grid;
-  justify-items: end;
-  gap: 8px;
-  color: #fff9f3;
-  font-family: var(--font-editorial);
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  right: 27px;
+  bottom: 25px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--cap);
+  font-family: 'Inter:Regular', sans-serif;
+  font-size: 25px;
   line-height: 1;
-  text-shadow: 0 1px 1px rgb(126 44 12 / 30%);
+  text-shadow: 1px 1px 2px rgb(0 0 0 / 18%);
   pointer-events: none;
 }
 
 .shift-key-legend .shift-symbol {
-  width: 42px;
-  height: 42px;
+  font-size: 42px;
+  line-height: 0.75;
 }
 
 .is-shifted .shift-key {
@@ -394,7 +342,7 @@
     transform: translateY(0);
   }
   30% {
-    filter: brightness(0.9) var(--shift-key-shadow);
+    filter: brightness(0.9) var(--hero-key-shadow);
     transform: translateY(16px) scale(0.985);
   }
 }
@@ -476,11 +424,11 @@
     transform: translateY(9px) scale(0.96);
   }
   42% {
-    filter: drop-shadow(0 34px 26px rgb(39 35 30 / 20%));
+    filter: drop-shadow(0 34px 26px rgb(0 0 0 / 26%));
     transform: translateY(-40px) scale(1.14) rotate(-5deg);
   }
   62% {
-    filter: drop-shadow(0 24px 20px rgb(39 35 30 / 18%));
+    filter: drop-shadow(0 24px 20px rgb(0 0 0 / 24%));
     transform: translateY(-26px) scale(1.08) rotate(3deg);
   }
   84% {
@@ -498,14 +446,14 @@
 @keyframes cap-flash {
   0%,
   36% {
-    background-color: var(--cap);
+    background: var(--cap);
   }
   48%,
   70% {
-    background-color: var(--orange);
+    background: var(--orange);
   }
   100% {
-    background-color: var(--cap);
+    background: var(--cap);
   }
 }
 
@@ -710,14 +658,17 @@
 
 .compact-keyboard button {
   --cap-alpha: 1;
-  --cap-scale: var(--nav-ks);
   position: relative;
   flex: var(--g-key) 1 0;
   min-width: 0;
   height: var(--nav-key-h);
   border-radius: var(--nav-key-r);
   color: #757575;
-  background-color: rgb(241 241 239 / var(--cap-alpha));
+  background: rgb(241 241 239 / var(--cap-alpha));
+  box-shadow:
+    0 calc(var(--hero-cap-shadow-y) * var(--nav-ks))
+      calc(var(--hero-cap-shadow-blur) * var(--nav-ks)) rgb(25 21 18 / calc(33% * var(--cap-alpha))),
+    inset 0 calc(var(--hero-cap-highlight) * var(--nav-ks)) 0 rgb(255 255 255 / calc(66% * var(--cap-alpha)));
   font-family: 'Inter:Regular', sans-serif;
   font-feature-settings: 'ss03' 1;
   transition:
