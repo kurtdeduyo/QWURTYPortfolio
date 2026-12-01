@@ -364,9 +364,9 @@
 .shift-key-legend {
   position: absolute;
   bottom: 24px;
-  left: 24px;
+  right: 24px;
   display: grid;
-  justify-items: start;
+  justify-items: end;
   gap: 8px;
   color: #fff9f3;
   font-family: var(--font-editorial);
