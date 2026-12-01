@@ -8,6 +8,7 @@ import {
   useState,
 } from "react"
 import qrcode from "qrcode-generator"
+import ContactDevice from "./ContactDevice"
 import {
   type KeyWeight,
   playKeyTap,
@@ -1374,73 +1375,7 @@ export default function App() {
         data-node-id="348:2018"
         data-name="Contact"
       >
-        <div className="contact-console">
-          <div className="console-housing">
-          <div className="console-main grid grid-cols-1 items-center gap-6 sm:grid-cols-[0.8fr_1.2fr] sm:gap-8">
-            <figure className="console-profile min-w-0">
-              <div className="console-screen">
-                <img
-                  alt="Portrait of Kurt Deduyo"
-                  src={imgRectangle6854}
-                  onError={(event) => {
-                    event.currentTarget.style.display = "none"
-                  }}
-                />
-                <span className="portrait-fallback" aria-hidden>KD</span>
-              </div>
-            </figure>
-          <div className="contact-copy">
-          <p className="console-name">
-            Kurt Deduyo <span>Art Director</span>
-          </p>
-          <h2>
-            <em>Shift</em> the<br />expected.
-          </h2>
-          </div>
-          </div>
-          </div>
-          <div className="console-hinge" aria-hidden />
-          <div className="console-deck">
-            <div className="console-extra-keys" aria-label="Contact Kurt">
-              {[
-                { label: "Email", href: "mailto:workwithkart@gmail.com" },
-                { label: "Instagram", href: "https://instagram.com/qwurty" },
-                { label: "LinkedIn", href: "https://ph.linkedin.com/in/kurt-deduyo-b09761377" },
-              ].map(({ label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith("https:") ? "_blank" : undefined}
-                  rel={href.startsWith("https:") ? "noreferrer" : undefined}
-                  aria-label={`${label} — contact Kurt Deduyo`}
-                  title={label}
-                  onClick={() => playKeyTap("medium")}
-                >
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    {label === "Email" ? (
-                      <>
-                        <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.7" />
-                        <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-                      </>
-                    ) : label === "Instagram" ? (
-                      <>
-                        <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.7" />
-                        <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7" />
-                        <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" />
-                      </>
-                    ) : (
-                      <>
-                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.7" />
-                        <circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" />
-                        <path d="M7.5 10.5V17M11 17v-6.5m0 3a3 3 0 0 1 6 0V17" stroke="currentColor" strokeWidth="1.9" />
-                      </>
-                    )}
-                  </svg>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
+        <ContactDevice portrait={imgRectangle6854} />
       </section>
     </div>
   )

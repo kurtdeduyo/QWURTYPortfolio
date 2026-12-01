@@ -1208,6 +1208,37 @@
 }
 /* ───────────────── CONTACT: landing texture / orange ───────────────── */
 
+.contact-hardware {
+  transition: transform 350ms ease;
+}
+
+.hardware-key {
+  cursor: pointer;
+  outline: none;
+}
+
+.hardware-key-solid {
+  transition: transform 140ms ease;
+}
+
+.hardware-key:focus-visible .hardware-focus {
+  opacity: 1;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-hardware:hover {
+    transform: translateY(-5px);
+  }
+
+  .hardware-key:hover .hardware-key-solid {
+    transform: translateY(-4px);
+  }
+}
+
+.hardware-key:active .hardware-key-solid {
+  transform: translateY(8px);
+}
+
 .contact-section {
   display: flex;
   justify-content: center;
