@@ -1329,7 +1329,7 @@ export default function App() {
           },
           { label: "Graphic Design", names: "Jotham Bunda" },
           { label: "Internals Operation", names: "Celina Felizardo" },
-          { label: "Marketing Director", names: "Ali Cabati" },
+          { label: "Marketing Director", names: "Ali Cabato" },
           { label: "Copywriter", names: "Gabrielle Papa" },
         ]}
         id="project-sans"
