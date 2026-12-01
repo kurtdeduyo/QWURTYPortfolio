@@ -46,8 +46,6 @@ const imgPangramatika = `${assetPathPrefix}/pangramatika.jpg`
 const imgPaanoFlat = `${assetPathPrefix}/paano-ka-mamamatay.jpg`
 const imgSansFlat = `${assetPathPrefix}/sans-spirit.jpg`
 const imgChuneFlat = `${assetPathPrefix}/chune.jpg`
-const imgShadows = `${assetPathPrefix}/24531.svg`
-const imgRectangle6885 = `${assetPathPrefix}/fd708.svg`
 const imgVector80 = `${assetPathPrefix}/d7389.svg`
 const imgChuneAccent = `${assetPathPrefix}/chune-accent.svg`
 const imgVector81 = `${assetPathPrefix}/abd6b.svg`
@@ -161,11 +159,55 @@ type SectionName = "home" | "about" | "works" | "contact"
 
 const SECTIONS: SectionName[] = ["home", "about", "works", "contact"]
 
-// Keyboard geometry from the Figma frame (px, relative to hero centre).
-const KEYBOARD_WIDTH = 1497.229
-const KEYBOARD_HEIGHT = 640
-const TOP_ROW = { width: 1331, height: 70, offsetX: -9.36, offsetY: -238.48 }
-const SHIFT_CENTER = { x: 471.8, y: -12.1 }
+// Keep the original fit envelope so the square caps retain their on-screen size.
+const KEYBOARD_FIT = { width: 1497.229, height: 640 }
+const CAP = 160.06
+const CAP_RADIUS = 13.338
+const GAP = 20
+const RIM = 40
+const NAV_HEIGHT = 70
+const MODIFIER_HEIGHT = 80
+const NAME_WIDTH = 2 * CAP + MODIFIER_HEIGHT
+const SPACE_WIDTH = 970
+const KEYBED_WIDTH = 2 * CAP + SPACE_WIDTH + 2 * GAP
+const PLATE_WIDTH = KEYBED_WIDTH + 2 * RIM
+const PLATE_HEIGHT = 2 * RIM + NAV_HEIGHT + 2 * CAP + MODIFIER_HEIGHT + 3 * GAP
+const TOP_ROW_Y = RIM + NAV_HEIGHT / 2 - PLATE_HEIGHT / 2
+const KEYBOARD_LAYOUT = {
+  width: PLATE_WIDTH,
+  height: PLATE_HEIGHT,
+  "--landing-cap": `${CAP}px`,
+  "--landing-gap": `${GAP}px`,
+  "--landing-rim": `${RIM}px`,
+  "--landing-nav-height": `${NAV_HEIGHT}px`,
+  "--landing-modifier-height": `${MODIFIER_HEIGHT}px`,
+  "--landing-name-width": `${NAME_WIDTH}px`,
+  "--landing-space-width": `${SPACE_WIDTH}px`,
+} as CSSProperties
+
+// Shift's two left edges are one gutter past the last cap in each row.
+const SHIFT_LEFT = RIM + NAME_WIDTH + 3 * CAP + 4 * GAP
+const SHIFT_TOP = RIM + NAV_HEIGHT + GAP
+const SHIFT_STEP = RIM + 6 * (CAP + GAP) - SHIFT_LEFT
+const SHIFT_WIDTH = PLATE_WIDTH - RIM - SHIFT_LEFT
+const SHIFT_HEIGHT = 2 * CAP + GAP
+const SHIFT_CENTER = {
+  x: SHIFT_LEFT + (SHIFT_STEP + SHIFT_WIDTH) / 2 - PLATE_WIDTH / 2,
+  y: SHIFT_TOP + SHIFT_HEIGHT / 2 - PLATE_HEIGHT / 2,
+}
+
+const shiftOutline = (() => {
+  const r = CAP_RADIUS
+  const stepY = CAP + GAP
+  const w = SHIFT_WIDTH
+  const h = SHIFT_HEIGHT
+  const corner = `A ${r} ${r} 0 0 1`
+  return `M ${SHIFT_STEP + r} 0 H ${w - r} ${corner} ${w} ${r}
+    V ${h - r} ${corner} ${w - r} ${h} H ${r} ${corner} 0 ${h - r}
+    V ${stepY + r} ${corner} ${r} ${stepY} H ${SHIFT_STEP - r}
+    A ${r} ${r} 0 0 0 ${SHIFT_STEP} ${stepY - r}
+    V ${r} ${corner} ${SHIFT_STEP + r} 0 Z`
+})()
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value))
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t
@@ -425,8 +467,8 @@ export default function App() {
         0.88 *
         Math.min(
           1,
-          (vw - (mobile ? 24 : 64)) / KEYBOARD_WIDTH,
-          (heroRect.height - (mobile ? 150 : 170)) / KEYBOARD_HEIGHT,
+          (vw - (mobile ? 24 : 64)) / KEYBOARD_FIT.width,
+          (heroRect.height - (mobile ? 150 : 170)) / KEYBOARD_FIT.height,
         )
       const scale = baseScale * (1 - progress * (mobile ? 0.3 : 0.6))
       const m = motion.current
@@ -480,14 +522,13 @@ export default function App() {
       // Navigation starts exactly on top of the keyboard's top row and morphs
       // into the compact docked bar as the hero scrolls away.
       const t = easeInOutCubic(clamp01((progress - 0.03) / 0.9))
-      const rowCenterX =
-        heroRect.left + heroRect.width / 2 + TOP_ROW.offsetX * scale
+      const rowCenterX = heroRect.left + heroRect.width / 2
       const rowCenterY =
         heroRect.top +
         heroRect.height / 2 +
-        TOP_ROW.offsetY * scale +
+        TOP_ROW_Y * scale +
         translateY
-      const startHeight = TOP_ROW.height * scale
+      const startHeight = NAV_HEIGHT * scale
       const endWidth = mobile ? vw - 16 : Math.min(560, vw - 28)
       const endKeyHeight = mobile ? 44 : 42
       const navStyle = nav.style
@@ -500,15 +541,15 @@ export default function App() {
       )
       navStyle.setProperty(
         "--nav-w",
-        `${lerp(TOP_ROW.width * scale, endWidth, t)}px`,
+        `${lerp(KEYBED_WIDTH * scale, endWidth, t)}px`,
       )
       navStyle.setProperty(
         "--nav-key-h",
         `${lerp(startHeight, endKeyHeight, t)}px`,
       )
       navStyle.setProperty("--nav-pad", `${lerp(0, 5, t)}px`)
-      navStyle.setProperty("--nav-gap", `${lerp(20 * scale, 4, t)}px`)
-      navStyle.setProperty("--nav-key-r", `${lerp(13.338 * scale, 7, t)}px`)
+      navStyle.setProperty("--nav-gap", `${lerp(GAP * scale, 4, t)}px`)
+      navStyle.setProperty("--nav-key-r", `${lerp(CAP_RADIUS * scale, 7, t)}px`)
       navStyle.setProperty("--nav-ks", `${lerp(scale, 0.6, t)}`)
       navStyle.setProperty("--nav-key-font", `${33.346 * scale}px`)
       navStyle.setProperty("--nav-key-pad", `${20 * scale}px`)
@@ -799,174 +840,161 @@ export default function App() {
           >
             <div aria-hidden className="keyboard-cast-shadow" />
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute h-[613.564px] left-[calc(50%+0.39px)] top-[calc(50%+0.41px)] w-[1497.229px]"
-              data-node-id="348:1256"
-              data-name="Shadows"
-            >
-              <div className="absolute inset-[-9.03%_-4.9%_-9.91%_-4.9%]">
-                <img
-                  alt=""
-                  className="block max-w-none size-full"
-                  src={imgShadows}
-                />
-              </div>
-            </div>
-            <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute h-[602.916px] left-[calc(50%+0.39px)] overflow-clip rounded-[26.677px] top-[calc(50%-4.91px)] w-[1430.537px]"
+              className="landing-keyboard-plate"
               data-node-id="348:1260"
               data-name="Keyboard"
               onClick={handleKeyboardClick}
               onPointerDown={handleKeyboardPointerDown}
               onPointerOver={handleKeyboardPointerOver}
+              style={KEYBOARD_LAYOUT}
             >
               <div
                 aria-hidden
-                className="keyboard-plate-finish absolute inset-0 pointer-events-none rounded-[26.677px]"
+                className="keyboard-plate-finish absolute inset-0 pointer-events-none rounded-[inherit]"
               />
               <div
-                className="absolute bg-size-[366.80434465408325px_366.80434465408325px] bg-top-left h-[1193.781px] left-0 mix-blend-screen opacity-30 top-[-40.02px] w-[1505.565px]"
+                aria-hidden
+                className="landing-keyboard-grain"
                 data-node-id="348:1261"
                 data-name="Noise"
               />
+              <div className="landing-keyboard-nav">
+                <button
+                  className="key-hit relative content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-start justify-center p-[20.008px] rounded-[13.338px]"
+                  data-node-id="348:1263"
+                  data-key="home"
+                  data-weight="small"
+                  aria-label="Go to home"
+                  type="button"
+                >
+                  <div
+                    aria-hidden
+                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  />
+                  <div
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center w-[88px]"
+                    data-node-id="348:1264"
+                    style={{ fontFeatureSettings: '"ss03" 1' }}
+                  >
+                    <p className="leading-[33.346px]">home</p>
+                  </div>
+                  <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
+                </button>
+                <button
+                  className="key-hit relative content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-start justify-center p-[20.008px] rounded-[13.338px]"
+                  data-node-id="348:1265"
+                  data-key="about"
+                  data-weight="small"
+                  aria-label="Go to about"
+                  type="button"
+                >
+                  <div
+                    aria-hidden
+                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  />
+                  <div
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center w-[91px]"
+                    data-node-id="348:1266"
+                    style={{ fontFeatureSettings: '"ss03" 1' }}
+                  >
+                    <p className="leading-[33.346px]">about</p>
+                  </div>
+                  <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
+                </button>
+                <button
+                  className="key-hit relative content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-start justify-center p-[20.008px] rounded-[13.338px]"
+                  data-node-id="348:1267"
+                  data-key="works"
+                  data-weight="small"
+                  aria-label="Go to works"
+                  type="button"
+                >
+                  <div
+                    aria-hidden
+                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  />
+                  <div
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center w-[128px]"
+                    data-node-id="348:1268"
+                    style={{ fontFeatureSettings: '"ss03" 1' }}
+                  >
+                    <p className="leading-[33.346px]">works</p>
+                  </div>
+                  <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
+                </button>
+                <button
+                  className="relative content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[20.008px] rounded-[13.338px]"
+                  data-node-id="348:1269"
+                  data-key="left"
+                  data-hint="PREV"
+                  data-weight="small"
+                  aria-label="Previous section"
+                  type="button"
+                >
+                  <div
+                    aria-hidden
+                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  />
+                  <p
+                    className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center whitespace-nowrap"
+                    data-node-id="348:1270"
+                    style={{ fontFeatureSettings: '"ss03" 1' }}
+                  >
+                    ◀︎
+                  </p>
+                  <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
+                </button>
+                <button
+                  className="relative content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[20.008px] rounded-[13.338px]"
+                  data-node-id="348:1271"
+                  data-key="up"
+                  data-hint="TOP"
+                  data-weight="small"
+                  aria-label="Back to top"
+                  type="button"
+                >
+                  <div
+                    aria-hidden
+                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  />
+                  <p
+                    className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center whitespace-nowrap"
+                    data-node-id="348:1272"
+                    style={{ fontFeatureSettings: '"ss03" 1' }}
+                  >
+                    ▲
+                  </p>
+                  <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
+                </button>
+                <button
+                  className="relative content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[20.008px] rounded-[13.338px]"
+                  data-node-id="348:1273"
+                  data-key="right"
+                  data-hint="NEXT"
+                  data-weight="small"
+                  aria-label="Next section"
+                  type="button"
+                >
+                  <div
+                    aria-hidden
+                    className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
+                  />
+                  <p
+                    className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center whitespace-nowrap"
+                    data-node-id="348:1274"
+                    style={{ fontFeatureSettings: '"ss03" 1' }}
+                  >
+                    ▶︎
+                  </p>
+                  <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
+                </button>
+              </div>
               <div
-                className="absolute drop-shadow-[0px_1.667px_1.667px_rgba(0,0,0,0.1)] h-[70.026px] left-[40.02px] top-[32.87px] w-[190.071px]"
-                data-node-id="348:1262"
-              />
-              <button
-                className="key-hit absolute content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col h-[70px] items-start justify-center left-[40.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[223px]"
-                data-node-id="348:1263"
-                data-key="home"
-                data-weight="small"
-                aria-label="Go to home"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <div
-                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center w-[88px]"
-                  data-node-id="348:1264"
-                  style={{ fontFeatureSettings: '"ss03" 1' }}
-                >
-                  <p className="leading-[33.346px]">home</p>
-                </div>
-                <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
-              </button>
-              <button
-                className="key-hit absolute content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col h-[70px] items-start justify-center left-[283.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[223px]"
-                data-node-id="348:1265"
-                data-key="about"
-                data-weight="small"
-                aria-label="Go to about"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <div
-                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center w-[91px]"
-                  data-node-id="348:1266"
-                  style={{ fontFeatureSettings: '"ss03" 1' }}
-                >
-                  <p className="leading-[33.346px]">about</p>
-                </div>
-                <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
-              </button>
-              <button
-                className="key-hit absolute content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col h-[70px] items-start justify-center left-[526.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[223px]"
-                data-node-id="348:1267"
-                data-key="works"
-                data-weight="small"
-                aria-label="Go to works"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <div
-                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center w-[128px]"
-                  data-node-id="348:1268"
-                  style={{ fontFeatureSettings: '"ss03" 1' }}
-                >
-                  <p className="leading-[33.346px]">works</p>
-                </div>
-                <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
-              </button>
-              <button
-                className="absolute content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col h-[71px] items-center justify-center left-[769.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[187px]"
-                data-node-id="348:1269"
-                data-key="left"
-                data-hint="PREV"
-                data-weight="small"
-                aria-label="Previous section"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center whitespace-nowrap"
-                  data-node-id="348:1270"
-                  style={{ fontFeatureSettings: '"ss03" 1' }}
-                >
-                  ◀︎
-                </p>
-                <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
-              </button>
-              <button
-                className="absolute content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col h-[71px] items-center justify-center left-[976.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[188px]"
-                data-node-id="348:1271"
-                data-key="up"
-                data-hint="TOP"
-                data-weight="small"
-                aria-label="Back to top"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center whitespace-nowrap"
-                  data-node-id="348:1272"
-                  style={{ fontFeatureSettings: '"ss03" 1' }}
-                >
-                  ▲
-                </p>
-                <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
-              </button>
-              <button
-                className="absolute content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col h-[71px] items-center justify-center left-[1184.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[187px]"
-                data-node-id="348:1273"
-                data-key="right"
-                data-hint="NEXT"
-                data-weight="small"
-                aria-label="Next section"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center whitespace-nowrap"
-                  data-node-id="348:1274"
-                  style={{ fontFeatureSettings: '"ss03" 1' }}
-                >
-                  ▶︎
-                </p>
-                <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
-              </button>
-              <div
-                className="absolute content-stretch drop-shadow-[0px_1.667px_1.667px_rgba(0,0,0,0.1)] flex gap-[20px] items-start left-[40.01px] top-[123.38px]"
+                className="landing-keyboard-row"
                 data-node-id="348:1275"
               >
                 <button
-                  className="letter-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                  className="letter-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-(--landing-cap)"
                   data-node-id="348:1276"
                   data-key="q"
                   data-weight="medium"
@@ -988,7 +1016,7 @@ export default function App() {
                   <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
                 </button>
                 <button
-                  className="letter-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                  className="letter-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-(--landing-cap)"
                   data-node-id="348:1278"
                   data-key="w"
                   data-weight="medium"
@@ -1010,7 +1038,7 @@ export default function App() {
                   <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
                 </button>
                 <button
-                  className="letter-key e-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                  className="letter-key e-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-(--landing-cap)"
                   data-node-id="348:1280"
                   data-key="e"
                   data-weight="medium"
@@ -1045,7 +1073,7 @@ export default function App() {
                   <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
                 </button>
                 <button
-                  className="letter-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                  className="letter-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-(--landing-cap)"
                   data-node-id="348:1282"
                   data-key="r"
                   data-weight="medium"
@@ -1067,7 +1095,7 @@ export default function App() {
                   <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
                 </button>
                 <button
-                  className="letter-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                  className="letter-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-(--landing-cap)"
                   data-node-id="348:1284"
                   data-key="t"
                   data-weight="medium"
@@ -1089,7 +1117,7 @@ export default function App() {
                   <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
                 </button>
                 <button
-                  className="letter-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                  className="letter-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-(--landing-cap)"
                   data-node-id="348:1286"
                   data-key="y"
                   data-weight="medium"
@@ -1112,11 +1140,11 @@ export default function App() {
                 </button>
               </div>
               <div
-                className="absolute content-stretch drop-shadow-[0px_1.667px_1.667px_rgba(0,0,0,0.1)] flex gap-[20.008px] items-start left-[40.01px] top-[303.45px] w-[1333.834px]"
+                className="landing-keyboard-row"
                 data-node-id="348:1288"
               >
                 <button
-                  className="content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col h-[160.06px] items-start justify-end p-[20.008px] relative rounded-[13.338px] shrink-0 w-[400.15px]"
+                  className="content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-start justify-end p-[20.008px] relative rounded-[13.338px] shrink-0 w-(--landing-name-width)"
                   data-node-id="348:1289"
                   data-key="name"
                   data-hint="ABOUT"
@@ -1139,7 +1167,7 @@ export default function App() {
                 </button>
                 <button
                   aria-label="Press number 1"
-                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-(--landing-cap)"
                   data-key="1"
                   data-node-id="348:1291"
                   data-weight="medium"
@@ -1160,7 +1188,7 @@ export default function App() {
                 </button>
                 <button
                   aria-label="Press number 2"
-                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-(--landing-cap)"
                   data-key="2"
                   data-node-id="348:1294"
                   data-weight="medium"
@@ -1181,7 +1209,7 @@ export default function App() {
                 </button>
                 <button
                   aria-label="Press number 3"
-                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
+                  className="project-key content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-(--landing-cap)"
                   data-key="3"
                   data-node-id="348:1297"
                   data-weight="medium"
@@ -1202,11 +1230,11 @@ export default function App() {
                 </button>
               </div>
               <div
-                className="absolute content-stretch drop-shadow-[0px_1.667px_1.667px_rgba(0,0,0,0.1)] flex gap-[20.008px] items-start left-[39.88px] top-[483.87px] w-[1334px]"
+                className="landing-keyboard-row"
                 data-node-id="348:1300"
               >
                 <button
-                  className="content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col h-[80.03px] items-start justify-end p-[20.008px] relative rounded-[13.338px] shrink-0 w-[160.06px]"
+                  className="content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-start justify-end p-[20.008px] relative rounded-[13.338px] shrink-0 w-(--landing-cap)"
                   data-node-id="348:1301"
                   data-key="ad"
                   data-hint="CONTACT"
@@ -1228,7 +1256,7 @@ export default function App() {
                   <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
                 </button>
                 <button
-                  className="content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col h-[80px] items-center justify-between p-[20.008px] relative rounded-[13.338px] shrink-0 w-[970px]"
+                  className="content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-center justify-between p-[20.008px] relative rounded-[13.338px] shrink-0 w-(--landing-space-width)"
                   data-node-id="348:1303"
                   data-key="space"
                   data-hint="NEXT SECTION"
@@ -1243,7 +1271,7 @@ export default function App() {
                   <div className="absolute inset-0 rounded-[inherit] shadow-[inset_0px_5.002px_0px_0px_white]" />
                 </button>
                 <button
-                  className="content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col h-[80.03px] items-start justify-end p-[20.008px] relative rounded-[13.338px] shrink-0 w-[160.06px]"
+                  className="content-stretch drop-shadow-[0px_6.669px_3.335px_rgba(0,0,0,0.25),0px_0px_2.501px_rgba(0,0,0,0.45)] flex flex-col items-start justify-end p-[20.008px] relative rounded-[13.338px] shrink-0 w-(--landing-cap)"
                   data-node-id="348:1305"
                   data-key="option"
                   data-hint="SOUND"
@@ -1267,25 +1295,61 @@ export default function App() {
               </div>
               <button
                 aria-label="Activate QWURTY and explore"
-                className="shift-key absolute h-[338.46px] left-[1002.04px] top-[125.05px] w-[369.305px]"
+                className="shift-key"
                 data-node-id="348:1307"
                 data-key="shift"
                 data-weight="large"
+                style={{
+                  left: SHIFT_LEFT,
+                  top: SHIFT_TOP,
+                  width: SHIFT_WIDTH,
+                  height: SHIFT_HEIGHT,
+                }}
                 type="button"
               >
-                <div className="absolute inset-[-1.48%_-1.81%_-3.94%_-1.81%]">
-                  <img
-                    alt=""
-                    className="block max-w-none size-full"
-                    src={imgRectangle6885}
+                <svg
+                  aria-hidden
+                  className="shift-key-cap"
+                  viewBox={`0 0 ${SHIFT_WIDTH} ${SHIFT_HEIGHT}`}
+                >
+                  <defs>
+                    <linearGradient id="landing-shift-fill" x2="0" y2="1">
+                      <stop stopColor="#ff793c" />
+                      <stop offset="1" stopColor="#f3550f" />
+                    </linearGradient>
+                    <linearGradient id="landing-shift-bevel" x2="0" y2="1">
+                      <stop stopColor="#ffd0ab" />
+                      <stop offset="1" stopColor="#b84212" />
+                    </linearGradient>
+                    <clipPath id="landing-shift-outline">
+                      <path d={shiftOutline} />
+                    </clipPath>
+                  </defs>
+                  <path
+                    className="shift-key-face"
+                    clipPath="url(#landing-shift-outline)"
+                    d={shiftOutline}
+                    fill="url(#landing-shift-fill)"
+                    stroke="url(#landing-shift-bevel)"
+                    strokeWidth="3"
                   />
-                </div>
-                <span className="shift-key-legend" aria-hidden>
-                  <span className="shift-symbol">⇧</span>
+                </svg>
+                <span
+                  aria-hidden
+                  className="shift-key-legend"
+                  style={{ insetInlineStart: SHIFT_STEP }}
+                >
+                  <svg viewBox="0 0 48 48" className="shift-symbol" fill="none">
+                    <path
+                      d="M24 5 43 24H33V43H15V24H5Z"
+                      stroke="currentColor"
+                      strokeLinejoin="round"
+                      strokeWidth="3.5"
+                    />
+                  </svg>
                   <span>SHIFT</span>
                 </span>
               </button>
-              <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_1.667px_1.667px_0px_0px_rgba(255,255,255,0.25)]" />
             </div>
           </div>
         </div>
