@@ -10,6 +10,7 @@ import {
 import qrcode from "qrcode-generator"
 import { Link, useNavigate } from "react-router"
 import ContactDevice from "./ContactDevice"
+import DeskScene from "./DeskScene"
 import ProjectSection from "./ProjectSection"
 import {
   type KeyWeight,
@@ -26,7 +27,6 @@ import {
 } from "./projectCollections"
 
 const assetPathPrefix = "/assets"
-const imgCuttingMat = `${assetPathPrefix}/cutting-mat.svg`
 const imgGroup1171275350 = `${assetPathPrefix}/b5033.png`
 const imgUnion = `${assetPathPrefix}/eefa4.png`
 const imgUnion1 = `${assetPathPrefix}/cce8f.png`
@@ -634,7 +634,7 @@ export default function App() {
 
       <div
         id="home"
-        className="hero bg-[#d9d9d9] content-stretch flex flex-col gap-[10px] h-svh min-h-[720px] items-center justify-center overflow-clip relative shrink-0 w-full"
+        className="hero desk-surface content-stretch flex flex-col gap-[10px] h-svh min-h-[720px] items-center justify-center overflow-clip relative shrink-0 w-full"
         data-node-id="348:1251"
         data-name="HERO"
         onPointerCancel={resetHeroPointer}
@@ -648,18 +648,7 @@ export default function App() {
           } as CSSProperties
         }
       >
-        <div
-          className="hero-mat h-[1111px] relative shrink-0 w-[1920px]"
-          data-node-id="348:2057"
-        >
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <img
-              alt=""
-              className="absolute left-0 max-w-none size-full top-0"
-              src={imgCuttingMat}
-            />
-          </div>
-        </div>
+        <DeskScene view="home" />
         <div aria-hidden className="hero-shift-wave" />
         <div className="keyboard-center">
           <div
@@ -1307,10 +1296,11 @@ export default function App() {
       />
       <section
         id="contact"
-        className="contact-section relative shrink-0 w-full"
+        className="contact-section desk-surface relative shrink-0 w-full"
         data-node-id="348:2018"
         data-name="Contact"
       >
+        <DeskScene view="contact" />
         <ContactDevice portrait={contactPortrait} />
       </section>
     </div>
