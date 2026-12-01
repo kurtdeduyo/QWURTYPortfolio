@@ -1226,22 +1226,22 @@
   left: 3.91061%;
   top: 4.23729%;
   width: 92.17877%;
-  height: 84.74576%;
-  border-radius: 22px;
-  background: #a9aaa7;
-  transform: translateZ(-10px);
-  box-shadow: 0 26px 38px -8px rgb(0 0 0 / 25%), 0 2px 4px rgb(0 0 0 / 20%);
+  height: 88.13559%;
+  border-radius: 26.677px;
+  background: linear-gradient(110deg, #b0b1ac, #92958c);
+  transform: translateZ(-12px);
+  box-shadow: 0 24px 36px -8px rgb(0 0 0 / 23%), 0 2px 4px rgb(0 0 0 / 16%);
   content: '';
 }
 
 .contact-hardware::after {
   position: absolute;
   left: 3.91061%;
-  top: 88.98305%;
+  top: 92.37288%;
   width: 92.17877%;
-  height: 10px;
-  border-radius: 0 0 12px 12px;
-  background: linear-gradient(#c4c4c4, #969893);
+  height: 12px;
+  border-radius: 0 0 17px 17px;
+  background: linear-gradient(#d0d1cc, #b9bbb3 30%, #969a8e);
   transform: rotateX(-90deg);
   transform-origin: center top;
   content: '';
@@ -1308,8 +1308,8 @@
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background: #a9ada3;
-  box-shadow: 0 12px 12px -3px rgb(0 0 0 / 30%), 0 0 2px rgb(0 0 0 / 30%);
+  background: #adafa8;
+  box-shadow: 0 8px 9px -3px rgb(0 0 0 / 24%), 0 0 2px rgb(0 0 0 / 30%);
   transform: translateZ(-8px);
   content: '';
 }
@@ -1321,14 +1321,27 @@
   display: grid;
   place-items: center;
   border-radius: inherit;
-  background: #f1f1ef;
-  box-shadow: inset 0 5.002px 0 #fff, inset 0 -2px 3px rgb(0 0 0 / 6%);
+  background: linear-gradient(145deg, #f5f5f2, #f1f1ef 60%, #eaeae6);
+  box-shadow:
+    inset 0 5.002px 0 #fff,
+    inset 1px 0 1px rgb(255 255 255 / 70%),
+    inset -1px -2px 3px rgb(0 0 0 / 6%);
   transform: translateZ(1px);
 }
 
+.hardware-key-face::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url('/assets/45901.png') left top / 366px 366px;
+  opacity: 0.045;
+  pointer-events: none;
+  content: '';
+}
+
 .hardware-key.is-accent .hardware-key-face {
-  background: var(--orange);
-  box-shadow: inset 0 5.002px 0 #ffb28a;
+  background: linear-gradient(145deg, #ff762e, var(--orange) 60%, #f15a10);
+  box-shadow: inset 0 5.002px 0 #ffb28a, inset -1px -2px 3px rgb(126 37 0 / 12%);
 }
 
 .hardware-key::after {
@@ -1373,6 +1386,7 @@
 }
 
 .hardware-key svg {
+  position: relative;
   width: clamp(26px, 3vw, 44px);
   height: clamp(26px, 3vw, 44px);
 }

@@ -52,7 +52,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
         <title id="contact-device-title">Kurt Deduyo — Art Director. Shift the expected. Contact keyboard.</title>
         <defs>
           <linearGradient id="hw-silver" x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#dedede" /><stop offset=".31" stopColor="#c4c4c4" /><stop offset=".48" stopColor="#dedede" /><stop offset=".64" stopColor="#d8d8d8" /><stop offset="1" stopColor="#dedede" />
+            <stop stopColor="#e6e6e4" /><stop offset=".31" stopColor="#c5c5c4" /><stop offset=".48" stopColor="#dededd" /><stop offset=".64" stopColor="#d5d5d3" /><stop offset="1" stopColor="#cececc" />
           </linearGradient>
           <linearGradient id="hw-side" x1="0" y1="0" x2="0" y2="1">
             <stop stopColor="#b3b5b0" /><stop offset="1" stopColor="#777b75" />
@@ -70,7 +70,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
             <stop stopColor="#f1f1ef" /><stop offset=".85" stopColor="#f1f1ef" /><stop offset="1" stopColor="#e9e9e6" />
           </linearGradient>
           <linearGradient id="hw-glass" x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#fafbf6" /><stop offset="1" stopColor="#e1e5dc" />
+            <stop stopColor="#fafaf7" /><stop offset="1" stopColor="#e5e7e2" />
           </linearGradient>
           <linearGradient id="hw-reflection" x1="0" y1="0" x2="1" y2=".5">
             <stop stopColor="#fff" stopOpacity=".3" /><stop offset=".48" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".12" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
@@ -89,15 +89,20 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
             <path d="M0 3.5h4" stroke="#29392b" strokeWidth=".6" opacity=".065" />
           </pattern>
           <linearGradient id="hw-portrait-rim" x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor="#82877e" /><stop offset=".55" stopColor="#bfc5b9" /><stop offset="1" stopColor="#f9faf5" />
+            <stop stopColor="#8a8e86" /><stop offset=".55" stopColor="#c8cbc3" /><stop offset="1" stopColor="#f9faf6" />
           </linearGradient>
           <clipPath id="hw-portrait-clip"><rect x="34" y="28" width="192" height="181" rx="5" /></clipPath>
         </defs>
 
         {/* Keep surfaces flat here; depth is supplied once by the CSS chassis. */}
         <g>
-          <rect width="660" height="500" rx="22" fill="url(#hw-silver)" stroke="#f6f6f2" strokeWidth="2" />
-          <rect width="660" height="500" rx="22" fill="url(#hw-grain)" opacity=".3" style={{ mixBlendMode: "screen" }} pointerEvents="none" />
+          <rect width="660" height="520" rx="26.677" fill="url(#hw-silver)" stroke="#f6f6f2" strokeWidth="2" />
+          <rect x="3" y="3" width="654" height="514" rx="24" fill="none" stroke="#fff" strokeOpacity=".4" />
+          <rect x="7" y="7" width="646" height="506" rx="21" fill="none" stroke="#8b8d87" strokeOpacity=".12" />
+          <rect width="660" height="520" rx="26.677" fill="url(#hw-grain)" opacity=".22" style={{ mixBlendMode: "screen" }} pointerEvents="none" />
+          {[23, 234.333, 445.667].map((x) => (
+            <rect key={x} x={x - 2} y="298" width="195.333" height="195.333" rx="15.338" fill="#a5a7a0" fillOpacity=".55" stroke="#f3f3ee" strokeOpacity=".3" />
+          ))}
         </g>
 
       </svg>
@@ -105,7 +110,8 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
       <svg className="block h-full w-full overflow-visible" viewBox="23 4 614 255" aria-label="Kurt Deduyo, Art Director. Shift the expected.">
         <g transform="matrix(1 0 0 1.012605 28 10)">
           <rect x="-5" y="-6" width="614" height="250" rx="19" fill="url(#hw-silver)" stroke="#f8f8f5" strokeWidth="2" />
-          <rect width="604" height="238" rx="15" fill="#555753" />
+          <rect width="604" height="238" rx="15" fill="#575a55" />
+          <rect x="2" y="2" width="600" height="234" rx="14" fill="none" stroke="#82867d" strokeOpacity=".5" />
           <rect x="14" y="14" width="576" height="210" rx="12" fill="url(#hw-glass)" stroke="#151813" strokeWidth="2" />
           <rect x="28" y="22" width="204" height="193" rx="9" fill="url(#hw-portrait-rim)" />
           <rect x="32" y="26" width="196" height="185" rx="6" fill="#eef2e8" stroke="#8c9685" strokeWidth=".6" />
