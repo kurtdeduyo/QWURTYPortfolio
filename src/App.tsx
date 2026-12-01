@@ -24,7 +24,6 @@ import {
   PROJECT_COLLECTIONS,
   projectCollectionPath,
 } from "./projectCollections"
-import { installPortfolioPaging } from "./portfolioPaging"
 
 const assetPathPrefix = "/assets"
 const imgCuttingMat = `${assetPathPrefix}/cutting-mat.svg`
@@ -196,7 +195,6 @@ const approachDock = (top: number, dockTop: number) => {
 
 export default function App() {
   const navigate = useNavigate()
-  const portfolioRef = useRef<HTMLDivElement>(null)
   const heroRef = useRef<HTMLDivElement>(null)
   const keyboardShellRef = useRef<HTMLDivElement>(null)
   const navRef = useRef<HTMLElement>(null)
@@ -232,11 +230,6 @@ export default function App() {
   useEffect(() => {
     setSoundEnabled(soundOn)
   }, [soundOn])
-
-  useEffect(() => {
-    const portfolio = portfolioRef.current
-    if (portfolio) return installPortfolioPaging(portfolio)
-  }, [])
 
   // One animation loop drives keyboard motion, the keyboard-to-nav morph,
   // scroll-linked state and the About "% complete" counter.
@@ -414,7 +407,7 @@ export default function App() {
   }, [])
 
   const goTo = (section: SectionName) => {
-    document.getElementById(section)?.scrollIntoView({ behavior: "instant", block: "start" })
+    document.getElementById(section)?.scrollIntoView({ block: "start" })
   }
 
   const goRelative = (direction: 1 | -1) => {
@@ -602,7 +595,6 @@ export default function App() {
       } ${soundOn ? "" : "is-muted"}`}
       data-node-id="348:1250"
       data-name="aaaaaaaa"
-      ref={portfolioRef}
     >
       <nav
         className={`compact-keyboard ${navVisible ? "is-visible" : ""}`}

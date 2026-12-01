@@ -84,8 +84,18 @@
 }
 
 html:has(.portfolio-root) {
-  scroll-behavior: auto;
   scroll-padding-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.portfolio-root) {
+    scroll-snap-type: y proximity;
+  }
+
+  .portfolio-root > :is(#home, #about, .project-section, #contact) {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
 }
 
 .portfolio-root > :is(#about, .project-section, #contact) {
