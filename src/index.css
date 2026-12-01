@@ -337,10 +337,6 @@ html:has(.portfolio-root) {
   white-space: nowrap;
 }
 
-.hero-key-legend {
-  font-size: 33.346px;
-}
-
 /* Option key: sound LED. */
 .hero [data-key='option']::before {
   position: absolute;
@@ -388,12 +384,14 @@ html:has(.portfolio-root) {
   gap: 10px;
   color: var(--cap);
   font-family: 'Inter:Regular', sans-serif;
+  font-size: 25px;
   line-height: 1;
   text-shadow: 1px 1px 2px rgb(0 0 0 / 18%);
   pointer-events: none;
 }
 
 .shift-key-legend .shift-symbol {
+  font-size: 42px;
   line-height: 0.75;
 }
 
@@ -789,7 +787,7 @@ html:has(.portfolio-root) {
   top: 50%;
   left: var(--nav-key-pad);
   color: var(--keyboard-cap-ink);
-  font-size: var(--nav-key-font);
+  font-size: var(--nav-text-font, var(--nav-key-font));
   line-height: 1;
   white-space: nowrap;
   opacity: calc(1 - var(--nav-label));
