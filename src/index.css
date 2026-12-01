@@ -1261,8 +1261,8 @@
 
 .console-main {
   position: relative;
-  transform: perspective(1000px) rotateX(-13deg);
-  transform-origin: center top;
+  transform: perspective(900px) rotateX(22deg);
+  transform-origin: center bottom;
   backface-visibility: hidden;
   top: 0;
   margin: 6px 6px 0;
@@ -1278,11 +1278,30 @@
     inset 2px 4px 10px rgb(0 0 0 / 18%),
     0 0 0 3px #e2e2df,
     0 0 0 6px #bcbdb9,
-    0 5px 0 6px #aeb0aa,
-    0 10px 0 6px #959891,
-    0 13px 2px 6px #80847b,
-    0 22px 14px 0 rgb(0 0 0 / 28%),
+    0 5px 0 6px #c4c5c1,
+    0 12px 0 6px #b1b3ad,
+    0 20px 0 6px #989c92,
+    0 28px 2px 6px #777d70,
+    0 40px 18px -5px rgb(0 0 0 / 36%),
     0 -2px 4px 6px rgb(255 255 255 / 55%);
+}
+
+.console-main::before {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  bottom: -36px;
+  height: 24px;
+  border-radius: 0 0 13px 13px;
+  border-top: 1px solid rgb(255 255 255 / 60%);
+  border-bottom: 2px solid #767a71;
+  background:
+    url('/assets/45901.png') left top / 366px 366px,
+    linear-gradient(180deg, #c4c6bf, #aeb1a7 55%, #92978a);
+  background-blend-mode: soft-light, normal;
+  box-shadow: inset 0 2px 1px rgb(255 255 255 / 35%), 0 5px 5px rgb(0 0 0 / 18%);
+  pointer-events: none;
+  content: '';
 }
 
 .console-main::after {
@@ -1297,7 +1316,7 @@
 }
 
 .console-hinge {
-  height: 38px;
+  height: 52px;
 }
 
 .console-deck {
@@ -1305,9 +1324,12 @@
   grid-template-columns: 1fr;
   align-items: end;
   gap: 18px;
-  padding: 0 0 10px;
-  border: 0;
-  background: transparent;
+  padding: 12px 12px 23px;
+  border: 1px solid #a7a9a3;
+  border-bottom-color: #dedfd9;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #a5a8a0, #bfc1b9);
+  box-shadow: inset 0 4px 7px rgb(0 0 0 / 20%), 0 1px 0 rgb(255 255 255 / 60%);
 }
 
 .console-extra-keys {
@@ -1331,18 +1353,29 @@
   border-radius: 10px;
   background: linear-gradient(145deg, #f7f7f4, #f1f1ef 65%, #e4e4e0);
   box-shadow:
-    inset 0 5px 0 #fff,
-    inset 3px 0 3px rgb(255 255 255 / 55%),
-    inset -2px -3px 4px rgb(0 0 0 / 6%),
-    0 4px 0 #c5c5c0,
-    0 8px 0 #aaa,
-    0 12px 6px rgb(0 0 0 / 28%),
+    inset 0 6px 0 #fff,
+    inset 5px 0 5px rgb(255 255 255 / 65%),
+    inset -5px -6px 7px rgb(0 0 0 / 12%),
+    0 5px 0 #c5c5c0,
+    0 10px 0 #aaa,
+    0 14px 0 #898d82,
+    0 20px 9px rgb(0 0 0 / 32%),
     0 0 2.501px rgb(0 0 0 / 45%);
   transform: none;
   color: #454545;
   font-size: 14px;
   cursor: pointer;
   transition: transform 150ms ease;
+}
+
+.console-extra-keys a::after {
+  position: absolute;
+  inset: 8px 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  box-shadow: inset 0 -2px 4px rgb(0 0 0 / 3%);
+  pointer-events: none;
+  content: '';
 }
 
 .console-extra-keys a svg {
@@ -1355,10 +1388,11 @@
   color: #29231f;
   box-shadow:
     inset 0 5px 0 #ffb28a,
-    inset -2px -3px 4px rgb(120 35 0 / 10%),
+    inset -5px -6px 7px rgb(120 35 0 / 14%),
     0 4px 0 #d94c09,
     0 8px 0 #af3c06,
-    0 12px 6px rgb(0 0 0 / 28%),
+    0 14px 0 #873209,
+    0 20px 9px rgb(0 0 0 / 32%),
     0 0 2.501px rgb(0 0 0 / 45%);
 }
 
@@ -1387,7 +1421,7 @@
   }
 
   .console-main {
-    transform: perspective(1000px) rotateX(-8deg);
+    transform: perspective(1000px) rotateX(12deg);
   }
 }
 
