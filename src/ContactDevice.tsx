@@ -12,7 +12,7 @@ const contacts = [
     detail: "Kurt Deduyo",
     href: "https://ph.linkedin.com/in/kurt-deduyo-b09761377",
   },
-  { label: "Behance", detail: "kurtdeduyo", href: "https://www.behance.net/kurtdeduyo" },
+  { label: "Behance", detail: "Kurt Deduyo", href: "https://www.behance.net/kurtdeduyo" },
 ]
 
 const screenPhrases = [
