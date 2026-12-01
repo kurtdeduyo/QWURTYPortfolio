@@ -1223,28 +1223,54 @@
 
 .contact-section .contact-console {
   position: relative;
-  width: min(100%, 900px);
-  padding: clamp(24px, 4vw, 48px);
+  isolation: isolate;
+  width: min(100%, 780px);
+  padding: clamp(20px, 3vw, 32px);
   border: 1px solid rgb(255 255 255 / 60%);
-  border-radius: 28px;
+  border-radius: 26px;
   background:
-    linear-gradient(110deg, rgb(255 255 255 / 25%), transparent 45%, rgb(255 255 255 / 18%)),
+    linear-gradient(102deg, rgb(255 255 255 / 30%) 3%, transparent 31%, rgb(255 255 255 / 30%) 48%, rgb(255 255 255 / 24%) 64%, rgb(255 255 255 / 30%) 97%),
     #c4c4c4;
   box-shadow:
-    inset 0 2px 2px rgb(255 255 255 / 70%),
-    inset 0 -3px 4px rgb(0 0 0 / 12%),
-    0 8px 0 #a6a7a3,
-    0 28px 40px -12px rgb(0 0 0 / 25%);
+    inset 1.667px 1.667px 0 rgb(255 255 255 / 55%),
+    inset 0 -2px 5px rgb(0 0 0 / 15%),
+    0 4px 0 #aaa,
+    0 7px 2px #999b98,
+    0 26px 30px -10px rgb(0 0 0 / 25%),
+    0 0 2.5px rgb(0 0 0 / 35%);
   transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 400ms ease;
+}
+
+.contact-console::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: url('/assets/45901.png') left top / 366px 366px;
+  mix-blend-mode: screen;
+  opacity: 0.3;
+  pointer-events: none;
+  content: '';
+}
+
+.console-profile {
+  padding: 14px;
+  border-radius: 16px;
+  background: #f1f1ef;
+  box-shadow:
+    inset 0 5px 0 #fff,
+    0 6.669px 3.335px rgb(0 0 0 / 25%),
+    0 0 2.501px rgb(0 0 0 / 45%);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .contact-section .contact-console:hover {
     transform: translateY(-6px);
     box-shadow:
-      inset 0 2px 2px rgb(255 255 255 / 70%),
-      inset 0 -3px 4px rgb(0 0 0 / 12%),
-      0 8px 0 #a6a7a3,
+      inset 1.667px 1.667px 0 rgb(255 255 255 / 55%),
+      inset 0 -2px 5px rgb(0 0 0 / 15%),
+      0 4px 0 #aaa,
+      0 7px 2px #999b98,
       0 38px 48px -12px rgb(0 0 0 / 28%);
   }
 }
@@ -1252,13 +1278,23 @@
 .console-screen {
   position: relative;
   isolation: isolate;
-  width: min(100%, 250px);
-  aspect-ratio: 1.1;
+  width: 100%;
+  aspect-ratio: 1.25;
   overflow: hidden;
-  border: 7px solid #a6a7a3;
-  border-radius: 17px;
+  border: 5px solid #b7b8b4;
+  border-radius: 10px;
   background: #f1f1ef;
-  box-shadow: 0 1px 0 rgb(255 255 255 / 80%), inset 0 2px 8px rgb(0 0 0 / 15%);
+  box-shadow: 0 1px 0 #fff, 0 -1px 2px rgb(0 0 0 / 18%);
+}
+
+.console-screen::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 18%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 18%), transparent 55%);
+  pointer-events: none;
+  content: '';
 }
 
 .console-screen img {
@@ -1271,10 +1307,10 @@
 .console-name {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 22px;
+  gap: 5px;
+  margin-top: 14px;
   color: var(--ink);
-  font-size: clamp(24px, 2.4vw, 32px);
+  font-size: clamp(24px, 2.2vw, 29px);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.04em;
@@ -1288,9 +1324,20 @@
 }
 
 .contact-section .contact-console h2 {
-  margin-bottom: 30px;
-  font-size: clamp(40px, 5vw, 64px);
+  margin-bottom: 24px;
+  font-size: clamp(38px, 4.6vw, 58px);
   line-height: 1.06;
+}
+
+.contact-section .contact-console .enter-key {
+  height: 76px;
+  background: linear-gradient(180deg, #f5f5f2, #ededeb);
+  box-shadow: inset 0 5.002px 0 #fff, inset 0 -2px 3px rgb(0 0 0 / 5%);
+}
+
+.contact-section .contact-console .enter-glyph {
+  color: var(--orange);
+  text-shadow: 0 1px 0 #fff;
 }
 
 .contact-section .contact-console .enter-plate {
@@ -1310,7 +1357,12 @@
 }
 
 .contact-section .contact-console .contact-links.is-revealed {
-  margin-top: 36px;
+  margin-top: 24px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 13px;
+  background: #f1f1ef;
+  box-shadow: inset 0 4px 0 #fff, 0 4px 3px rgb(0 0 0 / 20%), 0 0 2px rgb(0 0 0 / 35%);
 }
 
 .contact-section .contact-console .contact-links a {

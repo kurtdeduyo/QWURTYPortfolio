@@ -1379,7 +1379,7 @@ export default function App() {
         data-name="Contact"
       >
         <div className="contact-console">
-          <div className="console-main grid grid-cols-1 items-center gap-8 sm:grid-cols-[0.85fr_1.15fr] sm:gap-10">
+          <div className="console-main grid grid-cols-1 items-center gap-6 sm:grid-cols-[0.85fr_1.15fr] sm:gap-7">
             <figure className="console-profile min-w-0">
               <div className="console-screen">
                 <img
