@@ -1381,11 +1381,6 @@ export default function App() {
         caretColor="#ff0080"
         brief="Introduce a non-alcoholic mocktail brand made specifically for campus life."
         credits={[
-          {
-            label: "Illustration",
-            names: "Yamika Montemayor, Trisha De Ocampo",
-          },
-          { label: "Graphic Design", names: "Jotham Bunda" },
           { label: "Internals Operation", names: "Celina Felizardo" },
           { label: "Marketing Director", names: "Ali Cabato" },
           { label: "Copywriter", names: "Gabrielle Papa" },
@@ -1410,13 +1405,6 @@ export default function App() {
       <ProjectSection
         caretColor="#3738c9"
         brief="Create a playlist-sharing app that makes music discovery more personal."
-        credits={[
-          {
-            label: "Illustration",
-            names: "Yamika Montemayor, Trisha De Ocampo",
-          },
-          { label: "Graphic Design", names: "Jotham Bunda" },
-        ]}
         id="project-chune"
         images={[
           {
