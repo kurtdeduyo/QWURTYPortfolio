@@ -276,7 +276,6 @@ export default function App() {
   const [shifted, setShifted] = useState(false)
   const [activeSection, setActiveSection] = useState<SectionName>("home")
   const [navVisible, setNavVisible] = useState(false)
-  const [contactRevealed, setContactRevealed] = useState(false)
   const [soundOn, setSoundOn] = useState(true)
 
   const motion = useRef({
@@ -553,7 +552,7 @@ export default function App() {
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.repeat) return
-      const { shifted: isShifted, activeSection: section } = stateRef.current
+      const { shifted: isShifted } = stateRef.current
       const key = event.key.toLowerCase()
       if (key === "shift") {
         tapKey("shift")
@@ -577,9 +576,6 @@ export default function App() {
         tapKey("space")
       } else if (key === "alt") {
         tapKey("option")
-      } else if (key === "enter" && section === "contact") {
-        playKeyTap("large")
-        setContactRevealed((open) => !open)
       }
     }
     window.addEventListener("keydown", handleKey)
@@ -1403,65 +1399,25 @@ export default function App() {
           </div>
           <div className="console-hinge" aria-hidden />
           <div className="console-deck">
-            <div className="console-extra-keys" aria-label="Keyboard keys">
-              {["⌘", "⌥", "⇧"].map((symbol) => (
-                <button
-                  key={symbol}
-                  type="button"
-                  aria-label={`Play ${symbol} key sound`}
+            <div className="console-extra-keys" aria-label="Contact Kurt">
+              {[
+                { label: "Email", symbol: "↗", href: "mailto:workwithkart@gmail.com" },
+                { label: "Instagram", symbol: "↗", href: "https://instagram.com/qwurty" },
+                { label: "LinkedIn", symbol: "↗", href: "https://ph.linkedin.com/in/kurt-deduyo-b09761377" },
+              ].map(({ label, symbol, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith("https:") ? "_blank" : undefined}
+                  rel={href.startsWith("https:") ? "noreferrer" : undefined}
+                  aria-label={`${label} — contact Kurt Deduyo`}
                   onClick={() => playKeyTap("medium")}
                 >
-                  {symbol}
-                </button>
+                  <span className="console-contact-arrow" aria-hidden>{symbol}</span>
+                  <span>{label}</span>
+                </a>
               ))}
             </div>
-          <div className="enter-plate">
-            <button
-              aria-expanded={contactRevealed}
-              aria-controls="contact-links"
-              className="enter-key"
-              data-hint={contactRevealed ? "CLOSE" : "CONTACT"}
-              onClick={() => {
-                playKeyTap("large")
-                setContactRevealed((open) => !open)
-              }}
-              type="button"
-            >
-              <span>{contactRevealed ? "close contacts" : "press enter"}</span>
-              <span aria-hidden className="enter-glyph">
-                {contactRevealed ? "×" : "↵"}
-              </span>
-            </button>
-          </div>
-          </div>
-          <div
-            id="contact-links"
-            inert={!contactRevealed}
-            className={`contact-links ${contactRevealed ? "is-revealed" : ""}`}
-          >
-            <a href="mailto:workwithkart@gmail.com">
-              <span>EMAIL</span>
-              <strong>workwithkart@gmail.com</strong>
-              <span aria-hidden>↗</span>
-            </a>
-            <a
-              href="https://instagram.com/qwurty"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <span>INSTAGRAM</span>
-              <strong>@qwurty</strong>
-              <span aria-hidden>↗</span>
-            </a>
-            <a
-              href="https://ph.linkedin.com/in/kurt-deduyo-b09761377"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <span>LINKEDIN</span>
-              <strong>Kurt Deduyo</strong>
-              <span aria-hidden>↗</span>
-            </a>
           </div>
         </div>
       </section>
