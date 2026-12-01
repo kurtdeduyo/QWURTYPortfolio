@@ -11,6 +11,99 @@ const contacts = [
   },
 ]
 
+const screenPhrases = [
+  "Also Qwurty",
+  "Art Director",
+  "Graphic Designer",
+  "Illustrator",
+  "Shifter",
+]
+
+function ScreenIdentity() {
+  const screenRef = useRef<SVGGElement>(null)
+  const [typed, setTyped] = useState("")
+  const [reducedMotion, setReducedMotion] = useState(false)
+
+  useEffect(() => {
+    const screen = screenRef.current
+    if (!screen) return
+
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let visible = false
+    let timer: number | undefined
+    let phraseIndex = 0
+    let length = 0
+    let deleting = false
+
+    const advance = () => {
+      const phrase = screenPhrases[phraseIndex]
+      length += deleting ? -1 : 1
+      setTyped(phrase.slice(0, length))
+
+      let delay = deleting ? 42 : 85
+      if (!deleting && length === phrase.length) {
+        deleting = true
+        delay = 1550
+      } else if (deleting && length === 0) {
+        deleting = false
+        phraseIndex = (phraseIndex + 1) % screenPhrases.length
+        delay = 270
+      }
+      timer = window.setTimeout(advance, delay)
+    }
+
+    const syncPlayback = () => {
+      window.clearTimeout(timer)
+      setReducedMotion(preference.matches)
+      if (visible && !document.hidden && !preference.matches) {
+        timer = window.setTimeout(advance, 350)
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      syncPlayback()
+    })
+    observer.observe(screen)
+    syncPlayback()
+    preference.addEventListener("change", syncPlayback)
+    document.addEventListener("visibilitychange", syncPlayback)
+
+    return () => {
+      window.clearTimeout(timer)
+      observer.disconnect()
+      preference.removeEventListener("change", syncPlayback)
+      document.removeEventListener("visibilitychange", syncPlayback)
+    }
+  }, [])
+
+  return (
+    <g ref={screenRef} fontFamily="Inter, Arial, sans-serif" fill="#242824">
+      <text x="250" y="105" fontSize="31" fontWeight="600" letterSpacing="-1.2">
+        Kurt Deduyo
+      </text>
+      {reducedMotion ? (
+        <text x="251" y="133" fontSize="17" fill="#4a5147">
+          <tspan>{screenPhrases[0]}</tspan>
+          <tspan x="251" dy="23">
+            {screenPhrases.slice(1, 3).join(" · ")}
+          </tspan>
+          <tspan x="251" dy="23">
+            {screenPhrases.slice(3).join(" · ")}
+          </tspan>
+        </text>
+      ) : (
+        <text x="251" y="149" fontSize="25" fontWeight="500" fill="#4a5147">
+          {typed}
+          <tspan className="hardware-screen-caret" dx="4" fill="#ff6215">
+            ▎
+          </tspan>
+        </text>
+      )}
+    </g>
+  )
+}
+
 function ContactIcon({ label }: { label: string }) {
   return (
     <svg
@@ -192,11 +285,8 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
         <svg
           className="hardware-chassis block h-auto w-full overflow-visible"
           viewBox="-28 -25 716 590"
-          aria-labelledby="contact-device-title"
+          aria-hidden
         >
-          <title id="contact-device-title">
-            Kurt Deduyo — Art Director. Shift the expected. Contact keyboard.
-          </title>
           <defs>
             <linearGradient id="hw-silver" x1="0" y1="0" x2="1" y2="1">
               <stop stopColor="#e6e6e4" />
@@ -272,7 +362,8 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
           <svg
             className="block h-full w-full overflow-visible"
             viewBox="23 4 614 255"
-            aria-label="Kurt Deduyo, Art Director. Shift the expected."
+            role="img"
+            aria-label={`Kurt Deduyo — ${screenPhrases.join(", ")}.`}
           >
             <g transform="matrix(1 0 0 1.012605 28 10)">
               <rect
@@ -338,33 +429,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
                   onError={() => setPortraitFailed(true)}
                 />
               )}
-              <g fontFamily="Inter, Arial, sans-serif" fill="#242824">
-                <text
-                  x="252"
-                  y="57"
-                  fontSize="24"
-                  fontWeight="600"
-                  letterSpacing="-1"
-                >
-                  Kurt Deduyo
-                </text>
-                <text x="252" y="80" fontSize="14" fill="#4a5147">
-                  Art Director
-                </text>
-                <text
-                  x="250"
-                  y="137"
-                  fontSize="43"
-                  fontWeight="500"
-                  letterSpacing="-2"
-                >
-                  <tspan fill="#ff6215">Shift</tspan>
-                  <tspan> the</tspan>
-                  <tspan x="250" dy="45">
-                    expected.
-                  </tspan>
-                </text>
-              </g>
+              <ScreenIdentity />
               <rect
                 x="14"
                 y="14"

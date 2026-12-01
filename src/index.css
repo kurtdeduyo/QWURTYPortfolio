@@ -1297,6 +1297,18 @@
   opacity: var(--device-glare, 0.65);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hardware-screen-caret {
+    animation: hardware-caret-blink 1.1s step-end infinite;
+  }
+}
+
+@keyframes hardware-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 .contact-key-row {
   position: absolute;
   left: 7.12291%;
