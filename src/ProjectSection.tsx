@@ -13,6 +13,7 @@ export type ProjectSectionProps = {
   title: string
   categoryLabel?: string
   subtitle: string
+  recognition?: { label: string; stamp: ProjectMedia }
   brief?: string
   insight?: string
   shiftLead?: string
@@ -39,7 +40,7 @@ export function ProjectTitle({
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const characters = useMemo(() => Array.from(title), [title])
-  // -1 waits offscreen; null shows the finished title without a caret.
+  // -1 waits offscreen; null shows the full title with a steady caret.
   const [typedLength, setTypedLength] = useState<number | null>(null)
 
   useEffect(() => {
@@ -71,14 +72,14 @@ export function ProjectTitle({
         let typed = 0
         const typeNext = () => {
           typed += 1
-          setTypedLength(typed)
-          if (typed === characters.length) {
-            timer = window.setTimeout(() => setTypedLength(null), 550)
-          } else {
-            const delay =
-              characters[typed] === " " ? 110 : 48 + ((typed * 17) % 27)
-            timer = window.setTimeout(typeNext, delay)
+          if (typed >= characters.length) {
+            setTypedLength(null)
+            return
           }
+          setTypedLength(typed)
+          const delay =
+            characters[typed] === " " ? 110 : 48 + ((typed * 17) % 27)
+          timer = window.setTimeout(typeNext, delay)
         }
         setTypedLength(0)
         timer = window.setTimeout(typeNext, 160)
@@ -106,7 +107,8 @@ export function ProjectTitle({
   if (!animate) return <Heading className={className}>{title}</Heading>
 
   const caretIndex =
-    typedLength === null || typedLength < 0 ? -1 : Math.max(0, typedLength - 1)
+    typedLength === null ? characters.length - 1 : typedLength < 0 ? -1 : Math.max(0, typedLength - 1)
+  const caretState = typedLength === null ? "rest" : typedLength === 0 ? "before" : "after"
 
   return (
     <Heading ref={headingRef} className={className} aria-label={title}>
@@ -117,9 +119,7 @@ export function ProjectTitle({
             className={
               typedLength !== null && index >= typedLength ? "invisible" : undefined
             }
-            data-caret={
-              index === caretIndex ? (typedLength === 0 ? "before" : "after") : undefined
-            }
+            data-caret={index === caretIndex ? caretState : undefined}
           >
             {character}
           </span>
@@ -135,6 +135,7 @@ export default function ProjectSection({
   title,
   categoryLabel,
   subtitle,
+  recognition,
   brief,
   insight,
   shiftLead,
@@ -178,6 +179,12 @@ export default function ProjectSection({
               <ProjectTitle title={title} />
             )}
             <p className="project-subtitle">{subtitle}</p>
+            {recognition && (
+              <div className="project-recognition">
+                <img {...recognition.stamp} />
+                <span>{recognition.label}</span>
+              </div>
+            )}
           </div>
           {(brief || insight || shiftLead || shiftBody) && (
             <>

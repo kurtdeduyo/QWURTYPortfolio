@@ -1123,8 +1123,11 @@
   height: 0.83em;
   visibility: visible;
   background: var(--project-caret-color, var(--orange));
-  animation: hardware-caret-blink 0.72s step-end infinite;
   content: '';
+}
+
+.project-spine h2 :is([data-caret='before'], [data-caret='after'])::after {
+  animation: hardware-caret-blink 0.72s step-end infinite;
 }
 
 .project-spine h2 [data-caret='before']::after {
@@ -1137,6 +1140,26 @@
   font-size: clamp(17px, 1.1vw, 20px);
   font-weight: 500;
   line-height: 1.5;
+}
+
+.project-recognition {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: #3d3a37;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.project-recognition img {
+  width: clamp(142px, 15vw, 190px);
+  height: auto;
+}
+
+.project-recognition span {
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--project-caret-color, var(--orange));
 }
 
 .project-rule {

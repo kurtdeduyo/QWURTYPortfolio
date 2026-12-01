@@ -1215,6 +1215,15 @@ export default function App() {
           },
         ]}
         insight="We put Filipino culture into the way our type looks, but not always into the words it speaks."
+        recognition={{
+          label: "Top Capstone",
+          stamp: {
+            src: `${assetPathPrefix}/ciit-capstone-stamp.png`,
+            alt: "CIIT College of Innovation and Integrated Technology",
+            width: 960,
+            height: 147,
+          },
+        }}
         role="Art Direction, Brand & UI/UX Designer"
         shiftBody="Connecting Filipino Design Culture and Philippine Languages."
         shiftLead="Tipo Natin, Teksto Natin."
