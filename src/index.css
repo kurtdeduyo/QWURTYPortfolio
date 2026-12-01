@@ -1005,7 +1005,7 @@
 .project-spine [data-name='Hero Section'] {
   display: flex;
   flex-direction: column;
-  gap: clamp(24px, 4vh, 50px);
+  gap: clamp(12px, 1.8vh, 22px);
 }
 
 .project-spine h2 {
@@ -1024,10 +1024,10 @@
   position: absolute;
   inset-block-start: 0.15em;
   inset-inline-start: calc(100% + 0.07em);
-  width: 0.055em;
+  width: 0.1em;
   height: 0.83em;
   visibility: visible;
-  background: var(--orange);
+  background: var(--project-caret-color, var(--orange));
   animation: hardware-caret-blink 0.72s step-end infinite;
   content: '';
 }
@@ -1619,10 +1619,6 @@
     width: 100%;
   }
 
-  .project-section > [data-name='Spine'] [data-name='Hero Section'] {
-    gap: 30px;
-  }
-
   .project-section > [data-name='Spine'] h2 {
     width: 100%;
     font-size: clamp(34px, 9vw, 44px);
@@ -1725,10 +1721,6 @@
 
   .project-spine-content {
     gap: 16px;
-  }
-
-  .project-spine [data-name='Hero Section'] {
-    gap: 18px;
   }
 
   .project-spine h2 {

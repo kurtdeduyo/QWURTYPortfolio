@@ -177,6 +177,7 @@ const easeInOutCubic = (x: number) =>
   x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
 
 type ProjectSectionProps = {
+  caretColor: string
   id: string
   index: string
   title: string
@@ -285,6 +286,7 @@ function ProjectTitle({ title }: { title: string }) {
 }
 
 function ProjectSection({
+  caretColor,
   id,
   index,
   title,
@@ -306,6 +308,7 @@ function ProjectSection({
       id={id}
       style={
         {
+          "--project-caret-color": caretColor,
           "--project-index": `"${index} / WORKS"`,
         } as CSSProperties
       }
@@ -1354,6 +1357,7 @@ export default function App() {
         </div>
       </section>
       <ProjectSection
+        caretColor="#ffe500"
         brief="To develop a resource that makes type testing more relevant to Filipino design practices and languages."
         credits={[
           { label: "Project Manager", names: "Ali Cabato" },
@@ -1376,6 +1380,7 @@ export default function App() {
         year="2025"
       />
       <ProjectSection
+        caretColor="#ca3ee0"
         brief="Filipinos often avoid talking about death, making important plans harder to discuss before they are needed."
         credits={[
           {
@@ -1398,6 +1403,7 @@ export default function App() {
         year="2025"
       />
       <ProjectSection
+        caretColor="#ff0080"
         brief="Introduce a non-alcoholic mocktail brand made specifically for campus life."
         credits={[
           {
@@ -1419,6 +1425,7 @@ export default function App() {
         year="2026"
       />
       <ProjectSection
+        caretColor="#3738c9"
         brief="Create a playlist-sharing app that makes music discovery more personal."
         credits={[
           {
