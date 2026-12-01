@@ -42,7 +42,7 @@ const imgFrame1597880621 = `${assetPathPrefix}/f78e1.png`
 const imgInstagramPost17 = `${assetPathPrefix}/24387.png`
 const imgUnion33 = `${assetPathPrefix}/2aee8.png`
 const imgGroup1171275351 = `${assetPathPrefix}/a605b.png`
-const imgRectangle6854 = `${assetPathPrefix}/2abb6.jpg`
+const contactPortrait = `${assetPathPrefix}/contact-portrait.jpg`
 const imgPangramatika = `${assetPathPrefix}/pangramatika.jpg`
 const imgPaanoFlat = `${assetPathPrefix}/paano-ka-mamamatay.jpg`
 const imgSansFlat = `${assetPathPrefix}/sans-spirit.jpg`
@@ -1375,7 +1375,7 @@ export default function App() {
         data-node-id="348:2018"
         data-name="Contact"
       >
-        <ContactDevice portrait={imgRectangle6854} />
+        <ContactDevice portrait={contactPortrait} />
       </section>
     </div>
   )

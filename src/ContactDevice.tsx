@@ -414,8 +414,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
               <span className="hardware-key-face">
                 <ContactIcon label={label} />
                 <span className="hardware-key-hint" aria-hidden>
-                  <span>{label}</span>
-                  <span>{detail}</span>
+                  {detail}
                 </span>
               </span>
               <span className="hardware-key-side" aria-hidden />
