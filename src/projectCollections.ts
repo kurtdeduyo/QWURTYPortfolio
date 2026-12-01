@@ -150,7 +150,7 @@ export const PROJECTS_BY_COLLECTION: Record<
   illustration: [
     {
       id: "illustration-compilation",
-      title: "Illustration",
+      title: "Selected Illustrations",
       subtitle: "A collection of digital illustrations about closeness and quiet moments, drawn in shades of orange.",
       year: ["2024", "2026"],
       role: "Digital Illustration",

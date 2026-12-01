@@ -11,6 +11,7 @@ export type ProjectSectionProps = {
   caretColor?: string
   id: string
   title: string
+  categoryLabel?: string
   subtitle: string
   brief?: string
   insight?: string
@@ -132,6 +133,7 @@ export default function ProjectSection({
   caretColor,
   id,
   title,
+  categoryLabel,
   subtitle,
   brief,
   insight,
@@ -167,7 +169,14 @@ export default function ProjectSection({
       <div className="project-spine" data-name="Spine">
         <div className="project-spine-content">
           <div data-name="Hero Section">
-            <ProjectTitle title={title} />
+            {categoryLabel ? (
+              <div className="project-heading">
+                <p className="project-category-label">{categoryLabel}</p>
+                <ProjectTitle title={title} />
+              </div>
+            ) : (
+              <ProjectTitle title={title} />
+            )}
             <p className="project-subtitle">{subtitle}</p>
           </div>
           {(brief || insight || shiftLead || shiftBody) && (

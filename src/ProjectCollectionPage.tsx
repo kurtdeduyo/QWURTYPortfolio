@@ -45,7 +45,12 @@ export default function ProjectCollectionPage() {
         return (
           <section key={id} id={id} aria-label={title}>
             {projects.length ? projects.map((project) => (
-              <ProjectSection key={project.id} {...project} visualLeft={projectIndex++ % 2 === 1} />
+              <ProjectSection
+                key={project.id}
+                {...project}
+                categoryLabel={title}
+                visualLeft={projectIndex++ % 2 === 1}
+              />
             )) : (
               <div className="project-section project-category-empty">
                 <div className="project-spine" data-name="Spine">

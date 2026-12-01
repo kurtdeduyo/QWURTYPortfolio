@@ -1088,6 +1088,21 @@
   gap: clamp(12px, 1.8vh, 22px);
 }
 
+.project-heading {
+  display: grid;
+  align-self: stretch;
+  gap: 8px;
+}
+
+.project-category-label {
+  color: #656565;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
 .project-spine :is(h1, h2) {
   color: #343434;
   font-size: var(--type-title);
