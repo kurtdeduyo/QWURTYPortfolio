@@ -2,7 +2,6 @@ import {
   type CSSProperties,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -25,6 +24,7 @@ import {
   PROJECT_COLLECTIONS,
   projectCollectionPath,
 } from "./projectCollections"
+import { installPortfolioPaging } from "./portfolioPaging"
 
 const assetPathPrefix = "/assets"
 const imgCuttingMat = `${assetPathPrefix}/cutting-mat.svg`
@@ -196,6 +196,7 @@ const approachDock = (top: number, dockTop: number) => {
 
 export default function App() {
   const navigate = useNavigate()
+  const portfolioRef = useRef<HTMLDivElement>(null)
   const heroRef = useRef<HTMLDivElement>(null)
   const keyboardShellRef = useRef<HTMLDivElement>(null)
   const navRef = useRef<HTMLElement>(null)
@@ -205,16 +206,6 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<SectionName>("home")
   const [navVisible, setNavVisible] = useState(false)
   const [soundOn, setSoundOn] = useState(isSoundEnabled)
-  const sectionScroll = useRef<{
-    from: number
-    to: number
-    startedAt: number
-    duration: number
-  } | null>(null)
-  const cancelSectionScroll = useCallback(() => {
-    sectionScroll.current = null
-    document.documentElement.removeAttribute("data-section-scrolling")
-  }, [])
 
   const motion = useRef({
     pointer: null as { x: number; y: number } | null,
@@ -242,6 +233,11 @@ export default function App() {
     setSoundEnabled(soundOn)
   }, [soundOn])
 
+  useEffect(() => {
+    const portfolio = portfolioRef.current
+    if (portfolio) return installPortfolioPaging(portfolio)
+  }, [])
+
   // One animation loop drives keyboard motion, the keyboard-to-nav morph,
   // scroll-linked state and the About "% complete" counter.
   useEffect(() => {
@@ -268,16 +264,6 @@ export default function App() {
       const vh = window.innerHeight
       const mobile = vw < 700
       const reduceMotion = motionPreference.matches
-      const scroll = sectionScroll.current
-      if (scroll) {
-        const progress = reduceMotion ? 1 : clamp01((now - scroll.startedAt) / scroll.duration)
-        window.scrollTo({
-          top: lerp(scroll.from, scroll.to, smoothstep(0, 1, progress)),
-          behavior: "instant",
-        })
-        if (progress === 1) cancelSectionScroll()
-      }
-
       const heroRect = hero.getBoundingClientRect()
       const marker = vh * 0.35
       const current = [...SECTIONS].reverse().find((section) => {
@@ -423,48 +409,12 @@ export default function App() {
       }
     }
 
-    window.addEventListener("wheel", cancelSectionScroll, { passive: true })
-    window.addEventListener("pointerdown", cancelSectionScroll, { passive: true })
     frameId = requestAnimationFrame(frame)
-    return () => {
-      cancelAnimationFrame(frameId)
-      cancelSectionScroll()
-      window.removeEventListener("wheel", cancelSectionScroll)
-      window.removeEventListener("pointerdown", cancelSectionScroll)
-    }
-  }, [cancelSectionScroll])
+    return () => cancelAnimationFrame(frameId)
+  }, [])
 
   const goTo = (section: SectionName) => {
-    const target = document.getElementById(section)
-    if (!target) return
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      cancelSectionScroll()
-      target.scrollIntoView({ behavior: "instant", block: "start" })
-      return
-    }
-
-    const root = document.scrollingElement ?? document.documentElement
-    const offset = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
-    const from = window.scrollY
-    const to = Math.max(0, Math.min(
-      root.scrollHeight - root.clientHeight,
-      from + target.getBoundingClientRect().top - offset,
-    ))
-    const distance = Math.abs(to - from)
-    if (distance < 1) {
-      cancelSectionScroll()
-      return
-    }
-
-    // Let the scripted jump reach its target before native snapping resumes.
-    document.documentElement.setAttribute("data-section-scrolling", "")
-    sectionScroll.current = {
-      from,
-      to,
-      startedAt: performance.now(),
-      duration: Math.min(440, 240 + distance / 6),
-    }
+    document.getElementById(section)?.scrollIntoView({ behavior: "instant", block: "start" })
   }
 
   const goRelative = (direction: 1 | -1) => {
@@ -549,9 +499,6 @@ export default function App() {
     let projectShortcutTimer: number | undefined
 
     const handleKey = (event: KeyboardEvent) => {
-      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
-        cancelSectionScroll()
-      }
       if (event.metaKey || event.ctrlKey || event.repeat) return
       const { shifted: isShifted } = stateRef.current
       const key = event.key.toLowerCase()
@@ -604,7 +551,7 @@ export default function App() {
       window.clearTimeout(projectShortcutTimer)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navigate, cancelSectionScroll])
+  }, [navigate])
 
   const handleKeyboardPointerDown = (
     event: ReactPointerEvent<HTMLDivElement>,
@@ -655,6 +602,7 @@ export default function App() {
       } ${soundOn ? "" : "is-muted"}`}
       data-node-id="348:1250"
       data-name="aaaaaaaa"
+      ref={portfolioRef}
     >
       <nav
         className={`compact-keyboard ${navVisible ? "is-visible" : ""}`}
