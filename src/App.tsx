@@ -11,6 +11,7 @@ import qrcode from "qrcode-generator"
 import { Link, useNavigate } from "react-router"
 import ContactDevice from "./ContactDevice"
 import ProjectSection from "./ProjectSection"
+import { POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
 import {
   type KeyWeight,
   isSoundEnabled,
@@ -179,8 +180,6 @@ const TOP_ROW_LABEL_SIZE = 28
 const TOP_ROW_LINK_SHARE = 223 / (TOP_ROW.width - 3 * TOP_ROW_GAP)
 const TOP_ROW_CONTACT_SHARE = 1 - 3 * TOP_ROW_LINK_SHARE
 const SHIFT_CENTER = { x: 471.8, y: -12.1 }
-const POINTER_FRAME_MS = 1000 / 60
-
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value))
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t
 const smoothstep = (edge0: number, edge1: number, value: number) => {
@@ -215,6 +214,7 @@ export default function App() {
   const navRef = useRef<HTMLElement>(null)
   const requestHeroFrame = useRef<(() => void) | null>(null)
   const aboutRef = useRef<HTMLElement>(null)
+  const contactRef = useRef<HTMLElement>(null)
   const percentRef = useRef<HTMLSpanElement>(null)
   const [shifted, setShifted] = useState(false)
   const [activeSection, setActiveSection] = useState<SectionName>("home")
@@ -378,19 +378,7 @@ export default function App() {
         (view ??= measure())
       const m = motion.current
       const live = reduceMotion ? 0 : 1 - smoothstep(0, 0.075, progress)
-      const pointer = live ? m.pointer : null
-      const targetX = pointer
-        ? clamp01((pointer.x - heroRect.left) / Math.max(heroRect.width, 1)) -
-          0.5
-        : 0
-      const targetY = pointer
-        ? clamp01((pointer.y - heroRect.top) / Math.max(heroRect.height, 1)) -
-          0.5
-        : 0
-      // Faster pointer follow, with the same timing across refresh rates.
-      const follow = 1 - Math.pow(0.86, Math.min(elapsed / POINTER_FRAME_MS, 2))
-      m.x = live && Math.abs(m.x - targetX) > 0.001 ? lerp(m.x, targetX, follow) : targetX
-      m.y = live && Math.abs(m.y - targetY) > 0.001 ? lerp(m.y, targetY, follow) : targetY
+      const tilt = stepKeyboardTilt(m, m.pointer, heroRect, elapsed, live)
       if (reduceMotion || progress >= 0.46 || Math.abs(m.dip) + Math.abs(m.velocity) < 0.01) {
         m.dip = 0
         m.velocity = 0
@@ -400,9 +388,9 @@ export default function App() {
         m.dip += m.velocity
       }
 
-      const rotateX = -m.y * 8 * live + m.dip * 0.35
-      const rotateY = m.x * 10 * live
-      const rotateZ = m.x * 0.9 * live
+      const rotateX = tilt.pitch + m.dip * 0.35
+      const rotateY = tilt.yaw
+      const rotateZ = tilt.roll
       const translateY = reduceMotion ? 0 : travel * -72 + m.dip * 2.2
 
       shell.style.transform = `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`
@@ -424,7 +412,7 @@ export default function App() {
         nav.style.setProperty("--nav-y", `${navY}px`)
       }
 
-      if (m.x !== targetX || m.y !== targetY || m.dip || m.velocity) {
+      if (!tilt.settled || m.dip || m.velocity) {
         requestFrame()
       } else {
         previousFrame = undefined
@@ -1422,9 +1410,10 @@ export default function App() {
         className="contact-section relative shrink-0 w-full"
         data-node-id="348:2018"
         data-name="Contact"
+        ref={contactRef}
       >
         <CuttingMat />
-        <ContactDevice portrait={contactPortrait} />
+        <ContactDevice portrait={contactPortrait} pointerSurface={contactRef} />
       </section>
     </div>
   )

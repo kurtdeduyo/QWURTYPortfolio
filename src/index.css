@@ -1436,7 +1436,7 @@ html:has(.portfolio-root) {
 .contact-hardware {
   position: relative;
   transform-style: preserve-3d;
-  transform: perspective(1800px) translateY(var(--device-lift, 0px)) rotateX(var(--device-rx, 0deg)) rotateY(var(--device-ry, 0deg));
+  transform: perspective(1800px) translateY(var(--device-lift, 0px)) rotateX(var(--device-rx, 0deg)) rotateY(var(--device-ry, 0deg)) rotateZ(var(--device-rz, 0deg));
   transform-origin: center;
   will-change: transform;
 }

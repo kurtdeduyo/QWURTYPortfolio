@@ -1,10 +1,5 @@
-import { type PointerEvent, useEffect, useRef, useState } from "react"
-import {
-  aimKeyboardMotion,
-  createKeyboardMotion,
-  releaseKeyboardMotion,
-  stepKeyboardMotion,
-} from "./keyboardMotion"
+import { type RefObject, useEffect, useRef, useState } from "react"
+import { POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
 import { playKeyTap } from "./keySound"
 
 const contactLogo = `${import.meta.env.BASE_URL}assets/contact-logo.png`
@@ -157,98 +152,120 @@ function ContactIcon({ label }: { label: string }) {
   )
 }
 
-export default function ContactDevice({ portrait }: { portrait: string }) {
+export default function ContactDevice({
+  portrait,
+  pointerSurface,
+}: {
+  portrait: string
+  pointerSurface: RefObject<HTMLElement | null>
+}) {
   const [portraitFailed, setPortraitFailed] = useState(false)
   const deviceRef = useRef<HTMLDivElement>(null)
-  const frameRef = useRef(0)
-  const reducedMotion = useRef(false)
-  const motion = useRef(createKeyboardMotion())
+  const pressDevice = useRef<(() => void) | null>(null)
 
-  const animateTilt = (now: number) => {
-    const m = motion.current
-    const settled = stepKeyboardMotion(m, now)
-    const style = deviceRef.current?.style
-    style?.setProperty("--device-rx", `${m.x}deg`)
-    style?.setProperty("--device-ry", `${m.y}deg`)
-    style?.setProperty("--device-lift", `${m.lift}px`)
-    style?.setProperty("--device-shadow-x", `${-m.y * 1.5}px`)
-    style?.setProperty("--device-shadow-y", `${24 - m.lift + m.x * 0.8}px`)
-    style?.setProperty(
-      "--device-glare",
-      `${0.65 + Math.min(0.3, Math.abs(m.y) * 0.035)}`,
-    )
-    frameRef.current = settled ? 0 : requestAnimationFrame(animateTilt)
-  }
-  const startTilt = () => {
-    if (!frameRef.current) {
-      motion.current.lastTime = 0
-      frameRef.current = requestAnimationFrame(animateTilt)
-    }
-  }
-  const resetTilt = () => {
-    releaseKeyboardMotion(motion.current)
-    startTilt()
-  }
-  const pressDevice = () => {
-    if (reducedMotion.current) return
-    motion.current.vlift += 25
-    startTilt()
-  }
   useEffect(() => {
+    const surface = pointerSurface.current
+    const style = deviceRef.current?.style
+    if (!surface || !style) return
+
     const media = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const position = { x: 0, y: 0 }
+    let pointer: { x: number; y: number } | null = null
+    let bounds: DOMRect | undefined
+    let frameId: number | undefined
+    let previousFrame: number | undefined
+    let lift = 0
+    let liftVelocity = 0
+
+    const applyPose = (pitch: number, yaw: number, roll: number) => {
+      style.setProperty("--device-rx", `${pitch}deg`)
+      style.setProperty("--device-ry", `${yaw}deg`)
+      style.setProperty("--device-rz", `${roll}deg`)
+      style.setProperty("--device-lift", `${lift}px`)
+      style.setProperty("--device-shadow-x", `${-yaw * 1.5}px`)
+      style.setProperty("--device-shadow-y", `${24 - lift + pitch * 0.8}px`)
+      style.setProperty("--device-glare", `${0.65 + Math.min(0.3, Math.abs(yaw) * 0.035)}`)
+    }
+    const requestFrame = () => {
+      if (frameId === undefined) frameId = requestAnimationFrame(animateTilt)
+    }
+    const animateTilt = (now: number) => {
+      frameId = undefined
+      const elapsed = previousFrame === undefined ? POINTER_FRAME_MS : now - previousFrame
+      const dt = (previousFrame === undefined ? 16 : Math.min(elapsed, 32)) / 1000
+      previousFrame = now
+      // Follow the stationary section, not the device's transformed bounds.
+      const view = (bounds ??= surface.getBoundingClientRect())
+      const inside = pointer && pointer.x >= view.left && pointer.x <= view.right &&
+        pointer.y >= view.top && pointer.y <= view.bottom
+      const tilt = stepKeyboardTilt(position, inside ? pointer : null, view, elapsed)
+
+      liftVelocity += (-lift * 160 - liftVelocity * 21) * dt
+      lift += liftVelocity * dt
+      if (Math.abs(lift) < 0.015 && Math.abs(liftVelocity) < 0.04) lift = liftVelocity = 0
+      applyPose(tilt.pitch, tilt.yaw, tilt.roll)
+      if (!tilt.settled || lift || liftVelocity) requestFrame()
+      else previousFrame = undefined
+    }
+    const trackPointer = (event: PointerEvent) => {
+      if (event.pointerType === "touch" || media.matches) return
+      pointer = { x: event.clientX, y: event.clientY }
+      requestFrame()
+    }
+    const resetPointer = () => {
+      if (!pointer) return
+      pointer = null
+      requestFrame()
+    }
+    const invalidateBounds = () => {
+      bounds = undefined
+      if (pointer) requestFrame()
+    }
     const stopMotion = () => {
-      cancelAnimationFrame(frameRef.current)
-      frameRef.current = 0
-      motion.current = createKeyboardMotion()
-      const style = deviceRef.current?.style
-      style?.setProperty("--device-rx", "0deg")
-      style?.setProperty("--device-ry", "0deg")
-      style?.setProperty("--device-lift", "0px")
-      style?.setProperty("--device-shadow-x", "0px")
-      style?.setProperty("--device-shadow-y", "24px")
-      style?.setProperty("--device-glare", "0.65")
+      if (frameId !== undefined) cancelAnimationFrame(frameId)
+      frameId = previousFrame = undefined
+      bounds = undefined
+      pointer = null
+      position.x = position.y = lift = liftVelocity = 0
+      applyPose(0, 0, 0)
     }
     const updatePreference = () => {
-      reducedMotion.current = media.matches
       if (media.matches) stopMotion()
     }
     const handleVisibility = () => {
       if (document.hidden) stopMotion()
     }
-    updatePreference()
-    media.addEventListener("change", updatePreference)
-    window.addEventListener("blur", stopMotion)
-    document.addEventListener("visibilitychange", handleVisibility)
-    return () => {
-      cancelAnimationFrame(frameRef.current)
-      media.removeEventListener("change", updatePreference)
-      window.removeEventListener("blur", stopMotion)
-      document.removeEventListener("visibilitychange", handleVisibility)
+    applyPose(0, 0, 0)
+    pressDevice.current = () => {
+      if (media.matches) return
+      liftVelocity += 25
+      requestFrame()
     }
-  }, [])
-  const tiltDevice = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse" || reducedMotion.current) return
-    // Measure the stationary stage, not the moving device, to avoid feedback jitter.
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const x = Math.max(
-      -0.5,
-      Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5),
-    )
-    const y = Math.max(
-      -0.5,
-      Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5),
-    )
-    aimKeyboardMotion(motion.current, x, y)
-    startTilt()
-  }
+    const listeners = new AbortController()
+    const passive = { passive: true, signal: listeners.signal }
+    surface.addEventListener("pointerenter", trackPointer, passive)
+    surface.addEventListener("pointermove", trackPointer, passive)
+    surface.addEventListener("pointerleave", resetPointer, passive)
+    surface.addEventListener("pointercancel", resetPointer, passive)
+    window.addEventListener("scroll", invalidateBounds, passive)
+    window.addEventListener("resize", invalidateBounds, passive)
+    window.addEventListener("blur", stopMotion, { signal: listeners.signal })
+    document.addEventListener("visibilitychange", handleVisibility, { signal: listeners.signal })
+    media.addEventListener("change", updatePreference)
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(invalidateBounds) : undefined
+    resizeObserver?.observe(surface)
+    return () => {
+      pressDevice.current = null
+      if (frameId !== undefined) cancelAnimationFrame(frameId)
+      listeners.abort()
+      resizeObserver?.disconnect()
+      media.removeEventListener("change", updatePreference)
+    }
+  }, [pointerSurface])
+
   return (
-    <div
-      className="contact-hardware-stage w-full max-w-[760px]"
-      onPointerEnter={tiltDevice}
-      onPointerMove={tiltDevice}
-      onPointerLeave={resetTilt}
-      onPointerCancel={resetTilt}
-    >
+    <div className="contact-hardware-stage w-full max-w-[760px]">
       <div ref={deviceRef} className="contact-hardware w-full">
         <div
           className="hardware-chassis-surface keyboard-plate-finish"
@@ -451,12 +468,12 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
               onPointerDown={(event) => {
                 if (event.button !== 0) return
                 playKeyTap("medium")
-                pressDevice()
+                pressDevice.current?.()
               }}
               onClick={(event) => {
                 if (event.detail === 0) {
                   playKeyTap("medium")
-                  pressDevice()
+                  pressDevice.current?.()
                 }
               }}
             >
