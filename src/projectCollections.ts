@@ -112,7 +112,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       id: "grid-and-chaos",
       title: "Grid & Chaos",
       subtitle:
-        "An orange-and-silver poster series that uses a rigid grid, restless type, and collage to explore how order and chaos shape identity.",
+        "Grid & Chaos explores what happens when structure and spontaneity come together. Expressed through a woven poster, the design plays with grids, typography, images, and unexpected combinations. It's about bringing together things that seem out of place and seeing how they work as one.",
       year: "2025",
       role: "Poster Design, Typography",
       images: [
