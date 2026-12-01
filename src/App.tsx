@@ -1328,6 +1328,9 @@ export default function App() {
             names: "Yamika Montemayor, Trisha De Ocampo",
           },
           { label: "Graphic Design", names: "Jotham Bunda" },
+          { label: "Internals Operation", names: "Celina Felizardo" },
+          { label: "Marketing Director", names: "Ali Cabati" },
+          { label: "Copywriter", names: "Gabrielle Papa" },
         ]}
         id="project-sans"
         images={[
