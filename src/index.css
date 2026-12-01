@@ -1227,7 +1227,7 @@
   width: min(100%, 720px);
   padding: clamp(18px, 3vw, 30px);
   border: 1px solid rgb(255 255 255 / 60%);
-  border-radius: 8px;
+  border-radius: 16px;
   background:
     linear-gradient(102deg, rgb(255 255 255 / 30%) 3%, transparent 31%, rgb(255 255 255 / 30%) 48%, rgb(255 255 255 / 24%) 64%, rgb(255 255 255 / 30%) 97%),
     #c4c4c4;
@@ -1260,13 +1260,14 @@
 .console-main {
   position: relative;
   padding: clamp(20px, 3vw, 32px);
-  border: 7px solid #aaa;
-  border-top-color: #969696;
-  border-bottom-color: #d1d1d1;
-  border-radius: 5px;
-  background: #f1f1ef;
+  border: 9px solid #6f716e;
+  border-top-color: #565955;
+  border-right-color: #858782;
+  border-bottom-color: #a6a8a3;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #f5f6ef, #e7eae2);
   box-shadow:
-    inset 0 3px 8px rgb(0 0 0 / 12%),
+    inset 0 4px 14px rgb(0 0 0 / 20%),
     0 1px 1px rgb(255 255 255 / 85%),
     0 -1px 2px rgb(0 0 0 / 15%);
 }
@@ -1274,8 +1275,10 @@
 .console-main::after {
   position: absolute;
   inset: 0;
-  border-radius: 0;
-  background: linear-gradient(120deg, rgb(255 255 255 / 16%), transparent 55%);
+  border-radius: 4px;
+  background:
+    linear-gradient(118deg, rgb(255 255 255 / 28%), transparent 40% 67%, rgb(255 255 255 / 12%) 67%, transparent 85%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(40 50 35 / 2%) 3px 4px);
   pointer-events: none;
   content: '';
 }
@@ -1297,23 +1300,22 @@
 .console-extra-keys {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 18px);
-  max-width: 480px;
-  width: 100%;
-  margin-inline: auto;
+  gap: 14px;
+  width: min(100%, 244px);
+  margin-left: auto;
 }
 
 .console-extra-keys a {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
   aspect-ratio: 1;
   padding: clamp(10px, 2vw, 18px);
   min-width: 44px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 10px;
   background: #f1f1ef;
   box-shadow:
     inset 0 5px 0 #fff,
@@ -1326,22 +1328,10 @@
   transition: transform 150ms ease;
 }
 
-.console-contact-arrow {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  color: #454545;
-  font-size: 24px;
-}
-
 .console-extra-keys a:first-child {
   background: var(--orange);
   color: #29231f;
   box-shadow: inset 0 5px 0 #ffb28a, 0 6.669px 3.335px rgb(0 0 0 / 25%), 0 0 2.501px rgb(0 0 0 / 45%);
-}
-
-.console-extra-keys a:first-child .console-contact-arrow {
-  color: #29231f;
 }
 
 .console-extra-keys a:active {
@@ -1388,9 +1378,9 @@
   aspect-ratio: 1.25;
   overflow: hidden;
   border: 0;
-  border-radius: 10px;
-  background: #f1f1ef;
-  box-shadow: 0 1px 0 #fff, 0 -1px 2px rgb(0 0 0 / 18%);
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
 }
 
 .console-screen::after {
