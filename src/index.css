@@ -83,6 +83,20 @@
   isolation: isolate;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-section-scrolling]):has(.portfolio-root) {
+    scroll-snap-type: y proximity;
+  }
+
+  .portfolio-root > :is(#home, #about, .project-section, #contact) {
+    scroll-snap-align: start;
+  }
+
+  .portfolio-root > :is(#about, #works, #contact) {
+    scroll-snap-stop: always;
+  }
+}
+
 .keyboard-plate-finish {
   background: linear-gradient(
     102.063deg,

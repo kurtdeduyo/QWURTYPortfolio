@@ -2,6 +2,7 @@ import {
   type CSSProperties,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -210,6 +211,10 @@ export default function App() {
     startedAt: number
     duration: number
   } | null>(null)
+  const cancelSectionScroll = useCallback(() => {
+    sectionScroll.current = null
+    document.documentElement.removeAttribute("data-section-scrolling")
+  }, [])
 
   const motion = useRef({
     pointer: null as { x: number; y: number } | null,
@@ -270,7 +275,7 @@ export default function App() {
           top: lerp(scroll.from, scroll.to, smoothstep(0, 1, progress)),
           behavior: "instant",
         })
-        if (progress === 1) sectionScroll.current = null
+        if (progress === 1) cancelSectionScroll()
       }
 
       const heroRect = hero.getBoundingClientRect()
@@ -418,10 +423,6 @@ export default function App() {
       }
     }
 
-    const cancelSectionScroll = () => {
-      sectionScroll.current = null
-    }
-
     window.addEventListener("wheel", cancelSectionScroll, { passive: true })
     window.addEventListener("pointerdown", cancelSectionScroll, { passive: true })
     frameId = requestAnimationFrame(frame)
@@ -431,14 +432,14 @@ export default function App() {
       window.removeEventListener("wheel", cancelSectionScroll)
       window.removeEventListener("pointerdown", cancelSectionScroll)
     }
-  }, [])
+  }, [cancelSectionScroll])
 
   const goTo = (section: SectionName) => {
     const target = document.getElementById(section)
     if (!target) return
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      sectionScroll.current = null
+      cancelSectionScroll()
       target.scrollIntoView({ behavior: "instant", block: "start" })
       return
     }
@@ -451,7 +452,14 @@ export default function App() {
       from + target.getBoundingClientRect().top - offset,
     ))
     const distance = Math.abs(to - from)
-    sectionScroll.current = distance < 1 ? null : {
+    if (distance < 1) {
+      cancelSectionScroll()
+      return
+    }
+
+    // Let the scripted jump reach its target before native snapping resumes.
+    document.documentElement.setAttribute("data-section-scrolling", "")
+    sectionScroll.current = {
       from,
       to,
       startedAt: performance.now(),
@@ -542,7 +550,7 @@ export default function App() {
 
     const handleKey = (event: KeyboardEvent) => {
       if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
-        sectionScroll.current = null
+        cancelSectionScroll()
       }
       if (event.metaKey || event.ctrlKey || event.repeat) return
       const { shifted: isShifted } = stateRef.current
@@ -596,7 +604,7 @@ export default function App() {
       window.clearTimeout(projectShortcutTimer)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navigate])
+  }, [navigate, cancelSectionScroll])
 
   const handleKeyboardPointerDown = (
     event: ReactPointerEvent<HTMLDivElement>,
