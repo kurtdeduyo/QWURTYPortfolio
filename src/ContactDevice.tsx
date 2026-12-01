@@ -12,6 +12,7 @@ const contacts = [
     detail: "Kurt Deduyo",
     href: "https://ph.linkedin.com/in/kurt-deduyo-b09761377",
   },
+  { label: "Behance", detail: "kurtdeduyo", href: "https://www.behance.net/kurtdeduyo" },
 ]
 
 const screenPhrases = [
@@ -140,6 +141,11 @@ function ContactIcon({ label }: { label: string }) {
           <rect x="2" y="2" width="20" height="20" rx="5" />
           <circle cx="12" cy="12" r="4.5" />
           <circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none" />
+        </>
+      ) : label === "Behance" ? (
+        <>
+          <path d="M3 18V6h4.6a3 3 0 0 1 0 6H3m4.8 0a3 3 0 0 1 0 6H3" />
+          <path d="M15 7h5m-6 7h7v-.25a3.5 3.5 0 0 0-7 0v.75a3.5 3.5 0 0 0 3.5 3.5H20" />
         </>
       ) : (
         <>
