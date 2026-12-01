@@ -44,14 +44,14 @@ function ScreenIdentity() {
       length += deleting ? -1 : 1
       setTyped(phrase.slice(0, length))
 
-      let delay = deleting ? 42 : 85
+      let delay = deleting ? 28 : 55
       if (!deleting && length === phrase.length) {
         deleting = true
-        delay = phraseIndex === screenPhrases.length - 1 ? 6210 : 1550
+        delay = phraseIndex === screenPhrases.length - 1 ? 3300 : 1000
       } else if (deleting && length === 0) {
         deleting = false
         phraseIndex = (phraseIndex + 1) % screenPhrases.length
-        delay = 270
+        delay = 140
       }
       timer = window.setTimeout(advance, delay)
     }
@@ -60,7 +60,7 @@ function ScreenIdentity() {
       window.clearTimeout(timer)
       setReducedMotion(preference.matches)
       if (visible && !document.hidden && !preference.matches) {
-        timer = window.setTimeout(advance, 350)
+        timer = window.setTimeout(advance, 200)
       }
     }
 
