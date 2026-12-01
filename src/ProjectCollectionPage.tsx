@@ -21,6 +21,8 @@ export default function ProjectCollectionPage() {
     }
   }, [])
 
+  let projectIndex = 0
+
   return (
     <main>
       <ProjectTitle title="Projects" heading="h1" animate={false} className="sr-only" />
@@ -43,7 +45,7 @@ export default function ProjectCollectionPage() {
         return (
           <section key={id} id={id} aria-label={title}>
             {projects.length ? projects.map((project) => (
-              <ProjectSection key={project.id} {...project} />
+              <ProjectSection key={project.id} {...project} visualLeft={projectIndex++ % 2 === 1} />
             )) : (
               <div className="project-section project-category-empty">
                 <div className="project-spine" data-name="Spine">

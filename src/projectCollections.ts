@@ -115,7 +115,6 @@ export const PROJECTS_BY_COLLECTION: Record<
         "An orange-and-silver poster series that uses a rigid grid, restless type, and collage to explore how order and chaos shape identity.",
       year: "2025",
       role: "Poster Design, Typography",
-      visualLeft: true,
       images: [
         gridAndChaosMockup(
           "01-overlapping-posters",
@@ -181,6 +180,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       title: "Herani",
       subtitle:
         "A rebrand for a DIY hair color line, pairing a palette-shaped mark with a rainbow gradient that carries from the campaign to the color kit.",
+      year: "2026",
       role: "Brand Identity, Packaging Design",
       images: [
         heraniBoard(
