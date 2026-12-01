@@ -107,7 +107,13 @@ function ScreenIdentity() {
       ) : (
         <text x="229" y="145" fontSize="32" fontWeight="500" fill="#4a5147">
           {typed}
-          <tspan className="hardware-screen-caret" dx="4" fill="#ff6215">
+          <tspan
+            className="hardware-screen-caret"
+            dx="4"
+            fill="#ff6215"
+            textLength="0.5em"
+            lengthAdjust="spacingAndGlyphs"
+          >
             ▎
           </tspan>
         </text>
