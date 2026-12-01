@@ -11,7 +11,7 @@
 <feBlend in2="SourceGraphic" mode="normal" result="lit-cap"/>
 <feOffset in="SourceAlpha" dy="-5" result="raised-cap"/>
 <feComposite in="SourceAlpha" in2="raised-cap" operator="out" result="bottom-rim"/>
-<feFlood flood-color="#75290f" flood-opacity=".32"/>
+<feFlood flood-color="#75290f" flood-opacity=".38"/>
 <feComposite in2="bottom-rim" operator="in"/>
 <feBlend in2="lit-cap" mode="normal"/>
 </filter>

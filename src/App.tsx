@@ -845,7 +845,7 @@ export default function App() {
                   className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
-                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center w-[88px]"
+                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[88px]"
                   data-node-id="348:1264"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -866,7 +866,7 @@ export default function App() {
                   className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
-                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center w-[91px]"
+                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[91px]"
                   data-node-id="348:1266"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -887,7 +887,7 @@ export default function App() {
                   className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
-                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center w-[128px]"
+                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[128px]"
                   data-node-id="348:1268"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -909,7 +909,7 @@ export default function App() {
                   className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center whitespace-nowrap"
+                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
                   data-node-id="348:1270"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -931,7 +931,7 @@ export default function App() {
                   className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center whitespace-nowrap"
+                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
                   data-node-id="348:1272"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -953,7 +953,7 @@ export default function App() {
                   className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center whitespace-nowrap"
+                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
                   data-node-id="348:1274"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
@@ -979,7 +979,7 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[41px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[41px]"
                     data-node-id="348:1277"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1001,7 +1001,7 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[51px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[51px]"
                     data-node-id="348:1279"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1033,7 +1033,7 @@ export default function App() {
                     ))}
                   </span>
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[40px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[40px]"
                     data-node-id="348:1281"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1058,7 +1058,7 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[35px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[35px]"
                     data-node-id="348:1283"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1080,7 +1080,7 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[35px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[35px]"
                     data-node-id="348:1285"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1102,7 +1102,7 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[36px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[36px]"
                     data-node-id="348:1287"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1129,7 +1129,7 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[32px] text-center w-[189px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0 text-[32px] text-center w-[189px]"
                     data-node-id="348:1290"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1150,7 +1150,7 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[51px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[23px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[51px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[23px]"
                     data-node-id="348:1293"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1171,7 +1171,7 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[30px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[30px]"
                     data-node-id="348:1296"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1192,7 +1192,7 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[48px] text-center uppercase w-[31px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[31px]"
                     data-node-id="348:1299"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1219,7 +1219,7 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[33.346px] text-center w-[47px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[47px]"
                     data-node-id="348:1302"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
@@ -1256,7 +1256,7 @@ export default function App() {
                     className="absolute bg-[#f1f1ef] inset-0 pointer-events-none rounded-[13.338px]"
                   />
                   <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[#888] text-[32px] w-[45px]"
+                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[32px] w-[45px]"
                     data-node-id="348:1306"
                     style={{ fontFeatureSettings: '"ss03" 1' }}
                   >
