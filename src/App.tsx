@@ -1375,6 +1375,7 @@ export default function App() {
         data-name="Contact"
       >
         <div className="contact-console">
+          <div className="console-housing">
           <div className="console-main grid grid-cols-1 items-center gap-6 sm:grid-cols-[0.8fr_1.2fr] sm:gap-8">
             <figure className="console-profile min-w-0">
               <div className="console-screen">
@@ -1395,6 +1396,7 @@ export default function App() {
           <h2>
             <em>Shift</em> the<br />expected.
           </h2>
+          </div>
           </div>
           </div>
           <div className="console-hinge" aria-hidden />
