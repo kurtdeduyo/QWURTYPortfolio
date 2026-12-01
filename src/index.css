@@ -1211,33 +1211,64 @@
 .contact-hardware {
   position: relative;
   transform-style: preserve-3d;
-  transform: perspective(1400px) rotateX(8deg) rotateY(-6deg);
+  transform: perspective(1800px) rotateX(0deg) rotateY(0deg);
   transform-origin: center;
   transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: transform;
 }
 
 .hardware-chassis {
-  transform: translateZ(-8px);
+  transform: translateZ(0);
+}
+
+.contact-hardware::before {
+  position: absolute;
+  left: 3.91061%;
+  top: 4.23729%;
+  width: 92.17877%;
+  height: 84.74576%;
+  border-radius: 22px;
+  background: #a9aaa7;
+  transform: translateZ(-10px);
+  box-shadow: 0 26px 38px -8px rgb(0 0 0 / 25%), 0 2px 4px rgb(0 0 0 / 20%);
+  content: '';
+}
+
+.contact-hardware::after {
+  position: absolute;
+  left: 3.91061%;
+  top: 88.98305%;
+  width: 92.17877%;
+  height: 10px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(#c4c4c4, #969893);
+  transform: rotateX(-90deg);
+  transform-origin: center top;
+  content: '';
 }
 
 .hardware-display-layer {
   position: absolute;
-  inset: 0;
-  transform: translateZ(24px);
+  left: 7.12291%;
+  top: 4.91525%;
+  width: 85.75419%;
+  height: 43.22034%;
+  border-radius: 19px;
+  transform: translateZ(12px);
   transform-style: preserve-3d;
+  box-shadow: 0 8px 10px -6px rgb(0 0 0 / 28%);
   pointer-events: none;
 }
 
 .hardware-display-layer::after {
   position: absolute;
-  left: 7.1229%;
-  top: 47.8%;
-  width: 85.7542%;
-  height: 24px;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 12px;
   border-radius: 0 0 8px 8px;
-  background: linear-gradient(#c8c8c5, #8f938a);
-  border-bottom: 1px solid #70776a;
+  background: linear-gradient(#c8c8c5, #999c94);
+  border-bottom: 1px solid #898c83;
   transform: rotateX(-90deg);
   transform-origin: center top;
   content: '';
@@ -1245,14 +1276,14 @@
 
 .contact-key-row {
   position: absolute;
-  left: 7.82123%;
+  left: 7.12291%;
   top: 55.08475%;
-  width: 84.35754%;
-  height: 31.86441%;
+  width: 85.75419%;
+  height: 32.42938%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3.31126%;
-  transform: translateZ(12px);
+  gap: 3.25733%;
+  transform: translateZ(0);
   transform-style: preserve-3d;
 }
 
@@ -1263,10 +1294,9 @@
   min-width: 44px;
   min-height: 44px;
   border-radius: 13.338px;
-  background: #f1f1ef;
+  background: transparent;
   color: #666;
-  box-shadow: inset 0 5.002px 0 #fff, inset 0 -2px 3px rgb(0 0 0 / 6%);
-  transform: translateZ(14px);
+  transform: translateZ(8px);
   transform-style: preserve-3d;
   cursor: pointer;
   transform-origin: center;
@@ -1280,7 +1310,7 @@
   border-radius: inherit;
   background: #a9ada3;
   box-shadow: 0 12px 12px -3px rgb(0 0 0 / 30%), 0 0 2px rgb(0 0 0 / 30%);
-  transform: translateZ(-14px);
+  transform: translateZ(-8px);
   content: '';
 }
 
@@ -1306,7 +1336,7 @@
   left: 0;
   top: 100%;
   width: 100%;
-  height: 14px;
+  height: 8px;
   border-radius: 0 0 8px 8px;
   background: linear-gradient(#d6d8d1, #a6ac9d);
   transform: rotateX(-90deg);
@@ -1318,7 +1348,7 @@
   position: absolute;
   left: 100%;
   top: 0;
-  width: 14px;
+  width: 8px;
   height: 100%;
   border-radius: 0 6px 6px 0;
   background: linear-gradient(90deg, #d6d8d1, #a6ac9d);
@@ -1354,16 +1384,16 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .contact-hardware:hover {
-    transform: perspective(1400px) translateY(-5px) rotateX(calc(8deg + var(--device-rx, 0deg))) rotateY(calc(-6deg + var(--device-ry, 0deg)));
+    transform: perspective(1800px) translateY(-3px) rotateX(var(--device-rx, 0deg)) rotateY(var(--device-ry, 0deg));
   }
 
   .hardware-key:hover {
-    transform: translateZ(18px);
+    transform: translateZ(12px);
   }
 }
 
 .hardware-key:active {
-  transform: translateZ(5px) scale(0.985);
+  transform: translateZ(2px) scale(0.985);
   transition-duration: 60ms;
 }
 

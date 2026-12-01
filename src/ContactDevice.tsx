@@ -1,15 +1,6 @@
 import { type PointerEvent, useState } from "react"
 import { playKeyTap } from "./keySound"
 
-// Top-down camera, matching the landing keyboard. Small vertical offsets
-// retain tactile edge depth without rotating or skewing the device.
-const project = (x: number, y: number, z = 0) =>
-  `${x},${y - 0.5 * z}`
-const polygon = (points: number[][]) =>
-  points.map(([x, y, z = 0]) => project(x, y, z)).join(" ")
-const plane = (x: number, y: number, z = 0) =>
-  `translate(${x} ${y - 0.5 * z})`
-
 const contacts = [
   { label: "Email", href: "mailto:workwithkart@gmail.com" },
   { label: "Instagram", href: "https://instagram.com/qwurty" },
@@ -52,8 +43,8 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
     const bounds = event.currentTarget.getBoundingClientRect()
     const x = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5))
     const y = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5))
-    event.currentTarget.style.setProperty("--device-rx", `${-y * 16}deg`)
-    event.currentTarget.style.setProperty("--device-ry", `${x * 18}deg`)
+    event.currentTarget.style.setProperty("--device-rx", `${-y * 8}deg`)
+    event.currentTarget.style.setProperty("--device-ry", `${x * 10}deg`)
   }
   return (
     <div className="contact-hardware w-full max-w-[760px]" onPointerMove={tiltDevice} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
@@ -103,22 +94,15 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
           <clipPath id="hw-portrait-clip"><rect x="34" y="28" width="192" height="181" rx="5" /></clipPath>
         </defs>
 
-        {/* Low chassis, with the same silver surface as the landing keyboard. */}
-        <polygon points={polygon([[0, 0, -45], [660, 0, -45], [660, 500, -45], [0, 500, -45]])} fill="#20251c" opacity=".28" filter="url(#hw-ground-shadow)" />
-        <polygon points={polygon([[0, 0], [0, 500], [0, 500, -30], [0, 0, -30]])} fill="url(#hw-side)" />
-        <polygon points={polygon([[0, 500], [660, 500], [660, 500, -30], [0, 500, -30]])} fill="url(#hw-front)" />
-        <g transform={plane(0, 0)}>
+        {/* Keep surfaces flat here; depth is supplied once by the CSS chassis. */}
+        <g>
           <rect width="660" height="500" rx="22" fill="url(#hw-silver)" stroke="#f6f6f2" strokeWidth="2" />
           <rect width="660" height="500" rx="22" fill="url(#hw-grain)" opacity=".3" style={{ mixBlendMode: "screen" }} pointerEvents="none" />
         </g>
 
       </svg>
       <div className="hardware-display-layer">
-      <svg className="block h-full w-full overflow-visible" viewBox="-28 -25 716 590" aria-label="Kurt Deduyo, Art Director. Shift the expected.">
-        {/* A shallow silver screen recess, not a standing orange wedge. */}
-        <polygon points={polygon([[632, 22, 0], [632, 22, 24], [632, 260, 18], [632, 260, 0]])} fill="#a4a4a4" />
-        <polygon points={polygon([[28, 22, 0], [28, 22, 24], [28, 260, 18], [28, 260, 0]])} fill="#bcbcbc" />
-        <polygon points={polygon([[28, 260, 18], [632, 260, 18], [632, 260, 0], [28, 260, 0]])} fill="#999" />
+      <svg className="block h-full w-full overflow-visible" viewBox="23 4 614 255" aria-label="Kurt Deduyo, Art Director. Shift the expected.">
         <g transform="matrix(1 0 0 1.012605 28 10)">
           <rect x="-5" y="-6" width="614" height="250" rx="19" fill="url(#hw-silver)" stroke="#f8f8f5" strokeWidth="2" />
           <rect width="604" height="238" rx="15" fill="#555753" />
