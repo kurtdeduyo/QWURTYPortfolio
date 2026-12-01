@@ -142,7 +142,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
             rel={index ? "noreferrer" : undefined}
             aria-label={`${label} — contact Kurt Deduyo`}
             title={label}
-            className={`hardware-key ${index === 0 ? "is-accent" : ""}`}
+            className="hardware-key"
             onClick={() => playKeyTap("medium")}
           >
             <span className="hardware-key-face"><ContactIcon label={label} /></span>
