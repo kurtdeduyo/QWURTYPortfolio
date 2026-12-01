@@ -1600,7 +1600,7 @@ html:has(.portfolio-root) {
   --contact-cap-side: #b34216;
   --contact-cap-edge: #db561c;
   --contact-hint-ink: #fff;
-  color: #321d14;
+  color: var(--contact-hint-ink);
 }
 
 .hardware-key::before {
