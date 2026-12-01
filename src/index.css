@@ -1597,6 +1597,7 @@ html:has(.portfolio-root) {
   height: 33.80448%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
   gap: 3.25733%;
   transform: translateZ(0);
   transform-style: preserve-3d;
@@ -1610,6 +1611,8 @@ html:has(.portfolio-root) {
   position: relative;
   display: grid;
   place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
   min-width: 44px;
   min-height: 44px;
   border-radius: 13.338px;
@@ -1967,6 +1970,15 @@ html:has(.portfolio-root) {
 
   .contact-section {
     padding-inline: 18px;
+  }
+
+  .hardware-key svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hardware-key-hint {
+    top: 5px;
   }
 
 }
