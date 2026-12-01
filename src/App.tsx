@@ -231,6 +231,63 @@ export default function App() {
     setSoundEnabled(soundOn)
   }, [soundOn])
 
+  useEffect(() => {
+    const portfolio = heroRef.current?.parentElement
+    if (!portfolio || !("onscrollend" in document)) return
+
+    const sections = portfolio.querySelectorAll<HTMLElement>(
+      ":scope > :is(#home, #about, .project-section, #contact)",
+    )
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const isZoomed = () => (window.visualViewport?.scale ?? 1) > 1.01
+    let gesture: { start: number; lastInput: number } | null = null
+
+    const trackGesture = () => {
+      if (reducedMotion.matches || isZoomed()) return
+      const now = performance.now()
+      if (!gesture || now - gesture.lastInput > 350) {
+        gesture = { start: window.scrollY, lastInput: now }
+      } else {
+        gesture.lastInput = now
+      }
+    }
+    const onWheel = (event: WheelEvent) => {
+      if (!event.ctrlKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) trackGesture()
+    }
+    const onTouchMove = (event: TouchEvent) => {
+      if (event.touches.length === 1) trackGesture()
+    }
+    const settle = () => {
+      const input = gesture
+      gesture = null
+      if (!input || reducedMotion.matches || isZoomed() || performance.now() - input.lastInput > 1800) return
+
+      const distance = window.scrollY - input.start
+      if (Math.abs(distance) < 2) return
+      const range = Math.min(420, window.innerHeight * 0.42)
+      let closest = range
+      let target: HTMLElement | undefined
+      for (const section of sections) {
+        const offset = section.getBoundingClientRect().top
+        if (Math.abs(offset) <= 2) return
+        // Widen the pull only in the direction of travel, never back to the
+        // section the visitor has just started leaving.
+        if (Math.sign(offset) === Math.sign(distance) && Math.abs(offset) <= closest) {
+          closest = Math.abs(offset)
+          target = section
+        }
+      }
+      target?.scrollIntoView({ block: "start", behavior: "smooth" })
+    }
+
+    const listeners = new AbortController()
+    const passive = { passive: true, signal: listeners.signal }
+    window.addEventListener("wheel", onWheel, passive)
+    window.addEventListener("touchmove", onTouchMove, passive)
+    document.addEventListener("scrollend", settle, { signal: listeners.signal })
+    return () => listeners.abort()
+  }, [])
+
   // One animation loop drives keyboard motion, the keyboard-to-nav morph,
   // scroll-linked state and the About "% complete" counter.
   useEffect(() => {

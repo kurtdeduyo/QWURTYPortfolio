@@ -98,7 +98,7 @@ html:has(.portfolio-root) {
   }
 }
 
-.portfolio-root > :is(#about, .project-section, #contact) {
+.portfolio-root > :is(.project-section, #contact) {
   min-height: 100dvh;
 }
 
@@ -831,11 +831,10 @@ html:has(.portfolio-root) {
 /* ───────────────── ABOUT: the "error screen" ───────────────── */
 
 .about-bsod {
-  --about-pad-block: clamp(72px, min(11vw, 12dvh), 200px);
   display: flex;
   align-items: stretch;
   min-height: 100svh;
-  padding: var(--about-pad-block) clamp(24px, 9vw, 180px);
+  padding: clamp(110px, 11vw, 200px) clamp(24px, 9vw, 180px);
   overflow: hidden;
   color: #fff;
   background: var(--orange);
@@ -847,12 +846,12 @@ html:has(.portfolio-root) {
   display: flex;
   flex-direction: column;
   width: min(100%, 1180px);
-  min-height: calc(100dvh - 2 * var(--about-pad-block));
+  min-height: calc(100svh - clamp(220px, 22vw, 400px));
 }
 
 .bsod-face {
   display: grid;
-  margin-bottom: clamp(26px, min(4vw, 6dvh), 60px);
+  margin-bottom: clamp(30px, 4vw, 60px);
   font-size: clamp(120px, 13vw, 230px);
   line-height: 0.85;
   letter-spacing: -0.02em;
@@ -971,7 +970,7 @@ html:has(.portfolio-root) {
 }
 
 .bsod-progress {
-  margin-bottom: clamp(36px, min(6vw, 8dvh), 96px);
+  margin-bottom: clamp(52px, 6vw, 96px);
   font-size: clamp(18px, 1.5vw, 24px);
   font-variant-numeric: tabular-nums;
 }
@@ -1761,7 +1760,7 @@ html:has(.portfolio-root) {
   }
 
   .bsod-inner {
-    min-height: calc(100dvh - 184px);
+    min-height: calc(100svh - 184px);
   }
 
   .bsod-face {
