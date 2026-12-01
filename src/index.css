@@ -1211,9 +1211,8 @@
 .contact-hardware {
   position: relative;
   transform-style: preserve-3d;
-  transform: perspective(1800px) rotateX(0deg) rotateY(0deg);
+  transform: perspective(1800px) translateY(var(--device-lift, 0px)) rotateX(var(--device-rx, 0deg)) rotateY(var(--device-ry, 0deg));
   transform-origin: center;
-  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: transform;
 }
 
@@ -1300,7 +1299,9 @@
   transform-style: preserve-3d;
   cursor: pointer;
   transform-origin: center;
-  transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .hardware-key::before {
@@ -1374,21 +1375,48 @@
 .hardware-key:focus-visible {
   outline: 3px solid #29231f;
   outline-offset: 5px;
+  transform: translateZ(12px);
+}
+
+.hardware-key-label {
+  position: absolute;
+  bottom: clamp(10px, 2vw, 20px);
+  color: #51514d;
+  font-family: var(--font-editorial);
+  font-size: clamp(10px, 1vw, 13px);
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 180ms ease, transform 240ms ease;
+  pointer-events: none;
+}
+
+.hardware-key:focus-visible .hardware-key-label {
+  opacity: 1;
+  transform: none;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .contact-hardware:hover {
-    transform: perspective(1800px) translateY(-3px) rotateX(var(--device-rx, 0deg)) rotateY(var(--device-ry, 0deg));
-  }
-
   .hardware-key:hover {
     transform: translateZ(12px);
+  }
+
+  .hardware-key:hover .hardware-key-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .hardware-key-label {
+    opacity: 1;
+    transform: none;
   }
 }
 
 .hardware-key:active {
   transform: translateZ(2px) scale(0.985);
-  transition-duration: 60ms;
+  transition-duration: 85ms;
 }
 
 .contact-section {

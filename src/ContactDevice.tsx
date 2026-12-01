@@ -1,4 +1,4 @@
-import { type PointerEvent, useState } from "react"
+import { type PointerEvent, useEffect, useRef, useState } from "react"
 import { playKeyTap } from "./keySound"
 
 const contacts = [
@@ -34,20 +34,75 @@ function ContactIcon({ label }: { label: string }) {
 
 export default function ContactDevice({ portrait }: { portrait: string }) {
   const [portraitFailed, setPortraitFailed] = useState(false)
-  const resetTilt = (event: PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.style.setProperty("--device-rx", "0deg")
-    event.currentTarget.style.setProperty("--device-ry", "0deg")
+  const deviceRef = useRef<HTMLDivElement>(null)
+  const frameRef = useRef(0)
+  const reducedMotion = useRef(false)
+  const motion = useRef({ x: 0, y: 0, lift: 0, targetX: 0, targetY: 0, targetLift: 0, lastTime: 0 })
+
+  const animateTilt = (now: number) => {
+    const m = motion.current
+    const dt = m.lastTime ? Math.min(now - m.lastTime, 40) : 16
+    m.lastTime = now
+    const follow = 1 - Math.exp(-dt / 95)
+    m.x += (m.targetX - m.x) * follow
+    m.y += (m.targetY - m.y) * follow
+    m.lift += (m.targetLift - m.lift) * follow
+    const settled = Math.abs(m.targetX - m.x) + Math.abs(m.targetY - m.y) + Math.abs(m.targetLift - m.lift) < 0.015
+    if (settled) {
+      m.x = m.targetX
+      m.y = m.targetY
+      m.lift = m.targetLift
+    }
+    const style = deviceRef.current?.style
+    style?.setProperty("--device-rx", `${m.x}deg`)
+    style?.setProperty("--device-ry", `${m.y}deg`)
+    style?.setProperty("--device-lift", `${m.lift}px`)
+    frameRef.current = settled ? 0 : requestAnimationFrame(animateTilt)
   }
+  const startTilt = () => {
+    if (!frameRef.current) {
+      motion.current.lastTime = 0
+      frameRef.current = requestAnimationFrame(animateTilt)
+    }
+  }
+  const resetTilt = () => {
+    Object.assign(motion.current, { targetX: 0, targetY: 0, targetLift: 0 })
+    startTilt()
+  }
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const updatePreference = () => {
+      reducedMotion.current = media.matches
+      if (media.matches) {
+        cancelAnimationFrame(frameRef.current)
+        frameRef.current = 0
+        Object.assign(motion.current, { x: 0, y: 0, lift: 0, targetX: 0, targetY: 0, targetLift: 0 })
+        deviceRef.current?.style.setProperty("--device-rx", "0deg")
+        deviceRef.current?.style.setProperty("--device-ry", "0deg")
+        deviceRef.current?.style.setProperty("--device-lift", "0px")
+      }
+    }
+    updatePreference()
+    media.addEventListener("change", updatePreference)
+    window.addEventListener("blur", resetTilt)
+    return () => {
+      cancelAnimationFrame(frameRef.current)
+      media.removeEventListener("change", updatePreference)
+      window.removeEventListener("blur", resetTilt)
+    }
+  }, [])
   const tiltDevice = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (event.pointerType !== "mouse" || reducedMotion.current) return
+    // Measure the stationary stage, not the moving device, to avoid feedback jitter.
     const bounds = event.currentTarget.getBoundingClientRect()
     const x = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5))
     const y = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5))
-    event.currentTarget.style.setProperty("--device-rx", `${-y * 8}deg`)
-    event.currentTarget.style.setProperty("--device-ry", `${x * 10}deg`)
+    Object.assign(motion.current, { targetX: -y * 6, targetY: x * 8, targetLift: -3 })
+    startTilt()
   }
   return (
-    <div className="contact-hardware w-full max-w-[760px]" onPointerMove={tiltDevice} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
+    <div className="contact-hardware-stage w-full max-w-[760px]" onPointerEnter={tiltDevice} onPointerMove={tiltDevice} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
+    <div ref={deviceRef} className="contact-hardware w-full">
       <svg className="hardware-chassis block h-auto w-full overflow-visible" viewBox="-28 -25 716 590" aria-labelledby="contact-device-title">
         <title id="contact-device-title">Kurt Deduyo — Art Director. Shift the expected. Contact keyboard.</title>
         <defs>
@@ -141,15 +196,18 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
             target={index ? "_blank" : undefined}
             rel={index ? "noreferrer" : undefined}
             aria-label={`${label} — contact Kurt Deduyo`}
-            title={label}
             className="hardware-key"
             onClick={() => playKeyTap("medium")}
           >
-            <span className="hardware-key-face"><ContactIcon label={label} /></span>
+            <span className="hardware-key-face">
+              <ContactIcon label={label} />
+              <span className="hardware-key-label" aria-hidden>{label}</span>
+            </span>
             <span className="hardware-key-side" aria-hidden />
           </a>
         ))}
       </nav>
+    </div>
     </div>
   )
 }
