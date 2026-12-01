@@ -16,7 +16,7 @@ export type ProjectSectionProps = {
   insight?: string
   shiftLead?: string
   shiftBody?: string
-  year: string
+  year?: string
   role: string
   credits?: ReadonlyArray<{ label: string; names: string }>
   images: readonly ProjectMedia[]
@@ -184,8 +184,8 @@ export default function ProjectSection({
           )}
           <div className="project-credit-block" data-name="Credits Section">
             <p className="project-meta">
-              <time dateTime={year}>{year}</time>
-              <strong>{role}</strong>
+              {year && <time dateTime={year}>{year}</time>}
+              <strong className="ms-auto">{role}</strong>
             </p>
             {credits.length > 0 && (
               <ul className="project-credits" role="list">

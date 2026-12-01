@@ -42,6 +42,13 @@ const yearLogSpread = (
   height,
 })
 
+const gridAndChaosMockup = (file: string, alt: string): ProjectMedia => ({
+  src: `${import.meta.env.BASE_URL}assets/grid-and-chaos/${file}.webp`,
+  alt,
+  width: 1424,
+  height: 1350,
+})
+
 export const PROJECTS_BY_COLLECTION: Record<
   ProjectCollection["id"],
   readonly ProjectSectionProps[]
@@ -65,6 +72,28 @@ export const PROJECTS_BY_COLLECTION: Record<
         yearLogSpread("07-coffee-wrapped", "Coffee Wrapped spread with a clipped sheet of coffee photos", 1082, 1352),
         yearLogSpread("08-recap", "2025 Recap photo collage", 1082, 1352),
         yearLogSpread("09-closing", "My 2025 Was All About closing spread, styled as a note in an envelope"),
+      ],
+    },
+    {
+      id: "grid-and-chaos",
+      title: "Grid & Chaos",
+      subtitle:
+        "An orange-and-silver poster series that uses a rigid grid, restless type, and collage to explore how order and chaos shape identity.",
+      role: "Poster Design, Typography",
+      visualLeft: true,
+      images: [
+        gridAndChaosMockup(
+          "01-overlapping-posters",
+          "Overlapping portrait and landscape Grid & Chaos posters on a light gray backdrop",
+        ),
+        gridAndChaosMockup(
+          "02-landscape-poster",
+          "Landscape Grid & Chaos poster with silver ellipses, type, and collage on an orange grid",
+        ),
+        gridAndChaosMockup(
+          "03-portrait-poster",
+          "Portrait Grid & Chaos poster with orange ellipses and cutout images on a silver grid",
+        ),
       ],
     },
   ],
