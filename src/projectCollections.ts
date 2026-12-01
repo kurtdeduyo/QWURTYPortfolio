@@ -79,6 +79,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       title: "Grid & Chaos",
       subtitle:
         "An orange-and-silver poster series that uses a rigid grid, restless type, and collage to explore how order and chaos shape identity.",
+      year: "2025",
       role: "Poster Design, Typography",
       visualLeft: true,
       images: [
@@ -94,6 +95,22 @@ export const PROJECTS_BY_COLLECTION: Record<
           "03-portrait-poster",
           "Portrait Grid & Chaos poster with orange ellipses and cutout images on a silver grid",
         ),
+      ],
+    },
+    {
+      id: "on-my-putte",
+      title: "On My Putte",
+      subtitle:
+        "A laptop reimagined as a ring-bound notebook, with orange keycaps, a pen, and a virtual pet keychain.",
+      year: "2026",
+      role: "Graphic Design, Digital Illustration",
+      images: [
+        {
+          src: `${import.meta.env.BASE_URL}assets/on-my-putte/01-cover.webp`,
+          alt: "An open orange-and-gray ring binder with lettering on the left, a laptop keyboard on the right, and a virtual pet keychain hanging from the rings",
+          width: 1080,
+          height: 1350,
+        },
       ],
     },
   ],
