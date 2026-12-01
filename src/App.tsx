@@ -177,7 +177,6 @@ const easeInOutCubic = (x: number) =>
   x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
 
 type ProjectSectionProps = {
-  accent: string
   id: string
   index: string
   title: string
@@ -196,7 +195,9 @@ type ProjectSectionProps = {
 
 function ProjectTitle({ title }: { title: string }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const [typedLength, setTypedLength] = useState(title.length)
+  const characters = useMemo(() => Array.from(title), [title])
+  // -1 waits offscreen; null shows the finished title without a caret.
+  const [typedLength, setTypedLength] = useState<number | null>(null)
 
   useEffect(() => {
     const heading = headingRef.current
@@ -208,7 +209,7 @@ function ProjectTitle({ title }: { title: string }) {
     let hasPlayed = false
     let timer: number | undefined
     const stopTyping = () => {
-      window.clearInterval(timer)
+      window.clearTimeout(timer)
       timer = undefined
     }
     const observer = new IntersectionObserver(
@@ -218,18 +219,26 @@ function ProjectTitle({ title }: { title: string }) {
         if (intersectionRatio < 0.15) {
           stopTyping()
           hasPlayed = false
-          setTypedLength(0)
+          setTypedLength(-1)
           return
         }
         if (intersectionRatio < 0.65 || hasPlayed) return
 
         hasPlayed = true
         let typed = 0
-        timer = window.setInterval(() => {
+        const typeNext = () => {
           typed += 1
           setTypedLength(typed)
-          if (typed >= title.length) stopTyping()
-        }, 58)
+          if (typed === characters.length) {
+            timer = window.setTimeout(() => setTypedLength(null), 550)
+          } else {
+            const delay =
+              characters[typed] === " " ? 110 : 48 + ((typed * 17) % 27)
+            timer = window.setTimeout(typeNext, delay)
+          }
+        }
+        setTypedLength(0)
+        timer = window.setTimeout(typeNext, 160)
       },
       { threshold: [0.15, 0.65] },
     )
@@ -238,7 +247,7 @@ function ProjectTitle({ title }: { title: string }) {
       observer.disconnect()
       stopTyping()
       hasPlayed = false
-      setTypedLength(preference.matches ? title.length : 0)
+      setTypedLength(preference.matches ? null : -1)
       if (!preference.matches) observer.observe(heading)
     }
     handlePreference()
@@ -249,25 +258,33 @@ function ProjectTitle({ title }: { title: string }) {
       stopTyping()
       preference.removeEventListener("change", handlePreference)
     }
-  }, [title])
+  }, [characters])
+
+  const caretIndex =
+    typedLength === null || typedLength < 0 ? -1 : Math.max(0, typedLength - 1)
 
   return (
     <h2 ref={headingRef} aria-label={title}>
-      <span aria-hidden>{title.slice(0, typedLength)}</span>
-      {typedLength < title.length && (
-        <>
-          <span className="project-title-caret" aria-hidden />
-          <span className="invisible" aria-hidden>
-            {title.slice(typedLength)}
+      <span aria-hidden>
+        {characters.map((character, index) => (
+          <span
+            key={index}
+            className={
+              typedLength !== null && index >= typedLength ? "invisible" : undefined
+            }
+            data-caret={
+              index === caretIndex ? (typedLength === 0 ? "before" : "after") : undefined
+            }
+          >
+            {character}
           </span>
-        </>
-      )}
+        ))}
+      </span>
     </h2>
   )
 }
 
 function ProjectSection({
-  accent,
   id,
   index,
   title,
@@ -289,7 +306,6 @@ function ProjectSection({
       id={id}
       style={
         {
-          "--project-accent": accent,
           "--project-index": `"${index} / WORKS"`,
         } as CSSProperties
       }
@@ -1338,7 +1354,6 @@ export default function App() {
         </div>
       </section>
       <ProjectSection
-        accent="#ffe500"
         brief="To develop a resource that makes type testing more relevant to Filipino design practices and languages."
         credits={[
           { label: "Project Manager", names: "Ali Cabato" },
@@ -1361,7 +1376,6 @@ export default function App() {
         year="2025"
       />
       <ProjectSection
-        accent="#ca3ee0"
         brief="Filipinos often avoid talking about death, making important plans harder to discuss before they are needed."
         credits={[
           {
@@ -1384,7 +1398,6 @@ export default function App() {
         year="2025"
       />
       <ProjectSection
-        accent="#ff0080"
         brief="Introduce a non-alcoholic mocktail brand made specifically for campus life."
         credits={[
           {
@@ -1406,7 +1419,6 @@ export default function App() {
         year="2026"
       />
       <ProjectSection
-        accent="#3738c9"
         brief="Create a playlist-sharing app that makes music discovery more personal."
         credits={[
           {
