@@ -49,12 +49,27 @@ const gridAndChaosMockup = (file: string, alt: string): ProjectMedia => ({
   height: 1350,
 })
 
-const illustrationPiece = (file: string, alt: string, height = 1760): ProjectMedia => ({
+const illustrationPiece = (
+  file: string,
+  alt: string,
+  height = 1760,
+  width = 1760,
+): ProjectMedia => ({
   src: `${import.meta.env.BASE_URL}assets/illustration/${file}.webp`,
   alt,
-  width: 1760,
+  width,
   height,
 })
+
+function shuffleIllustrations(pieces: ProjectMedia[]) {
+  for (let i = pieces.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const piece = pieces[i]
+    pieces[i] = pieces[j]
+    pieces[j] = piece
+  }
+  return pieces
+}
 
 export const PROJECTS_BY_COLLECTION: Record<
   ProjectCollection["id"],
@@ -129,18 +144,23 @@ export const PROJECTS_BY_COLLECTION: Record<
       year: ["2024", "2026"],
       role: "Digital Illustration",
       imageLayout: "paired",
-      images: [
+      // Shuffle once per page load so scrolling and category jumps keep the same order.
+      images: shuffleIllustrations([
         illustrationPiece("01-shared-earbuds", "Two passengers share wired earbuds on a bus, one resting on the other’s shoulder", 1408),
         illustrationPiece("02-bus-ride", "Two passengers lean together on a bus in amber light", 1408),
         illustrationPiece("03-learning-to-love", "Braids frame lettering on a shirt: “learning to love without letting it consume me”"),
         illustrationPiece("04-headphones", "A person with headphones and closed eyes, surrounded by glowing circles"),
         illustrationPiece("05-under-the-umbrella", "Two people face each other beneath a translucent umbrella", 1408),
-        illustrationPiece("08-window-seat", "Two people look at each other beside a sunlit window", 1408),
         illustrationPiece("06-tall-grass", "A figure in a field of tall grass with orange clouds overhead"),
         illustrationPiece("07-sunflowers", "A portrait of a person surrounded by sunflowers"),
+        illustrationPiece("08-window-seat", "Two people look at each other beside a sunlit window", 1408),
         illustrationPiece("09-desk-fan", "A person beside a fan in a room lit by the late sun"),
         illustrationPiece("10-braiding-hair", "One person braids another’s hair in a sunlit room", 1408),
-      ],
+        illustrationPiece("11-classroom-desk", "Two students in uniform by a wooden classroom desk, with an orange backpack at their feet", 1760, 1408),
+        illustrationPiece("12-library", "Two readers peek sideways over an open book and a ring-bound notebook in front of bookshelves", 1408),
+        illustrationPiece("13-train-carriage", "Two passengers wearing earbuds look in opposite directions in an amber train carriage", 1173),
+        illustrationPiece("14-camera-portrait", "A student with a notebook stands in front of an enlarged portrait of someone holding a camera", 1408),
+      ]),
     },
   ],
   branding: [],
