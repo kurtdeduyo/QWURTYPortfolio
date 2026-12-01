@@ -1286,7 +1286,10 @@ export default function App() {
             </span>
             <span className="face-mouth">)</span>
           </p>
-          <h2 className="bsod-lead">Sometimes, it just needs a SHIFT.</h2>
+          <h2 className="bsod-lead">
+            Not every idea needs to start from scratch. Sometimes, it just needs
+            a SHIFT.
+          </h2>
           <p className="bsod-progress">
             <span ref={percentRef}>0</span>% complete
             <span className="bsod-progress-done">
