@@ -1387,14 +1387,9 @@ export default function App() {
           </figcaption>
         </figure>
         <div className="contact-copy">
-          <p className="contact-eyebrow">Have something in mind?</p>
           <h2>
             <em>Shift</em> the<br />expected.
           </h2>
-          <p className="contact-intro">
-            A new perspective starts with a conversation. Let&apos;s make something
-            unexpected, together.
-          </p>
           <div className="enter-plate">
             <button
               aria-expanded={contactRevealed}
