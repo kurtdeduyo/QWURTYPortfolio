@@ -1288,13 +1288,8 @@ export default function App() {
           </p>
           <h2 className="bsod-lead">
             Not every idea needs to start from scratch. Sometimes, it just needs
-            someone willing to look at it differently.
+            a SHIFT
           </h2>
-          <p className="bsod-body">
-            I believe in exploring what&apos;s already there, questioning what
-            could be improved, and finding opportunities to take an idea beyond
-            its expected form.
-          </p>
           <p className="bsod-progress">
             <span ref={percentRef}>0</span>% complete
             <span className="bsod-progress-done">

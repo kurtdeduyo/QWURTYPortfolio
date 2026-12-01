@@ -883,13 +883,6 @@
   letter-spacing: -0.035em;
 }
 
-.bsod-body {
-  max-width: 38em;
-  margin-bottom: clamp(36px, 4vw, 64px);
-  font-size: clamp(16px, 1.25vw, 21px);
-  line-height: 1.65;
-}
-
 .bsod-progress {
   margin-bottom: clamp(52px, 6vw, 96px);
   font-size: clamp(18px, 1.5vw, 24px);
