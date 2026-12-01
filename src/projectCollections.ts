@@ -71,6 +71,18 @@ function shuffleIllustrations(pieces: ProjectMedia[]) {
   return pieces
 }
 
+const heraniBoard = (
+  file: string,
+  alt: string,
+  height = 1413,
+  width = 2000,
+): ProjectMedia => ({
+  src: `${import.meta.env.BASE_URL}assets/herani/${file}.webp`,
+  alt,
+  width,
+  height,
+})
+
 export const PROJECTS_BY_COLLECTION: Record<
   ProjectCollection["id"],
   readonly ProjectSectionProps[]
@@ -163,5 +175,48 @@ export const PROJECTS_BY_COLLECTION: Record<
       ]),
     },
   ],
-  branding: [],
+  branding: [
+    {
+      id: "herani",
+      title: "Herani",
+      subtitle:
+        "A rebrand for a DIY hair color line, pairing a palette-shaped mark with a rainbow gradient that carries from the campaign to the color kit.",
+      role: "Brand Identity, Packaging Design",
+      images: [
+        heraniBoard(
+          "01-brand-identity",
+          "Herani identity board with a palette-shaped lowercase h, logo variants, color palette, typography, and campaign applications",
+          2300,
+          1626,
+        ),
+        heraniBoard(
+          "02-dye-it-loud",
+          "Dye It Loud campaign artwork with rainbow-colored hair and the white Herani wordmark",
+        ),
+        heraniBoard(
+          "03-kit-insert",
+          "Open Herani kit topped by a gradient insert reading “Color that’s unmistakably yours”",
+          1500,
+        ),
+        heraniBoard(
+          "04-color-kit",
+          "Color Kit board showing the bleach set, hair color conditioners, and mixing tools",
+        ),
+        heraniBoard(
+          "05-boxed-kit",
+          "Open Herani box with color bottles, bleach products, and printed campaign materials",
+          1500,
+        ),
+        heraniBoard(
+          "06-shade-mixing",
+          "Herani shade guide with color bottles and examples of shades made by mixing them",
+        ),
+        heraniBoard(
+          "07-mixing-tools",
+          "A mixing palette and applicator brushes resting inside the open Herani kit",
+          1500,
+        ),
+      ],
+    },
+  ],
 }
