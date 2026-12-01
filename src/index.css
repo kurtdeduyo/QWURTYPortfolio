@@ -1239,7 +1239,7 @@
     0 11px 2px #898989,
     0 30px 32px -10px rgb(0 0 0 / 32%),
     0 0 2.5px rgb(0 0 0 / 35%);
-  transform: none;
+  transform: perspective(1500px) rotateX(24deg) rotateY(-12deg) rotateZ(-7deg);
   transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 400ms ease;
 }
 
@@ -1262,49 +1262,61 @@
 .console-housing {
   position: relative;
   isolation: isolate;
-  padding: 24px 12px 7px;
-  border-radius: 18px 18px 12px 12px;
-  background:
-    url('/assets/45901.png') left top / 366px 366px,
-    linear-gradient(100deg, #a3a5a0, #dededb 8%, #c9cbc5 85%, #959991);
-  background-blend-mode: soft-light, normal;
-  box-shadow:
-    inset 0 2px 1px #f0f0ed,
-    inset 3px 0 2px rgb(255 255 255 / 35%),
-    inset -3px 0 3px rgb(0 0 0 / 15%),
-    0 4px 0 #a9aca4,
-    0 7px 2px #878c80,
-    0 17px 13px -6px rgb(0 0 0 / 30%);
+  padding: 0 14px 12px;
+  margin-top: 30px;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #d44a09, var(--orange) 20%, #ff8d4c 75%, #cb4406);
+  box-shadow: 0 5px 0 #b43c07, 0 18px 15px -7px rgb(0 0 0 / 36%);
 }
 
 .console-housing::before {
   position: absolute;
-  inset: 4px 12px auto;
-  height: 16px;
-  border-radius: 10px 10px 2px 2px;
-  background: linear-gradient(#f0f0ec, #d3d5ce 35%, #b0b4a7);
-  box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgb(0 0 0 / 15%);
+  z-index: -1;
+  left: -12px;
+  bottom: 0;
+  width: 17%;
+  height: calc(100% + 45px);
+  clip-path: polygon(42% 0, 100% 0, 100% 100%, 0 100%);
+  border-radius: 12px 0 0 12px;
+  background: linear-gradient(110deg, #ffa05b, #f46a17 35%, #d94a08);
+  box-shadow: inset 3px 0 2px rgb(255 255 255 / 45%);
+  pointer-events: none;
+  content: '';
+}
+
+.console-housing::after {
+  position: absolute;
+  z-index: -1;
+  right: -8px;
+  bottom: 0;
+  width: 15%;
+  height: calc(100% + 45px);
+  clip-path: polygon(0 0, 58% 0, 100% 100%, 0 100%);
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(90deg, #e45b0e, #ad3705);
   pointer-events: none;
   content: '';
 }
 
 .console-main {
   position: relative;
-  transform: none;
+  transform: perspective(1100px) rotateX(-25deg) scaleX(0.89);
+  transform-origin: center bottom;
   backface-visibility: hidden;
-  top: 0;
+  top: -22px;
   margin: 0;
   padding: clamp(18px, 2.8vw, 30px);
   min-height: 250px;
-  border: 10px solid #5d605c;
-  border-top-color: #494c48;
-  border-right-color: #747772;
-  border-bottom-color: #91958e;
+  border: 12px solid #292b29;
+  border-top-color: #171917;
+  border-right-color: #3c3f3a;
+  border-bottom-color: #4b4e47;
   border-radius: 16px;
   background: linear-gradient(145deg, #f5f6ef, #e7eae2);
   box-shadow:
     inset 2px 4px 10px rgb(0 0 0 / 18%),
-    0 1px 0 #e2e2df,
+    0 0 0 4px #ff9b54,
+    0 0 0 8px var(--orange),
     0 -1px 1px rgb(0 0 0 / 25%),
     0 3px 3px rgb(0 0 0 / 18%);
 }
@@ -1422,7 +1434,7 @@
   }
 
   .contact-section .contact-console {
-    transform: none;
+    transform: perspective(1500px) rotateX(12deg) rotateZ(-3deg);
   }
 
   .console-deck {
@@ -1430,13 +1442,13 @@
   }
 
   .console-main {
-    transform: none;
+    transform: perspective(1500px) rotateX(-16deg) scaleX(0.9);
   }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .contact-section .contact-console:hover {
-    transform: translateY(-4px);
+    transform: perspective(1500px) translateY(-6px) rotateX(22deg) rotateY(-10deg) rotateZ(-6deg);
     box-shadow:
       inset 1.667px 1.667px 0 rgb(255 255 255 / 55%),
       inset 0 -2px 5px rgb(0 0 0 / 10%),
