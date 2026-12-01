@@ -11,6 +11,8 @@ export const setSoundEnabled = (value: boolean) => {
   enabled = value
 }
 
+export const isSoundEnabled = () => enabled
+
 const getContext = () => {
   if (typeof window === "undefined") return null
   if (!context) {

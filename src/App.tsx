@@ -8,14 +8,17 @@ import {
   useState,
 } from "react"
 import qrcode from "qrcode-generator"
+import { Link, useNavigate } from "react-router"
 import ContactDevice from "./ContactDevice"
 import {
   type KeyWeight,
+  isSoundEnabled,
   playKeyHover,
   playKeyTap,
   playShiftChime,
   setSoundEnabled,
 } from "./keySound"
+import { isProjectKey, PROJECT_COLLECTIONS } from "./projectCollections"
 
 const assetPathPrefix = "/assets"
 const imgCuttingMat = `${assetPathPrefix}/cutting-mat.svg`
@@ -369,6 +372,7 @@ function ProjectSection({
 }
 
 export default function App() {
+  const navigate = useNavigate()
   const heroRef = useRef<HTMLDivElement>(null)
   const keyboardShellRef = useRef<HTMLDivElement>(null)
   const navRef = useRef<HTMLElement>(null)
@@ -377,7 +381,7 @@ export default function App() {
   const [shifted, setShifted] = useState(false)
   const [activeSection, setActiveSection] = useState<SectionName>("home")
   const [navVisible, setNavVisible] = useState(false)
-  const [soundOn, setSoundOn] = useState(true)
+  const [soundOn, setSoundOn] = useState(isSoundEnabled)
 
   const motion = useRef({
     pointer: null as { x: number; y: number } | null,
@@ -665,6 +669,8 @@ export default function App() {
   }
 
   useEffect(() => {
+    let projectShortcutTimer: number | undefined
+
     const handleKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.repeat) return
       const { shifted: isShifted } = stateRef.current
@@ -678,8 +684,27 @@ export default function App() {
       } else if (key === "u" && isShifted) {
         tapKey("e")
         runKeyAction("e")
-      } else if (["1", "2", "3"].includes(key)) {
+      } else if (isProjectKey(key)) {
+        if (
+          event.defaultPrevented ||
+          event.altKey ||
+          event.shiftKey ||
+          (event.target instanceof HTMLElement &&
+            event.target.closest(
+              "input, textarea, select, [contenteditable]:not([contenteditable='false'])",
+            ))
+        ) {
+          return
+        }
+        event.preventDefault()
         tapKey(key)
+        window.clearTimeout(projectShortcutTimer)
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches
+        projectShortcutTimer = window.setTimeout(() => {
+          void navigate(PROJECT_COLLECTIONS[key].path)
+        }, reduced ? 0 : 85)
       } else if (key === "arrowleft" || key === "arrowright") {
         event.preventDefault()
         const id = key === "arrowleft" ? "left" : "right"
@@ -694,9 +719,12 @@ export default function App() {
       }
     }
     window.addEventListener("keydown", handleKey)
-    return () => window.removeEventListener("keydown", handleKey)
+    return () => {
+      window.removeEventListener("keydown", handleKey)
+      window.clearTimeout(projectShortcutTimer)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [navigate])
 
   const handleKeyboardPointerDown = (
     event: ReactPointerEvent<HTMLDivElement>,
@@ -1163,69 +1191,31 @@ export default function App() {
                   </div>
                   <div className="hero-cap-highlight" />
                 </button>
-                <button
-                  aria-label="Press number 1"
-                  className="project-key content-stretch flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
-                  data-key="1"
-                  data-node-id="348:1291"
-                  data-weight="medium"
-                  type="button"
-                >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[51px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[23px]"
-                    data-node-id="348:1293"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
+                {Object.values(PROJECT_COLLECTIONS).map(({ key, title, path }) => (
+                  <Link
+                    key={key}
+                    to={path}
+                    aria-label={`View ${title.toLowerCase()} projects`}
+                    aria-keyshortcuts={key}
+                    className="project-key relative flex items-center justify-center rounded-[13.338px] shrink-0 size-[160.06px]"
+                    data-hint={title}
+                    data-key={key}
+                    data-weight="medium"
                   >
-                    <p className="leading-[80.03px]">1</p>
-                  </div>
-                  <div className="hero-cap-highlight" />
-                </button>
-                <button
-                  aria-label="Press number 2"
-                  className="project-key content-stretch flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
-                  data-key="2"
-                  data-node-id="348:1294"
-                  data-weight="medium"
-                  type="button"
-                >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[30px]"
-                    data-node-id="348:1296"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
-                  >
-                    <p className="leading-[80.03px]">2</p>
-                  </div>
-                  <div className="hero-cap-highlight" />
-                </button>
-                <button
-                  aria-label="Press number 3"
-                  className="project-key content-stretch flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
-                  data-key="3"
-                  data-node-id="348:1297"
-                  data-weight="medium"
-                  type="button"
-                >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[52px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[31px]"
-                    data-node-id="348:1299"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
-                  >
-                    <p className="leading-[80.03px]">3</p>
-                  </div>
-                  <div className="hero-cap-highlight" />
-                </button>
+                    <span
+                      aria-hidden
+                      className="absolute bg-(--cap) inset-0 rounded-[13.338px]"
+                    />
+                    <span
+                      aria-hidden
+                      className="relative font-['Inter:Regular'] text-[48px] leading-[80.03px]"
+                      style={{ fontFeatureSettings: '"ss03" 1' }}
+                    >
+                      {key}
+                    </span>
+                    <span aria-hidden className="hero-cap-highlight" />
+                  </Link>
+                ))}
               </div>
               <div
                 className="absolute content-stretch drop-shadow-[0px_1.667px_1.667px_rgba(0,0,0,0.1)] flex gap-[20.008px] items-start left-[39.88px] top-[483.87px] w-[1334px]"
