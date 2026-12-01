@@ -1378,16 +1378,12 @@ export default function App() {
         data-node-id="348:2018"
         data-name="Contact"
       >
-        <figure className="contact-portrait">
-          <div className="portrait-device">
-            <div className="device-topline" aria-hidden>
-              <span>QWURTY / DISPLAY 01</span>
-              <span className="device-screw" />
-            </div>
-            <div className="device-bezel">
-              <div className="portrait-frame">
+        <div className="contact-console">
+          <div className="console-main grid grid-cols-1 items-center gap-8 sm:grid-cols-[0.85fr_1.15fr] sm:gap-10">
+            <figure className="console-profile min-w-0">
+              <div className="console-screen">
                 <img
-                  alt="Portrait of Kurt Deduyo on a retro display"
+                  alt="Portrait of Kurt Deduyo"
                   src={imgRectangle6854}
                   onError={(event) => {
                     event.currentTarget.style.display = "none"
@@ -1395,34 +1391,11 @@ export default function App() {
                 />
                 <span className="portrait-fallback" aria-hidden>KD</span>
               </div>
-            </div>
-            <div className="device-controls">
-              <button
-                className="device-contact-key"
-                type="button"
-                aria-label={contactRevealed ? "Hide contact links" : "Reveal contact links"}
-                aria-expanded={contactRevealed}
-                aria-controls="contact-links"
-                onClick={() => {
-                  playKeyTap("large")
-                  setContactRevealed((open) => !open)
-                }}
-              >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d="M19 5v9H5m0 0 5-5m-5 5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              <div className="device-speaker" aria-hidden />
-              <span className="device-wordmark" aria-hidden>qwurty</span>
-              <span className={`device-status ${contactRevealed ? "is-on" : ""}`} aria-hidden />
-            </div>
-            <div className="device-foot" aria-hidden />
-          </div>
-          <figcaption className="contact-name">
-            Kurt Deduyo <span>Art Director</span>
-          </figcaption>
-        </figure>
-        <div className="contact-copy">
+              <figcaption className="console-name">
+                Kurt Deduyo <span>Art Director</span>
+              </figcaption>
+            </figure>
+          <div className="contact-copy">
           <h2>
             <em>Shift</em> the<br />expected.
           </h2>
@@ -1443,6 +1416,8 @@ export default function App() {
                 {contactRevealed ? "×" : "↵"}
               </span>
             </button>
+          </div>
+          </div>
           </div>
           <div
             id="contact-links"
