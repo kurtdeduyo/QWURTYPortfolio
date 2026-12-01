@@ -49,6 +49,13 @@ const gridAndChaosMockup = (file: string, alt: string): ProjectMedia => ({
   height: 1350,
 })
 
+const illustrationPiece = (file: string, alt: string, height = 1760): ProjectMedia => ({
+  src: `${import.meta.env.BASE_URL}assets/illustration/${file}.webp`,
+  alt,
+  width: 1760,
+  height,
+})
+
 export const PROJECTS_BY_COLLECTION: Record<
   ProjectCollection["id"],
   readonly ProjectSectionProps[]
@@ -114,6 +121,27 @@ export const PROJECTS_BY_COLLECTION: Record<
       ],
     },
   ],
-  illustration: [],
+  illustration: [
+    {
+      id: "illustration-compilation",
+      title: "Illustration",
+      subtitle: "A collection of digital illustrations about closeness and quiet moments, drawn in shades of orange.",
+      year: ["2024", "2026"],
+      role: "Digital Illustration",
+      imageLayout: "paired",
+      images: [
+        illustrationPiece("01-shared-earbuds", "Two passengers share wired earbuds on a bus, one resting on the other’s shoulder", 1408),
+        illustrationPiece("02-bus-ride", "Two passengers lean together on a bus in amber light", 1408),
+        illustrationPiece("03-learning-to-love", "Braids frame lettering on a shirt: “learning to love without letting it consume me”"),
+        illustrationPiece("04-headphones", "A person with headphones and closed eyes, surrounded by glowing circles"),
+        illustrationPiece("05-under-the-umbrella", "Two people face each other beneath a translucent umbrella", 1408),
+        illustrationPiece("08-window-seat", "Two people look at each other beside a sunlit window", 1408),
+        illustrationPiece("06-tall-grass", "A figure in a field of tall grass with orange clouds overhead"),
+        illustrationPiece("07-sunflowers", "A portrait of a person surrounded by sunflowers"),
+        illustrationPiece("09-desk-fan", "A person beside a fan in a room lit by the late sun"),
+        illustrationPiece("10-braiding-hair", "One person braids another’s hair in a sunlit room", 1408),
+      ],
+    },
+  ],
   branding: [],
 }

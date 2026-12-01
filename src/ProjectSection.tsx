@@ -16,10 +16,11 @@ export type ProjectSectionProps = {
   insight?: string
   shiftLead?: string
   shiftBody?: string
-  year?: string
+  year?: string | readonly [start: string, end: string]
   role: string
   credits?: ReadonlyArray<{ label: string; names: string }>
   images: readonly ProjectMedia[]
+  imageLayout?: "paired"
   prioritizeCover?: boolean
   visualLeft?: boolean
 }
@@ -140,9 +141,23 @@ export default function ProjectSection({
   role,
   credits = [],
   images,
+  imageLayout,
   prioritizeCover = false,
   visualLeft = false,
 }: ProjectSectionProps) {
+  const paired = imageLayout === "paired"
+  const artwork = images.map(({ src, alt, width, height }, index) => (
+    <img
+      key={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={prioritizeCover && index === 0 ? "eager" : "lazy"}
+      style={paired && width && height ? { flexGrow: width / height } : undefined}
+      src={src}
+    />
+  ))
+
   return (
     <section
       className={`project-section ${visualLeft ? "is-visual-left" : ""}`}
@@ -184,7 +199,15 @@ export default function ProjectSection({
           )}
           <div className="project-credit-block" data-name="Credits Section">
             <p className="project-meta">
-              {year && <time dateTime={year}>{year}</time>}
+              {typeof year === "string" ? (
+                <time dateTime={year}>{year}</time>
+              ) : year && (
+                <span className="whitespace-nowrap">
+                  <time dateTime={year[0]}>{year[0]}</time>
+                  {"–"}
+                  <time dateTime={year[1]}>{year[1]}</time>
+                </span>
+              )}
               <strong className="ms-auto">{role}</strong>
             </p>
             {credits.length > 0 && (
@@ -200,17 +223,14 @@ export default function ProjectSection({
           </div>
         </div>
       </div>
-      <figure className="project-visual">
-        {images.map(({ src, alt, width, height }, index) => (
-          <img
-            key={src}
-            alt={alt}
-            width={width}
-            height={height}
-            loading={prioritizeCover && index === 0 ? "eager" : "lazy"}
-            src={src}
-          />
-        ))}
+      <figure className={paired ? "project-visual is-paired" : "project-visual"}>
+        {paired
+          ? Array.from({ length: Math.ceil(artwork.length / 2) }, (_, row) => (
+              <div className="project-visual-row" key={images[row * 2].src}>
+                {artwork.slice(row * 2, row * 2 + 2)}
+              </div>
+            ))
+          : artwork}
       </figure>
     </section>
   )
