@@ -151,7 +151,8 @@ export const PROJECTS_BY_COLLECTION: Record<
     {
       id: "illustration-compilation",
       title: "Selected Illustrations",
-      subtitle: "A collection of digital illustrations about closeness and quiet moments, drawn in shades of orange.",
+      subtitle:
+        "Aside from design, illustration is another creative outlet of me exploring ideas, experimenting with different styles, and bringing all sorts of characters and concepts to life. A collection of personal works, visual experiments, and everything in between.",
       year: ["2024", "2026"],
       role: "Digital Illustration",
       imageLayout: "paired",
