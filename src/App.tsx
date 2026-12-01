@@ -188,7 +188,7 @@ type ProjectSectionProps = {
   shiftBody: string
   year: string
   role: string
-  credits: Array<{ label: string names: string }>
+  credits: Array<{ label: string; names: string }>
   image: string
   imageAlt: string
   visualLeft?: boolean
@@ -1382,17 +1382,23 @@ export default function App() {
           <div className="portrait-frame">
             <img alt="Portrait of Kurt Deduyo" src={imgRectangle6854} />
           </div>
+          <figcaption className="contact-name">
+            Kurt Deduyo <span>Art Director</span>
+          </figcaption>
         </figure>
         <div className="contact-copy">
-          <p className="contact-name">
-            Kurt Deduyo <span>Art Director</span>
-          </p>
+          <p className="contact-eyebrow">Have something in mind?</p>
           <h2>
-            <em>Shift</em> the expected.
+            <em>Shift</em> the<br />expected.
           </h2>
+          <p className="contact-intro">
+            A new perspective starts with a conversation. Let&apos;s make something
+            unexpected, together.
+          </p>
           <div className="enter-plate">
             <button
               aria-expanded={contactRevealed}
+              aria-controls="contact-links"
               className="enter-key"
               data-hint={contactRevealed ? "CLOSE" : "CONTACT"}
               onClick={() => {
@@ -1408,6 +1414,8 @@ export default function App() {
             </button>
           </div>
           <div
+            id="contact-links"
+            inert={!contactRevealed}
             className={`contact-links ${contactRevealed ? "is-revealed" : ""}`}
           >
             <a href="mailto:workwithkart@gmail.com">
