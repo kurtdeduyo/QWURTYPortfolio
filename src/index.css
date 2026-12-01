@@ -1094,13 +1094,19 @@
 }
 
 .project-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
   padding-block: 12px;
   border-block: 1px solid rgb(52 52 52 / 18%);
   color: #343434;
   font-size: 0.875rem;
   line-height: 1.5;
-  text-align: center;
-  text-wrap: balance;
+}
+
+.project-meta strong {
+  text-align: end;
 }
 
 .project-credits {

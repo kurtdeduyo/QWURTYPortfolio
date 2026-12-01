@@ -320,7 +320,6 @@ function ProjectSection({
           <div className="project-credit-block" data-name="Credits Section">
             <p className="project-meta">
               <time dateTime={year}>{year}</time>
-              {" · "}
               <strong>{role}</strong>
             </p>
             <ul className="project-credits" role="list">
