@@ -1399,6 +1399,22 @@ export default function App() {
           <h2>
             <em>Shift</em> the<br />expected.
           </h2>
+          </div>
+          </div>
+          <div className="console-hinge" aria-hidden />
+          <div className="console-deck">
+            <div className="console-extra-keys" aria-label="Keyboard keys">
+              {["⌘", "⌥", "⇧"].map((symbol) => (
+                <button
+                  key={symbol}
+                  type="button"
+                  aria-label={`Play ${symbol} key sound`}
+                  onClick={() => playKeyTap("medium")}
+                >
+                  {symbol}
+                </button>
+              ))}
+            </div>
           <div className="enter-plate">
             <button
               aria-expanded={contactRevealed}
@@ -1416,7 +1432,6 @@ export default function App() {
                 {contactRevealed ? "×" : "↵"}
               </span>
             </button>
-          </div>
           </div>
           </div>
           <div
