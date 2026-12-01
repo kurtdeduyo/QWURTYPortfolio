@@ -118,109 +118,9 @@
   mix-blend-mode: multiply;
 }
 
-/* Desk objects stay on the surface; only the interactive hardware tilts. */
-.desk-surface {
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 21% 2%, #eeeae2, transparent 73%),
-    linear-gradient(150deg, #d8d2c7, #b6aea2);
-}
-
-.desk-scene {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.desk-scene--home {
-  --desk-cable-offset: min(17vw, 259px, 31svh);
-  transform: translate3d(var(--bg-x, 0px), var(--bg-y, 0px), 0);
+.hero-mat {
+  transform: translate3d(var(--bg-x, 0px), var(--bg-y, 0px), 0) scale(1.04);
   will-change: transform;
-}
-
-.desk-scene--contact {
-  --desk-cable-offset: min(32vw, 270px);
-}
-
-.desk-scene-mat {
-  position: absolute;
-  inset: clamp(44px, 8%, 112px) max(4%, calc((100% - 1840px) / 2));
-  overflow: hidden;
-  border: 1px solid rgb(82 75 66 / 24%);
-  border-radius: 10px;
-  background: #a3a09a;
-  box-shadow: 0 2px 3px rgb(47 39 30 / 20%), 0 12px 24px -12px rgb(47 39 30 / 36%);
-}
-
-.desk-scene--contact .desk-scene-mat {
-  inset-inline: max(7%, calc((100% - 1430px) / 2));
-}
-
-.desk-scene-mat img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: contrast(0.92) sepia(0.08);
-}
-
-.desk-prop {
-  position: absolute;
-  display: block;
-  max-width: none;
-  height: auto;
-  filter: drop-shadow(1px 3px 2px rgb(45 36 28 / 24%))
-    drop-shadow(4px 10px 9px rgb(45 36 28 / 17%));
-}
-
-.desk-prop--usb-cable {
-  /* Start outside the frame and end just under the back edge of the device. */
-  top: -20px;
-  right: clamp(20%, calc(50% - 22vw), 50%);
-  width: auto;
-  height: calc(50% - var(--desk-cable-offset) + 29px);
-  filter: drop-shadow(1px 2px 1px rgb(45 36 28 / 32%));
-}
-
-.desk-prop--headphones {
-  bottom: -9%;
-  left: clamp(-8px, 2vw, 48px);
-  width: clamp(120px, 14vw, 250px);
-  transform: rotate(24deg);
-}
-
-.desk-prop--mug {
-  top: 5%;
-  right: 6%;
-  width: clamp(110px, 12vw, 202px);
-  transform: rotate(-24deg);
-}
-
-.desk-prop--pencil {
-  right: 11%;
-  bottom: 6%;
-  width: clamp(125px, 15vw, 265px);
-  transform: rotate(20deg);
-}
-
-.desk-scene--contact .desk-prop--usb-cable {
-  right: calc(50% + min(10vw, 124px));
-}
-
-.desk-scene--contact .desk-prop--headphones {
-  inset: 14% -28px auto auto;
-  transform: rotate(-27deg);
-}
-
-.desk-scene--contact .desk-prop--mug {
-  inset: auto auto 12% 5%;
-  transform: rotate(40deg);
-}
-
-.desk-scene--contact .desk-prop--pencil {
-  right: 8%;
-  bottom: 7%;
-  transform: rotate(-7deg);
 }
 
 .keyboard-center {
@@ -1454,11 +1354,6 @@
 }
 /* ───────────────── CONTACT: landing texture / orange ───────────────── */
 
-.contact-hardware-stage {
-  position: relative;
-  z-index: 1;
-}
-
 .contact-hardware {
   position: relative;
   transform-style: preserve-3d;
@@ -1735,6 +1630,7 @@
   padding: clamp(96px, 8vw, 144px) clamp(24px, 9vw, 172px);
   overflow: hidden;
   color: var(--ink);
+  background: #d9d9d9 url('/assets/cutting-mat.svg') center / cover no-repeat;
   font-family: var(--font-editorial);
 }
 
@@ -1787,42 +1683,6 @@
 }
 
 @media (max-width: 700px) {
-  .desk-scene-mat,
-  .desk-scene--contact .desk-scene-mat {
-    inset: 12% 5%;
-    border-radius: 7px;
-  }
-
-  .desk-prop--headphones {
-    bottom: 0;
-    left: -25px;
-    width: clamp(88px, 22vw, 132px);
-  }
-
-  .desk-prop--mug {
-    top: 10%;
-    right: 5%;
-    width: clamp(72px, 21vw, 120px);
-  }
-
-  .desk-prop--pencil {
-    right: 8%;
-    bottom: 10%;
-    width: clamp(98px, 24vw, 150px);
-  }
-
-  .desk-scene--contact .desk-prop--headphones {
-    inset: 7% -18px auto auto;
-  }
-
-  .desk-scene--contact .desk-prop--mug {
-    bottom: 9%;
-  }
-
-  .desk-scene--contact .desk-prop--pencil {
-    bottom: 6%;
-  }
-
   .project-visual-row {
     flex-direction: column;
   }
