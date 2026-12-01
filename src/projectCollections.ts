@@ -99,7 +99,7 @@ export const PROJECTS_BY_COLLECTION: Record<
     },
     {
       id: "on-my-putte",
-      title: "On My Putte",
+      title: "On My Puter",
       subtitle:
         "A laptop reimagined as a ring-bound notebook, with orange keycaps, a pen, and a virtual pet keychain.",
       year: "2026",
