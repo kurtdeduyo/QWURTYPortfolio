@@ -16,7 +16,7 @@ const screenPhrases = [
   "Art Director",
   "Graphic Designer",
   "Illustrator",
-  "Shifter",
+  "Shifter.",
 ]
 
 function ScreenIdentity() {
@@ -366,7 +366,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
             className="block h-full w-full overflow-visible"
             viewBox="23 4 614 237"
             role="img"
-            aria-label={`Kurt Deduyo — ${screenPhrases.join(", ")}.`}
+            aria-label={`Kurt Deduyo — ${screenPhrases.join(", ")}`}
           >
             <g transform="matrix(1 0 0 1.012605 28 10)">
               <rect
