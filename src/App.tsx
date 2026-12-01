@@ -584,9 +584,9 @@ export default function App() {
   }
 
   const navKeyLabels: Record<SectionName, string> = {
-    home: "home",
-    about: "about",
-    works: "works",
+    home: "HOME",
+    about: "ABOUT",
+    works: "WORKS",
     contact: "",
   }
 
@@ -716,11 +716,11 @@ export default function App() {
                   className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
-                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[88px]"
+                  className="flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px]"
                   data-node-id="348:1264"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
-                  <p className="leading-[33.346px]">home</p>
+                  <p className="leading-[33.346px]">{navKeyLabels.home}</p>
                 </div>
                 <div className="hero-cap-highlight" />
               </button>
@@ -738,11 +738,11 @@ export default function App() {
                   className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
-                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[91px]"
+                  className="flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px]"
                   data-node-id="348:1266"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
-                  <p className="leading-[33.346px]">about</p>
+                  <p className="leading-[33.346px]">{navKeyLabels.about}</p>
                 </div>
                 <div className="hero-cap-highlight" />
               </button>
@@ -760,11 +760,11 @@ export default function App() {
                   className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
                 />
                 <div
-                  className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[128px]"
+                  className="flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px]"
                   data-node-id="348:1268"
                   style={{ fontFeatureSettings: '"ss03" 1' }}
                 >
-                  <p className="leading-[33.346px]">works</p>
+                  <p className="leading-[33.346px]">{navKeyLabels.works}</p>
                 </div>
                 <div className="hero-cap-highlight" />
               </button>
@@ -1020,7 +1020,7 @@ export default function App() {
                     aria-label={`View ${title.toLowerCase()} projects`}
                     aria-keyshortcuts={key}
                     className="project-key relative flex items-center justify-center rounded-[13.338px] shrink-0 size-[160.06px]"
-                    data-hint={title}
+                    data-hint={title.toUpperCase()}
                     data-key={key}
                     data-weight="medium"
                   >
