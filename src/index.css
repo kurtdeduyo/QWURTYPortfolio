@@ -1145,6 +1145,12 @@ html:has(.portfolio-root) {
   letter-spacing: -0.045em;
 }
 
+.project-title-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
 .project-spine h2 [data-caret] {
   position: relative;
 }

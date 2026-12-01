@@ -1328,6 +1328,7 @@ export default function App() {
         shiftLead="Tipo Natin, Teksto Natin:"
         subtitle="Web-based Resource for Filipino Typography Practice"
         title="Pangramatika"
+        titleHref="https://pangramatika.com"
         year="2025"
       />
       <ProjectSection

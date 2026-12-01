@@ -11,6 +11,7 @@ export type ProjectSectionProps = {
   caretColor?: string
   id: string
   title: string
+  titleHref?: string
   categoryLabel?: string
   subtitle: string
   recognition?: { label: string; stamp: ProjectMedia }
@@ -29,11 +30,13 @@ export type ProjectSectionProps = {
 
 export function ProjectTitle({
   title,
+  href,
   animate = true,
   heading: Heading = "h2",
   className,
 }: {
   title: string
+  href?: string
   animate?: boolean
   heading?: "h1" | "h2"
   className?: string
@@ -104,27 +107,39 @@ export function ProjectTitle({
     }
   }, [animate, characters])
 
-  if (!animate) return <Heading className={className}>{title}</Heading>
-
   const caretIndex =
     typedLength === null ? characters.length - 1 : typedLength < 0 ? -1 : Math.max(0, typedLength - 1)
   const caretState = typedLength === null ? "rest" : typedLength === 0 ? "before" : "after"
 
+  const content = animate ? (
+    <span aria-hidden>
+      {characters.map((character, index) => (
+        <span
+          key={index}
+          className={
+            typedLength !== null && index >= typedLength ? "invisible" : undefined
+          }
+          data-caret={index === caretIndex ? caretState : undefined}
+        >
+          {character}
+        </span>
+      ))}
+    </span>
+  ) : title
+
   return (
-    <Heading ref={headingRef} className={className} aria-label={title}>
-      <span aria-hidden>
-        {characters.map((character, index) => (
-          <span
-            key={index}
-            className={
-              typedLength !== null && index >= typedLength ? "invisible" : undefined
-            }
-            data-caret={index === caretIndex ? caretState : undefined}
-          >
-            {character}
-          </span>
-        ))}
-      </span>
+    <Heading ref={headingRef} className={className} aria-label={animate ? title : undefined}>
+      {href ? (
+        <a
+          className="project-title-link"
+          href={href}
+          aria-label={title}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {content}
+        </a>
+      ) : content}
     </Heading>
   )
 }
@@ -133,6 +148,7 @@ export default function ProjectSection({
   caretColor,
   id,
   title,
+  titleHref,
   categoryLabel,
   subtitle,
   recognition,
@@ -173,10 +189,10 @@ export default function ProjectSection({
             {categoryLabel ? (
               <div className="project-heading">
                 <p className="project-category-label">{categoryLabel}</p>
-                <ProjectTitle title={title} />
+                <ProjectTitle title={title} href={titleHref} />
               </div>
             ) : (
-              <ProjectTitle title={title} />
+              <ProjectTitle title={title} href={titleHref} />
             )}
             <p className="project-subtitle">{subtitle}</p>
           </div>
