@@ -1209,23 +1209,54 @@
 /* ───────────────── CONTACT: landing texture / orange ───────────────── */
 
 .contact-hardware {
+  position: relative;
   transform: perspective(1400px) rotateX(0deg) rotateY(0deg);
   transform-origin: center;
   transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: transform;
 }
 
+.contact-key-row {
+  position: absolute;
+  left: 7.82123%;
+  top: 55.08475%;
+  width: 84.35754%;
+  height: 31.86441%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.31126%;
+}
+
 .hardware-key {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 13.338px;
+  background: #f1f1ef;
+  color: #666;
+  box-shadow: inset 0 5.002px 0 #fff;
+  filter: drop-shadow(0 6.669px 3.335px rgb(0 0 0 / 25%))
+    drop-shadow(0 0 2.501px rgb(0 0 0 / 45%));
   cursor: pointer;
-  outline: none;
+  transform-origin: center;
+  transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 150ms ease;
 }
 
-.hardware-key-solid {
-  transition: transform 140ms ease;
+.hardware-key.is-accent {
+  background: var(--orange);
+  color: #29231f;
+  box-shadow: inset 0 5.002px 0 #ffb28a;
 }
 
-.hardware-key:focus-visible .hardware-focus {
-  opacity: 1;
+.hardware-key svg {
+  width: clamp(26px, 3vw, 44px);
+  height: clamp(26px, 3vw, 44px);
+}
+
+.hardware-key:focus-visible {
+  outline: 3px solid #29231f;
+  outline-offset: 5px;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -1233,13 +1264,18 @@
     transform: perspective(1400px) translateY(-5px) rotateX(var(--device-rx, 0deg)) rotateY(var(--device-ry, 0deg));
   }
 
-  .hardware-key:hover .hardware-key-solid {
+  .hardware-key:hover {
     transform: translateY(-4px);
+    filter: brightness(1.035) drop-shadow(0 6.669px 3.335px rgb(0 0 0 / 25%))
+      drop-shadow(0 0 2.501px rgb(0 0 0 / 45%));
   }
 }
 
-.hardware-key:active .hardware-key-solid {
-  transform: translateY(8px);
+.hardware-key:active {
+  transform: translateY(6px) scale(0.985);
+  filter: brightness(0.95) drop-shadow(0 6.669px 3.335px rgb(0 0 0 / 25%))
+    drop-shadow(0 0 2.501px rgb(0 0 0 / 45%));
+  transition-duration: 60ms;
 }
 
 .contact-section {

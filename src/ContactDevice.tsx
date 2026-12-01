@@ -11,14 +11,14 @@ const plane = (x: number, y: number, z = 0) =>
   `translate(${x} ${y - 0.5 * z})`
 
 const contacts = [
-  { label: "Email", href: "mailto:workwithkart@gmail.com", x: 45 },
-  { label: "Instagram", href: "https://instagram.com/qwurty", x: 245 },
-  { label: "LinkedIn", href: "https://ph.linkedin.com/in/kurt-deduyo-b09761377", x: 445 },
+  { label: "Email", href: "mailto:workwithkart@gmail.com" },
+  { label: "Instagram", href: "https://instagram.com/qwurty" },
+  { label: "LinkedIn", href: "https://ph.linkedin.com/in/kurt-deduyo-b09761377" },
 ]
 
 function ContactIcon({ label }: { label: string }) {
   return (
-    <g transform="translate(62 62) scale(1.9)" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       {label === "Email" ? (
         <>
           <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -37,7 +37,7 @@ function ContactIcon({ label }: { label: string }) {
           <path d="M7.5 10.5V17M11.5 17v-6.5m0 3a3 3 0 0 1 6 0V17" strokeWidth="1.9" />
         </>
       )}
-    </g>
+    </svg>
   )
 }
 
@@ -110,8 +110,6 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
         <g transform={plane(0, 0)}>
           <rect width="660" height="500" rx="22" fill="url(#hw-silver)" stroke="#f6f6f2" strokeWidth="2" />
           <rect width="660" height="500" rx="22" fill="url(#hw-grain)" opacity=".3" style={{ mixBlendMode: "screen" }} pointerEvents="none" />
-          <rect x="23" y="288" width="614" height="196" rx="17" fill="#b1b1b1" stroke="#dededb" strokeWidth="1.5" />
-          <rect x="27" y="291" width="606" height="187" rx="14" fill="#bcbcbc" />
         </g>
 
         {/* A shallow silver screen recess, not a standing orange wedge. */}
@@ -140,24 +138,23 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
           <rect x="14" y="14" width="576" height="210" rx="12" fill="url(#hw-reflection)" pointerEvents="none" />
         </g>
 
-        {/* Each key is a small solid object on the same base plane. */}
-        {contacts.map(({ label, href, x }, index) => (
-          <a key={label} href={href} target={index ? "_blank" : undefined} rel={index ? "noreferrer" : undefined} aria-label={`${label} — contact Kurt Deduyo`} className="hardware-key" onClick={() => playKeyTap("medium")}>
-            <title>{label}</title>
-            <g className="hardware-key-solid">
-              <polygon points={polygon([[x, 310, 20], [x, 480, 20], [x, 480, 3], [x, 310, 3]])} fill={index ? "#bcbcb8" : "#d44b09"} />
-              <polygon points={polygon([[x, 480, 20], [x + 170, 480, 20], [x + 170, 480, 3], [x, 480, 3]])} fill={index ? "#aaa" : "#a63a08"} />
-              <g transform={plane(x, 310, 20)} filter="url(#hw-contact-shadow)" color={index ? "#41483b" : "#32271e"}>
-                <rect width="170" height="170" rx="13.338" fill={index ? "#fff" : "#ffb28a"} />
-                <rect y="5" width="170" height="165" rx="13.338" fill={index ? "url(#hw-cap)" : "url(#hw-orange)"} />
-                <rect y="5" width="170" height="165" rx="13.338" fill="url(#hw-grain)" opacity=".055" pointerEvents="none" />
-                <ContactIcon label={label} />
-                <rect className="hardware-focus" x="5" y="5" width="160" height="160" rx="11" fill="none" stroke="#252b20" strokeWidth="4" opacity="0" />
-              </g>
-            </g>
+      </svg>
+      <nav className="contact-key-row" aria-label="Contact Kurt Deduyo">
+        {contacts.map(({ label, href }, index) => (
+          <a
+            key={label}
+            href={href}
+            target={index ? "_blank" : undefined}
+            rel={index ? "noreferrer" : undefined}
+            aria-label={`${label} — contact Kurt Deduyo`}
+            title={label}
+            className={`hardware-key ${index === 0 ? "is-accent" : ""}`}
+            onClick={() => playKeyTap("medium")}
+          >
+            <ContactIcon label={label} />
           </a>
         ))}
-      </svg>
+      </nav>
     </div>
   )
 }
