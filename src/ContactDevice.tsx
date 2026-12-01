@@ -60,6 +60,9 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
     style?.setProperty("--device-rx", `${m.x}deg`)
     style?.setProperty("--device-ry", `${m.y}deg`)
     style?.setProperty("--device-lift", `${m.lift}px`)
+    style?.setProperty("--device-shadow-x", `${-m.y * 1.5}px`)
+    style?.setProperty("--device-shadow-y", `${24 - m.lift + m.x * 0.8}px`)
+    style?.setProperty("--device-glare", `${0.65 + Math.min(0.3, Math.abs(m.y) * 0.035)}`)
     frameRef.current = settled ? 0 : requestAnimationFrame(animateTilt)
   }
   const startTilt = () => {
@@ -74,7 +77,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
   }
   const pressDevice = () => {
     if (reducedMotion.current) return
-    motion.current.vlift += 18
+    motion.current.vlift += 25
     startTilt()
   }
   useEffect(() => {
@@ -88,6 +91,9 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
         deviceRef.current?.style.setProperty("--device-rx", "0deg")
         deviceRef.current?.style.setProperty("--device-ry", "0deg")
         deviceRef.current?.style.setProperty("--device-lift", "0px")
+        deviceRef.current?.style.setProperty("--device-shadow-x", "0px")
+        deviceRef.current?.style.setProperty("--device-shadow-y", "24px")
+        deviceRef.current?.style.setProperty("--device-glare", "0.65")
       }
     }
     updatePreference()
@@ -105,13 +111,14 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
     const bounds = event.currentTarget.getBoundingClientRect()
     const x = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5))
     const y = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5))
-    Object.assign(motion.current, { targetX: -y * 8, targetY: x * 10, targetLift: -5 })
+    Object.assign(motion.current, { targetX: -y * 14, targetY: x * 18, targetLift: -9 })
     startTilt()
   }
   return (
     <div className="contact-hardware-stage w-full max-w-[760px]" onPointerEnter={tiltDevice} onPointerMove={tiltDevice} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
     <div ref={deviceRef} className="contact-hardware w-full">
       <span className="hardware-case-side" aria-hidden />
+      <span className="hardware-case-side hardware-case-side-right" aria-hidden />
       <svg className="hardware-chassis block h-auto w-full overflow-visible" viewBox="-28 -25 716 590" aria-labelledby="contact-device-title">
         <title id="contact-device-title">Kurt Deduyo — Art Director. Shift the expected. Contact keyboard.</title>
         <defs>
@@ -171,6 +178,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
 
       </svg>
       <div className="hardware-display-layer">
+      <span className="hardware-display-side" aria-hidden />
       <svg className="block h-full w-full overflow-visible" viewBox="23 4 614 255" aria-label="Kurt Deduyo, Art Director. Shift the expected.">
         <g transform="matrix(1 0 0 1.012605 28 10)">
           <rect x="-5" y="-6" width="614" height="250" rx="19" fill="url(#hw-silver)" stroke="#f8f8f5" strokeWidth="2" />
@@ -192,7 +200,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
             </text>
           </g>
           <rect x="14" y="14" width="576" height="210" rx="12" fill="url(#hw-display-lines)" pointerEvents="none" />
-          <rect x="14" y="14" width="576" height="210" rx="12" fill="url(#hw-reflection)" pointerEvents="none" />
+          <rect className="hardware-screen-glare" x="14" y="14" width="576" height="210" rx="12" fill="url(#hw-reflection)" pointerEvents="none" />
         </g>
 
       </svg>
