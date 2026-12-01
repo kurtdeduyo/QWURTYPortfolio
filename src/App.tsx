@@ -213,6 +213,7 @@ export default function App() {
   const heroRef = useRef<HTMLDivElement>(null)
   const keyboardShellRef = useRef<HTMLDivElement>(null)
   const navRef = useRef<HTMLElement>(null)
+  const requestHeroFrame = useRef<(() => void) | null>(null)
   const aboutRef = useRef<HTMLElement>(null)
   const percentRef = useRef<HTMLSpanElement>(null)
   const [shifted, setShifted] = useState(false)
@@ -306,36 +307,39 @@ export default function App() {
   // One animation loop drives keyboard motion, the keyboard-to-nav morph,
   // scroll-linked state and the About "% complete" counter.
   useEffect(() => {
+    const hero = heroRef.current
+    const shell = keyboardShellRef.current
+    const nav = navRef.current
+    const about = aboutRef.current
+    if (!hero || !shell || !nav) return
+
+    const mat = hero.querySelector<HTMLElement>(".cutting-mat")
+    const wave = hero.querySelector<HTMLElement>(".hero-shift-wave")
+    const shadow = shell.querySelector<HTMLElement>(".keyboard-cast-shadow")
+    const sectionNodes = [...SECTIONS].reverse().map((section) => ({
+      section,
+      element: document.getElementById(section),
+    }))
     const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     )
-    let frameId = 0
+    let frameId: number | undefined
     let previousFrame: number | undefined
     let lastSection = ""
     let lastNavVisible = false
     let lastPercent = -1
+    let lastNavY: number | undefined
 
-    const frame = (now: number) => {
-      frameId = requestAnimationFrame(frame)
-      const elapsed =
-        previousFrame === undefined ? POINTER_FRAME_MS : now - previousFrame
-      previousFrame = now
-      const hero = heroRef.current
-      const shell = keyboardShellRef.current
-      const nav = navRef.current
-      if (!hero || !shell || !nav) return
-
+    const measure = () => {
       const vw = window.innerWidth
       const vh = window.innerHeight
       const mobile = vw < 700
       const reduceMotion = motionPreference.matches
       const heroRect = hero.getBoundingClientRect()
       const marker = vh * 0.35
-      const current = [...SECTIONS].reverse().find((section) => {
-        const element = document.getElementById(section)
-        return element ? element.getBoundingClientRect().top <= marker : false
-      }) ?? "home"
-      const about = aboutRef.current
+      const current = sectionNodes.find(({ element }) =>
+        element ? element.getBoundingClientRect().top <= marker : false,
+      )?.section ?? "home"
       const aboutRect = about?.getBoundingClientRect()
       const progress = clamp01(window.scrollY / Math.max(vh * 0.72, 1))
       const travel = reduceMotion ? 0 : progress
@@ -351,81 +355,104 @@ export default function App() {
           (heroRect.height - (mobile ? 150 : 170)) / KEYBOARD_HEIGHT,
         )
       const scale = baseScale * (1 - travel * (mobile ? 0.3 : 0.6))
+      return {
+        vw, vh, mobile, reduceMotion, heroRect, current, aboutRect, progress, travel, handoff, scale,
+      }
+    }
+    let view: ReturnType<typeof measure> | undefined
+
+    const requestFrame = () => {
+      if (frameId === undefined) frameId = requestAnimationFrame(frame)
+    }
+    const invalidateView = () => {
+      view = undefined
+      requestFrame()
+    }
+    const frame = (now: number) => {
+      frameId = undefined
+      const elapsed =
+        previousFrame === undefined ? POINTER_FRAME_MS : now - previousFrame
+      previousFrame = now
+      const layoutChanged = !view
+      const { vw, vh, mobile, reduceMotion, heroRect, current, aboutRect, progress, travel, handoff, scale } =
+        (view ??= measure())
       const m = motion.current
-      const settle = 1 - smoothstep(0, 0.075, progress)
-
-      const targetX = m.pointer
-        ? clamp01((m.pointer.x - heroRect.left) / Math.max(heroRect.width, 1)) -
+      const live = reduceMotion ? 0 : 1 - smoothstep(0, 0.075, progress)
+      const pointer = live ? m.pointer : null
+      const targetX = pointer
+        ? clamp01((pointer.x - heroRect.left) / Math.max(heroRect.width, 1)) -
           0.5
         : 0
-      const targetY = m.pointer
-        ? clamp01((m.pointer.y - heroRect.top) / Math.max(heroRect.height, 1)) -
+      const targetY = pointer
+        ? clamp01((pointer.y - heroRect.top) / Math.max(heroRect.height, 1)) -
           0.5
         : 0
-      // Retain the original 7% follow at 60 Hz without depending on refresh rate.
-      const follow = 1 - Math.pow(0.93, Math.min(elapsed / POINTER_FRAME_MS, 2))
-      m.x = lerp(m.x, targetX, follow)
-      m.y = lerp(m.y, targetY, follow)
-      m.velocity += -m.dip * 0.14
-      m.velocity *= 0.8
-      m.dip += m.velocity
+      // Faster pointer follow, with the same timing across refresh rates.
+      const follow = 1 - Math.pow(0.86, Math.min(elapsed / POINTER_FRAME_MS, 2))
+      m.x = live && Math.abs(m.x - targetX) > 0.001 ? lerp(m.x, targetX, follow) : targetX
+      m.y = live && Math.abs(m.y - targetY) > 0.001 ? lerp(m.y, targetY, follow) : targetY
+      if (reduceMotion || progress >= 0.46 || Math.abs(m.dip) + Math.abs(m.velocity) < 0.01) {
+        m.dip = 0
+        m.velocity = 0
+      } else {
+        m.velocity += -m.dip * 0.14
+        m.velocity *= 0.8
+        m.dip += m.velocity
+      }
 
-      const live = reduceMotion ? 0 : settle
-      const rotateX = -m.y * 8 * live + (reduceMotion ? 0 : m.dip * 0.35)
+      const rotateX = -m.y * 8 * live + m.dip * 0.35
       const rotateY = m.x * 10 * live
       const rotateZ = m.x * 0.9 * live
       const translateY = reduceMotion ? 0 : travel * -72 + m.dip * 2.2
 
       shell.style.transform = `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`
-      shell.style.setProperty("--shadow-x", `${-rotateY * 4}px`)
-      shell.style.setProperty("--shadow-y", `${reduceMotion ? 0 : m.dip * -2}px`)
+      shadow?.style.setProperty("--shadow-x", `${-rotateY * 4}px`)
+      shadow?.style.setProperty("--shadow-y", `${m.dip * -2}px`)
+      wave?.style.setProperty("--kb-y", `${translateY}px`)
+      mat?.style.setProperty("--bg-x", `${-m.x * 18 * live}px`)
+      mat?.style.setProperty("--bg-y", `${-m.y * 12 * live}px`)
 
+      // Hand off in place, then let the row dock while the arrows merge into Contact.
+      const t = reduceMotion ? 1 : smoothstep(0.115, 0.68, progress)
+      const dockTop = mobile ? 8 : 14
+      const startHeight = TOP_ROW.height * scale
+      const rowTop = heroRect.top + heroRect.height / 2 + TOP_ROW.offsetY * scale +
+        translateY - startHeight / 2
+      const navY = approachDock(lerp(rowTop, dockTop, t), dockTop)
+      if (navY !== lastNavY) {
+        lastNavY = navY
+        nav.style.setProperty("--nav-y", `${navY}px`)
+      }
+
+      if (m.x !== targetX || m.y !== targetY || m.dip || m.velocity) {
+        requestFrame()
+      } else {
+        previousFrame = undefined
+      }
+      if (!layoutChanged) return
+
+      // Pointer-only frames reuse the last measured viewport and dock layout.
       const heroStyle = hero.style
-      heroStyle.setProperty("--kb-scale", scale.toString())
-      heroStyle.setProperty("--kb-y", `${translateY}px`)
-      heroStyle.setProperty("--bg-x", `${-m.x * 18 * live}px`)
-      heroStyle.setProperty("--bg-y", `${-m.y * 12 * live}px`)
+      wave?.style.setProperty("--kb-scale", scale.toString())
       heroStyle.setProperty("--top-row-opacity", `${1 - handoff}`)
-      heroStyle.setProperty(
-        "--body-opacity",
-        `${1 - smoothstep(0.12, 0.46, progress)}`,
-      )
-      heroStyle.setProperty(
-        "--detail-opacity",
-        `${1 - smoothstep(0, 0.22, progress)}`,
-      )
+      heroStyle.setProperty("--body-opacity", `${1 - smoothstep(0.12, 0.46, progress)}`)
+      heroStyle.setProperty("--detail-opacity", `${1 - smoothstep(0, 0.22, progress)}`)
       heroStyle.setProperty("--row-one-lift", `${travel * -28}px`)
       heroStyle.setProperty("--row-two-lift", `${travel * -96}px`)
       heroStyle.setProperty("--row-three-lift", `${travel * -164}px`)
       heroStyle.setProperty("--row-one-scale", `${1 - travel * 0.08}`)
       heroStyle.setProperty("--row-two-scale", `${1 - travel * 0.1}`)
       heroStyle.setProperty("--row-three-scale", `${1 - travel * 0.12}`)
-      heroStyle.setProperty(
-        "--rows-opacity",
-        `${1 - smoothstep(0.07, 0.37, progress)}`,
-      )
+      heroStyle.setProperty("--rows-opacity", `${1 - smoothstep(0.07, 0.37, progress)}`)
 
-      // Hand off in place, then let the row dock while the arrows merge into Contact.
-      const t = reduceMotion ? 1 : smoothstep(0.115, 0.68, progress)
       const merge = reduceMotion ? 1 : smoothstep(0.16, 0.50, progress)
       const labels = reduceMotion ? 1 : smoothstep(0.27, 0.56, progress)
       const rowCenterX =
         heroRect.left + heroRect.width / 2 + TOP_ROW.offsetX * scale
-      const rowCenterY =
-        heroRect.top +
-        heroRect.height / 2 +
-        TOP_ROW.offsetY * scale +
-        translateY
-      const startHeight = TOP_ROW.height * scale
       const endWidth = mobile ? vw - 16 : Math.min(560, vw - 28)
       const endKeyHeight = mobile ? 44 : 42
       const navStyle = nav.style
       navStyle.setProperty("--nav-x", `${lerp(rowCenterX, vw / 2, t)}px`)
-      const dockTop = mobile ? 8 : 14
-      navStyle.setProperty(
-        "--nav-y",
-        `${approachDock(lerp(rowCenterY - startHeight / 2, dockTop, t), dockTop)}px`,
-      )
       navStyle.setProperty(
         "--nav-w",
         `${lerp(TOP_ROW.width * scale, endWidth, t)}px`,
@@ -475,8 +502,24 @@ export default function App() {
       }
     }
 
-    frameId = requestAnimationFrame(frame)
-    return () => cancelAnimationFrame(frameId)
+    requestHeroFrame.current = requestFrame
+    window.addEventListener("scroll", invalidateView, { passive: true })
+    window.addEventListener("resize", invalidateView)
+    motionPreference.addEventListener("change", invalidateView)
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(invalidateView) : undefined
+    resizeObserver?.observe(hero)
+    if (hero.parentElement) resizeObserver?.observe(hero.parentElement)
+    requestFrame()
+
+    return () => {
+      requestHeroFrame.current = null
+      if (frameId !== undefined) cancelAnimationFrame(frameId)
+      window.removeEventListener("scroll", invalidateView)
+      window.removeEventListener("resize", invalidateView)
+      motionPreference.removeEventListener("change", invalidateView)
+      resizeObserver?.disconnect()
+    }
   }, [])
 
   const goTo = (section: SectionName) => {
@@ -492,6 +535,7 @@ export default function App() {
 
   const kick = (amount: number) => {
     motion.current.velocity += amount
+    requestHeroFrame.current?.()
   }
 
   const activateShift = () => {
@@ -648,10 +692,12 @@ export default function App() {
   const handleHeroPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "touch") return
     motion.current.pointer = { x: event.clientX, y: event.clientY }
+    requestHeroFrame.current?.()
   }
 
   const resetHeroPointer = () => {
     motion.current.pointer = null
+    requestHeroFrame.current?.()
   }
 
   const navKeyLabels: Record<SectionName, string> = {
