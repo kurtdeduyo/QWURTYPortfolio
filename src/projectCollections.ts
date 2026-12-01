@@ -179,7 +179,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       id: "herani",
       title: "Herani",
       subtitle:
-        "A rebrand for a DIY hair color line, pairing a palette-shaped mark with a rainbow gradient that carries from the campaign to the color kit.",
+        "A rebrand for Herani, a DIY hair color brand, built around the freedom to experiment. Through vibrant gradients, playful forms, and rounded typography, the identity captures the expressive side of hair color. The packaging takes this a step further, encouraging users to mix and match shades and create colors of their own. Made for those who aren't afraid to dye it loud.",
       year: "2026",
       role: "Brand Identity, Packaging Design",
       images: [
