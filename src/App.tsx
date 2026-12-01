@@ -1239,17 +1239,10 @@ export default function App() {
             </a>
             <div className="bsod-info">
               <p>
-                For more information about this designer and possible
-                collaborations, visit{" "}
-                <a
-                  href="https://instagram.com/qwurty"
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  instagram.com/qwurty
-                </a>
+                There's always another perspective, another possibility, and
+                another way to do things.
               </p>
-              <p className="bsod-code">Stop code: SHIFT_THE_EXPECTED</p>
+              <p className="bsod-code">SHIFT_THE_EXPECTED</p>
             </div>
           </div>
         </div>
