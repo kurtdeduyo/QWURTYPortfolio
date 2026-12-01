@@ -1286,7 +1286,7 @@ export default function App() {
         }}
         role="Art Direction, Brand & UI/UX Designer"
         shiftBody="Connecting Filipino Design Culture and Philippine Languages."
-        shiftLead="Tipo Natin, Teksto Natin."
+        shiftLead="Tipo Natin, Teksto Natin:"
         subtitle="Web-based Resource for Filipino Typography Practice"
         title="Pangramatika"
         year="2025"
