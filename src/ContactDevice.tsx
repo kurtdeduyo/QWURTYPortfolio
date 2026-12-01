@@ -182,8 +182,6 @@ export default function ContactDevice({
       style.setProperty("--device-ry", `${yaw}deg`)
       style.setProperty("--device-rz", `${roll}deg`)
       style.setProperty("--device-lift", `${lift}px`)
-      style.setProperty("--device-shadow-x", `${-yaw * 1.5}px`)
-      style.setProperty("--device-shadow-y", `${24 - lift + pitch * 0.8}px`)
       style.setProperty("--device-glare", `${0.65 + Math.min(0.3, Math.abs(yaw) * 0.035)}`)
     }
     const requestFrame = () => {
@@ -266,6 +264,7 @@ export default function ContactDevice({
 
   return (
     <div className="contact-hardware-stage w-full max-w-[760px]">
+      <div className="keyboard-ground-shadow contact-ground-shadow" aria-hidden />
       <div ref={deviceRef} className="contact-hardware w-full">
         <div
           className="hardware-chassis-surface keyboard-plate-finish"

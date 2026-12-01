@@ -185,21 +185,30 @@ html:has(.portfolio-root) {
   opacity: var(--body-opacity);
 }
 
-/* A separate soft cast shadow drifts opposite the tilt so the keyboard
-   reads as floating, without dragging the base plate out of alignment. */
-.keyboard-cast-shadow {
+/* The shadow stays on the mat while the casing tilts above it. */
+.keyboard-ground-shadow {
+  --ground-shadow-unit: 1px;
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1380px;
-  height: 540px;
-  border-radius: 48px;
-  background: rgb(0 0 0 / 23%);
-  filter: blur(42px);
+  background: rgb(28 24 21 / 32%);
+  box-shadow:
+    0 calc(3 * var(--ground-shadow-unit)) calc(5 * var(--ground-shadow-unit))
+      calc(-1 * var(--ground-shadow-unit)) rgb(28 24 21 / 39%),
+    calc(4 * var(--ground-shadow-unit)) calc(10 * var(--ground-shadow-unit))
+      calc(18 * var(--ground-shadow-unit)) calc(-4 * var(--ground-shadow-unit))
+      rgb(28 24 21 / 26%);
+  pointer-events: none;
+}
+
+.hero-ground-shadow {
+  top: calc(50% + 0.41px);
+  left: calc(50% + 0.39px);
+  width: 1425px;
+  height: 607px;
+  border-radius: 26.677px;
   opacity: var(--body-opacity);
   transform: translate(-50%, -50%)
-    translate3d(var(--shadow-x, 0px), calc(48px + var(--shadow-y, 0px)), 0);
-  pointer-events: none;
+    translate3d(var(--ground-shadow-x, 0px), var(--ground-shadow-y, 0px), 0)
+    scale(var(--ground-shadow-scale, 0));
 }
 
 [data-node-id='348:1260'] {
@@ -1442,7 +1451,8 @@ html:has(.portfolio-root) {
 }
 
 .hardware-chassis-surface,
-.contact-hardware::before {
+.contact-hardware::before,
+.contact-ground-shadow {
   position: absolute;
   left: 3.91061%;
   top: 4.41696%;
@@ -1450,6 +1460,11 @@ html:has(.portfolio-root) {
   height: 85.86572%;
   border-radius: 26.677px;
   pointer-events: none;
+}
+
+.contact-ground-shadow {
+  --ground-shadow-unit: clamp(0.6px, 0.1vw, 0.85px);
+  scale: 0.993 0.987;
 }
 
 .hardware-chassis-surface {
@@ -1471,7 +1486,6 @@ html:has(.portfolio-root) {
 .contact-hardware::before {
   background: var(--keyboard-metal-side);
   transform: translateZ(-16px);
-  box-shadow: var(--device-shadow-x, 0px) var(--device-shadow-y, 24px) 36px -8px rgb(0 0 0 / 20%);
   content: '';
 }
 
@@ -1816,10 +1830,6 @@ html:has(.portfolio-root) {
 
   .hero {
     min-height: max(560px, 100svh);
-  }
-
-  .keyboard-cast-shadow {
-    filter: blur(30px);
   }
 
   .hero [data-hint]::after {

@@ -56,7 +56,7 @@ const imgPangramatika = `${assetPathPrefix}/pangramatika.png`
 const imgPaanoFlat = `${assetPathPrefix}/paano-ka-mamamatay.png`
 const imgSansFlat = `${assetPathPrefix}/sans-spirit.png`
 const imgChuneFlat = `${assetPathPrefix}/chune.png`
-const imgShadows = `${assetPathPrefix}/24531.svg`
+const imgKeyboardUnderplate = `${assetPathPrefix}/24531.svg`
 const imgRectangle6885 = `${assetPathPrefix}/fd708.svg`
 const imgVector80 = `${assetPathPrefix}/d7389.svg`
 const imgChuneAccent = `${assetPathPrefix}/chune-accent.svg`
@@ -315,7 +315,7 @@ export default function App() {
 
     const mat = hero.querySelector<HTMLElement>(".cutting-mat")
     const wave = hero.querySelector<HTMLElement>(".hero-shift-wave")
-    const shadow = shell.querySelector<HTMLElement>(".keyboard-cast-shadow")
+    const shadow = hero.querySelector<HTMLElement>(".hero-ground-shadow")
     const sectionNodes = [...SECTIONS].reverse().map((section) => ({
       section,
       element: document.getElementById(section),
@@ -394,8 +394,8 @@ export default function App() {
       const translateY = reduceMotion ? 0 : travel * -72 + m.dip * 2.2
 
       shell.style.transform = `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`
-      shadow?.style.setProperty("--shadow-x", `${-rotateY * 4}px`)
-      shadow?.style.setProperty("--shadow-y", `${m.dip * -2}px`)
+      shadow?.style.setProperty("--ground-shadow-x", `${-rotateY * 0.7 * scale}px`)
+      shadow?.style.setProperty("--ground-shadow-y", `${travel * -72 + m.dip * 0.55}px`)
       wave?.style.setProperty("--kb-y", `${translateY}px`)
       mat?.style.setProperty("--bg-x", `${-m.x * 18 * live}px`)
       mat?.style.setProperty("--bg-y", `${-m.y * 12 * live}px`)
@@ -422,6 +422,7 @@ export default function App() {
       // Pointer-only frames reuse the last measured viewport and dock layout.
       const heroStyle = hero.style
       wave?.style.setProperty("--kb-scale", scale.toString())
+      shadow?.style.setProperty("--ground-shadow-scale", scale.toString())
       heroStyle.setProperty("--top-row-opacity", `${1 - handoff}`)
       heroStyle.setProperty("--body-opacity", `${1 - smoothstep(0.12, 0.46, progress)}`)
       heroStyle.setProperty("--detail-opacity", `${1 - smoothstep(0, 0.22, progress)}`)
@@ -756,22 +757,22 @@ export default function App() {
         <CuttingMat nodeId="348:2057" />
         <div aria-hidden className="hero-shift-wave" />
         <div className="keyboard-center">
+          <div aria-hidden className="keyboard-ground-shadow hero-ground-shadow" />
           <div
             className="hero-keyboard-shell"
             data-node-id="348:1255"
             ref={keyboardShellRef}
           >
-            <div aria-hidden className="keyboard-cast-shadow" />
             <div
               className="-translate-x-1/2 -translate-y-1/2 absolute h-[613.564px] left-[calc(50%+0.39px)] top-[calc(50%+0.41px)] w-[1497.229px]"
               data-node-id="348:1256"
-              data-name="Shadows"
+              data-name="Underplate"
             >
               <div className="absolute inset-[-9.03%_-4.9%_-9.91%_-4.9%]">
                 <img
                   alt=""
                   className="block max-w-none size-full"
-                  src={imgShadows}
+                  src={imgKeyboardUnderplate}
                 />
               </div>
             </div>
