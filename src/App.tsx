@@ -194,6 +194,20 @@ const approachDock = (top: number, dockTop: number) => {
   return dockTop + distance * cushion * (2 - cushion)
 }
 
+function CuttingMat({ nodeId }: { nodeId?: string }) {
+  return (
+    <img
+      alt=""
+      className="cutting-mat"
+      data-node-id={nodeId}
+      src={imgCuttingMat}
+      width={1920}
+      height={1111}
+      draggable={false}
+    />
+  )
+}
+
 export default function App() {
   const navigate = useNavigate()
   const heroRef = useRef<HTMLDivElement>(null)
@@ -705,18 +719,7 @@ export default function App() {
           } as CSSProperties
         }
       >
-        <div
-          className="hero-mat h-[1111px] relative shrink-0 w-[1920px]"
-          data-node-id="348:2057"
-        >
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <img
-              alt=""
-              className="absolute left-0 max-w-none size-full top-0"
-              src={imgCuttingMat}
-            />
-          </div>
-        </div>
+        <CuttingMat nodeId="348:2057" />
         <div aria-hidden className="hero-shift-wave" />
         <div className="keyboard-center">
           <div
@@ -1377,6 +1380,7 @@ export default function App() {
         data-node-id="348:2018"
         data-name="Contact"
       >
+        <CuttingMat />
         <ContactDevice portrait={contactPortrait} />
       </section>
     </div>
