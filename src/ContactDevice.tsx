@@ -206,12 +206,23 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
             rel={index ? "noreferrer" : undefined}
             aria-label={`${label} — contact Kurt Deduyo`}
             className="hardware-key"
-            onPointerDown={(event) => { if (event.button === 0) pressDevice() }}
-            onClick={() => playKeyTap("medium")}
+            onPointerEnter={(event) => {
+              if (event.pointerType !== "touch") playKeyTap("small")
+            }}
+            onPointerDown={(event) => {
+              if (event.button !== 0) return
+              playKeyTap("medium")
+              pressDevice()
+            }}
+            onClick={(event) => {
+              if (event.detail === 0) {
+                playKeyTap("medium")
+                pressDevice()
+              }
+            }}
           >
             <span className="hardware-key-face">
               <ContactIcon label={label} />
-              <span className="hardware-key-label" aria-hidden>{label}</span>
             </span>
             <span className="hardware-key-side" aria-hidden />
           </a>

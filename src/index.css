@@ -1301,7 +1301,7 @@
   transform-origin: center;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .hardware-key::before {
@@ -1310,7 +1310,7 @@
   inset: 0;
   border-radius: inherit;
   background: #adafa8;
-  box-shadow: 0 8px 9px -3px rgb(0 0 0 / 24%), 0 0 2px rgb(0 0 0 / 30%);
+  box-shadow: 0 6.669px 3.335px rgb(0 0 0 / 25%), 0 0 2.501px rgb(0 0 0 / 45%);
   transform: translateZ(-12px);
   content: '';
 }
@@ -1322,22 +1322,14 @@
   display: grid;
   place-items: center;
   border-radius: inherit;
-  background: linear-gradient(145deg, #fff, #fafaf8 60%, #efefec);
-  box-shadow:
-    inset 0 5.002px 0 #fff,
-    inset 1px 0 1px rgb(255 255 255 / 70%),
-    inset -1px -2px 3px rgb(0 0 0 / 6%);
+  background: var(--cap);
+  box-shadow: inset 0 5.002px 0 #fff;
   transform: translateZ(1px);
+  transition: filter 150ms ease;
 }
 
 .hardware-key-face::before {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: url('/assets/45901.png') left top / 366px 366px;
-  opacity: 0.045;
-  pointer-events: none;
-  content: '';
+  content: none;
 }
 
 .hardware-key::after {
@@ -1375,48 +1367,26 @@
 .hardware-key:focus-visible {
   outline: 3px solid #29231f;
   outline-offset: 5px;
-  transform: translateZ(17px);
-}
-
-.hardware-key-label {
-  position: absolute;
-  bottom: clamp(10px, 2vw, 20px);
-  color: #51514d;
-  font-family: var(--font-editorial);
-  font-size: clamp(10px, 1vw, 13px);
-  letter-spacing: 0.04em;
-  opacity: 0;
-  transform: translateY(3px);
-  transition: opacity 180ms ease, transform 240ms ease;
-  pointer-events: none;
-}
-
-.hardware-key:focus-visible .hardware-key-label {
-  opacity: 1;
-  transform: none;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hardware-key:hover {
-    transform: translateZ(17px);
+    transform: translate3d(0, -4px, 12px);
   }
 
-  .hardware-key:hover .hardware-key-label {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (hover: none) {
-  .hardware-key-label {
-    opacity: 1;
-    transform: none;
+  .hardware-key:hover .hardware-key-face {
+    filter: brightness(1.035);
   }
 }
 
 .hardware-key:active {
-  transform: translateZ(3px) scale(0.985);
-  transition-duration: 85ms;
+  transform: translate3d(0, 6px, 12px) scale(0.985);
+  transition-duration: 60ms;
+}
+
+.hardware-key:active .hardware-key-face {
+  filter: brightness(0.95);
+  transition-duration: 60ms;
 }
 
 .hardware-case-side {
