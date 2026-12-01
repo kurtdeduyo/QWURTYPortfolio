@@ -256,26 +256,6 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
               strokeWidth="2"
             />
             <rect
-              x="3"
-              y="3"
-              width="654"
-              height="504"
-              rx="24"
-              fill="none"
-              stroke="#fff"
-              strokeOpacity=".5"
-            />
-            <rect
-              x="7"
-              y="7"
-              width="646"
-              height="496"
-              rx="21"
-              fill="none"
-              stroke="#8b8d87"
-              strokeOpacity=".14"
-            />
-            <rect
               width="660"
               height="510"
               rx="26.677"
@@ -284,20 +264,6 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
               style={{ mixBlendMode: "screen" }}
               pointerEvents="none"
             />
-            {[23, 234.333, 445.667].map((x) => (
-              <rect
-                key={x}
-                x={x - 2}
-                y="283"
-                width="195.333"
-                height="195.333"
-                rx="15.338"
-                fill="#a5a7a0"
-                fillOpacity=".55"
-                stroke="#f3f3ee"
-                strokeOpacity=".3"
-              />
-            ))}
           </g>
         </svg>
         <div className="hardware-display-layer">
@@ -319,16 +285,6 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
                 strokeWidth="2"
               />
               <rect width="604" height="238" rx="15" fill="#575a55" />
-              <rect
-                x="2"
-                y="2"
-                width="600"
-                height="234"
-                rx="14"
-                fill="none"
-                stroke="#82867d"
-                strokeOpacity=".5"
-              />
               <rect
                 x="14"
                 y="14"
