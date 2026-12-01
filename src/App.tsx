@@ -27,6 +27,12 @@ import {
 
 const assetPathPrefix = "/assets"
 const imgCuttingMat = `${assetPathPrefix}/cutting-mat.svg`
+const landingDeskProps = [
+  { name: "cord", width: 708, height: 116 },
+  { name: "sticky-notes", width: 405, height: 407 },
+  { name: "pen", width: 694, height: 252 },
+  { name: "pushpins", width: 367, height: 286 },
+] as const
 const imgGroup1171275350 = `${assetPathPrefix}/b5033.png`
 const imgUnion = `${assetPathPrefix}/eefa4.png`
 const imgUnion1 = `${assetPathPrefix}/cce8f.png`
@@ -310,6 +316,7 @@ export default function App() {
 
       const heroStyle = hero.style
       heroStyle.setProperty("--kb-scale", scale.toString())
+      heroStyle.setProperty("--kb-rest-scale", baseScale.toString())
       heroStyle.setProperty("--kb-y", `${translateY}px`)
       heroStyle.setProperty("--bg-x", `${-m.x * 18 * live}px`)
       heroStyle.setProperty("--bg-y", `${-m.y * 12 * live}px`)
@@ -659,6 +666,20 @@ export default function App() {
               src={imgCuttingMat}
             />
           </div>
+        </div>
+        <div aria-hidden="true" className="hero-desk-props">
+          {landingDeskProps.map(({ name, width, height }) => (
+            <img
+              key={name}
+              alt=""
+              className={`hero-desk-prop hero-desk-prop--${name}`}
+              src={`${import.meta.env.BASE_URL}assets/landing-desk/${name}.webp`}
+              width={width}
+              height={height}
+              decoding="async"
+              draggable={false}
+            />
+          ))}
         </div>
         <div aria-hidden className="hero-shift-wave" />
         <div className="keyboard-center">

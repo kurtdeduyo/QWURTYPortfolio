@@ -123,6 +123,59 @@
   will-change: transform;
 }
 
+.hero-desk-props {
+  /* Track the mat and the keyboard's resting footprint, not its tilt or handoff. */
+  --desk-back-edge: calc(306px * var(--kb-rest-scale, 0.6));
+  --desk-front-edge: calc(297px * var(--kb-rest-scale, 0.6));
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translate3d(var(--bg-x, 0px), var(--bg-y, 0px), 0);
+}
+
+.hero-desk-prop {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(1px 2px 1px rgb(33 30 27 / 23%))
+    drop-shadow(4px 6px 5px rgb(33 30 27 / 17%));
+}
+
+.hero-desk-prop--cord {
+  --cord-anchor: calc(245px * var(--kb-rest-scale, 0.6));
+  --cord-span: calc((50vw - var(--cord-anchor)) * 1.12 + 38px);
+  top: calc(50% - var(--desk-back-edge) + 11px);
+  right: calc(50% + var(--cord-anchor));
+  width: var(--cord-span);
+  height: calc(var(--cord-span) / 8);
+  filter: drop-shadow(1px 2px 1px rgb(33 30 27 / 28%));
+  translate: 0 -30%;
+  rotate: 24deg;
+  transform-origin: right 30%;
+}
+
+.hero-desk-prop--sticky-notes {
+  right: clamp(20px, 8vw, 146px);
+  bottom: calc(50% + var(--desk-back-edge) + 27px);
+  width: clamp(76px, min(9.4vw, 15svh), 136px);
+  rotate: 8deg;
+}
+
+.hero-desk-prop--pen {
+  top: calc(50% + var(--desk-front-edge) + clamp(21px, 3.6svh, 38px));
+  right: 9%;
+  width: clamp(121px, min(17vw, 36svh), 254px);
+  rotate: 4deg;
+}
+
+.hero-desk-prop--pushpins {
+  top: calc(50% + var(--desk-front-edge) + clamp(38px, 7svh, 68px));
+  left: clamp(24px, 12vw, 220px);
+  width: clamp(49px, 5.7vw, 89px);
+  rotate: -13deg;
+}
+
 .keyboard-center {
   position: absolute;
   z-index: 1;
