@@ -65,8 +65,8 @@
 
 .portfolio-root {
   --landing-cap-depth: 4px;
-  --landing-cap-shadow-offset: 8px;
-  --landing-cap-shadow-blur: 8px;
+  --landing-cap-shadow-offset: 9px;
+  --landing-cap-shadow-blur: 4.5px;
   min-height: 100dvh;
   isolation: isolate;
 }
@@ -143,11 +143,11 @@
   width: 1380px;
   height: 540px;
   border-radius: 48px;
-  background: rgb(0 0 0 / 20%);
-  filter: blur(42px);
+  background: rgb(0 0 0 / 24%);
+  filter: blur(38px);
   opacity: var(--body-opacity);
   transform: translate(-50%, -50%)
-    translate3d(var(--shadow-x, 0px), calc(44px + var(--shadow-y, 0px)), 0);
+    translate3d(var(--shadow-x, 0px), calc(54px + var(--shadow-y, 0px)), 0);
   pointer-events: none;
 }
 
@@ -220,15 +220,16 @@
 .landing-keyboard-plate .key-cap,
 .compact-keyboard button {
   background-image: linear-gradient(
-    rgb(255 255 255 / calc(44% * var(--cap-alpha, 1))),
-    rgb(48 44 38 / calc(8% * var(--cap-alpha, 1)))
+    rgb(255 255 255 / calc(14% * var(--cap-alpha, 1))),
+    transparent 48%,
+    rgb(48 44 38 / calc(12% * var(--cap-alpha, 1)))
   );
   box-shadow:
-    inset 0 calc(1.5px * var(--cap-scale, 1)) 0 rgb(255 255 255 / var(--cap-alpha, 1)),
-    inset 0 calc(-1.5px * var(--cap-scale, 1)) 0 rgb(100 93 83 / calc(22% * var(--cap-alpha, 1))),
-    0 calc(var(--landing-cap-depth) * var(--cap-scale, 1)) 0 rgb(170 167 160 / var(--cap-alpha, 1)),
+    inset 0 calc(1px * var(--cap-scale, 1)) 0 rgb(255 255 255 / calc(52% * var(--cap-alpha, 1))),
+    inset 0 calc(-1.5px * var(--cap-scale, 1)) 0 rgb(100 93 83 / calc(32% * var(--cap-alpha, 1))),
+    0 calc(var(--landing-cap-depth) * var(--cap-scale, 1)) 0 rgb(151 147 141 / var(--cap-alpha, 1)),
     0 calc(var(--landing-cap-shadow-offset) * var(--cap-scale, 1))
-      calc(var(--landing-cap-shadow-blur) * var(--cap-scale, 1)) rgb(39 35 30 / calc(24% * var(--cap-alpha, 1)));
+      calc(var(--landing-cap-shadow-blur) * var(--cap-scale, 1)) rgb(39 35 30 / calc(35% * var(--cap-alpha, 1)));
 }
 
 .landing-keyboard-plate .key-cap {
@@ -323,8 +324,8 @@
 }
 
 .shift-key {
-  --shift-key-shadow: drop-shadow(0 var(--landing-cap-depth) 0 #b94717)
-    drop-shadow(0 var(--landing-cap-shadow-offset) var(--landing-cap-shadow-blur) rgb(111 40 12 / 24%));
+  --shift-key-shadow: drop-shadow(0 var(--landing-cap-depth) 0 #a83910)
+    drop-shadow(0 var(--landing-cap-shadow-offset) var(--landing-cap-shadow-blur) rgb(75 29 11 / 35%));
   position: absolute;
   z-index: 4;
   filter: var(--shift-key-shadow);

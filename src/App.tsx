@@ -1238,12 +1238,13 @@ export default function App() {
                 >
                   <defs>
                     <linearGradient id="landing-shift-fill" x2="0" y2="1">
-                      <stop stopColor="#ff793c" />
-                      <stop offset="1" stopColor="#f3550f" />
+                      <stop stopColor="#ff7030" />
+                      <stop offset="0.55" stopColor="#ff6215" />
+                      <stop offset="1" stopColor="#ed4c0c" />
                     </linearGradient>
                     <linearGradient id="landing-shift-bevel" x2="0" y2="1">
-                      <stop stopColor="#ffd0ab" />
-                      <stop offset="1" stopColor="#b84212" />
+                      <stop stopColor="#ff985e" />
+                      <stop offset="1" stopColor="#a8340e" />
                     </linearGradient>
                     <clipPath id="landing-shift-outline">
                       <path d={shiftOutline} />
