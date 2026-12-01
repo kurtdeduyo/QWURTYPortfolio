@@ -64,6 +64,9 @@
 }
 
 .portfolio-root {
+  --landing-cap-depth: 4px;
+  --landing-cap-shadow-offset: 8px;
+  --landing-cap-shadow-blur: 8px;
   min-height: 100dvh;
   isolation: isolate;
 }
@@ -214,6 +217,28 @@
 
 /* ───────────────────────── KEYS ───────────────────────── */
 
+.landing-keyboard-plate .key-cap,
+.compact-keyboard button {
+  background-image: linear-gradient(
+    rgb(255 255 255 / calc(44% * var(--cap-alpha, 1))),
+    rgb(48 44 38 / calc(8% * var(--cap-alpha, 1)))
+  );
+  box-shadow:
+    inset 0 calc(1.5px * var(--cap-scale, 1)) 0 rgb(255 255 255 / var(--cap-alpha, 1)),
+    inset 0 calc(-1.5px * var(--cap-scale, 1)) 0 rgb(100 93 83 / calc(22% * var(--cap-alpha, 1))),
+    0 calc(var(--landing-cap-depth) * var(--cap-scale, 1)) 0 rgb(170 167 160 / var(--cap-alpha, 1)),
+    0 calc(var(--landing-cap-shadow-offset) * var(--cap-scale, 1))
+      calc(var(--landing-cap-shadow-blur) * var(--cap-scale, 1)) rgb(39 35 30 / calc(24% * var(--cap-alpha, 1)));
+}
+
+.landing-keyboard-plate .key-cap {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--cap);
+  pointer-events: none;
+}
+
 .hero [data-key] {
   cursor: pointer;
   transition:
@@ -298,7 +323,8 @@
 }
 
 .shift-key {
-  --shift-key-shadow: drop-shadow(0 4px 0 #b94717) drop-shadow(0 8px 8px rgb(111 40 12 / 24%));
+  --shift-key-shadow: drop-shadow(0 var(--landing-cap-depth) 0 #b94717)
+    drop-shadow(0 var(--landing-cap-shadow-offset) var(--landing-cap-shadow-blur) rgb(111 40 12 / 24%));
   position: absolute;
   z-index: 4;
   filter: var(--shift-key-shadow);
@@ -337,26 +363,24 @@
 
 .shift-key-legend {
   position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  bottom: 24px;
+  left: 24px;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
   color: #fff9f3;
   font-family: var(--font-editorial);
   font-size: 24px;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1;
-  text-indent: 0.12em;
   text-shadow: 0 1px 1px rgb(126 44 12 / 30%);
   pointer-events: none;
 }
 
 .shift-key-legend .shift-symbol {
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
 }
 
 .is-shifted .shift-key {
@@ -451,13 +475,11 @@
     transform: translateY(9px) scale(0.96);
   }
   42% {
-    filter: drop-shadow(0 34px 26px rgb(0 0 0 / 26%))
-      drop-shadow(0 0 2.5px rgb(0 0 0 / 45%));
+    filter: drop-shadow(0 34px 26px rgb(39 35 30 / 20%));
     transform: translateY(-40px) scale(1.14) rotate(-5deg);
   }
   62% {
-    filter: drop-shadow(0 24px 20px rgb(0 0 0 / 24%))
-      drop-shadow(0 0 2.5px rgb(0 0 0 / 45%));
+    filter: drop-shadow(0 24px 20px rgb(39 35 30 / 18%));
     transform: translateY(-26px) scale(1.08) rotate(3deg);
   }
   84% {
@@ -475,14 +497,14 @@
 @keyframes cap-flash {
   0%,
   36% {
-    background: var(--cap);
+    background-color: var(--cap);
   }
   48%,
   70% {
-    background: var(--orange);
+    background-color: var(--orange);
   }
   100% {
-    background: var(--cap);
+    background-color: var(--cap);
   }
 }
 
@@ -687,18 +709,14 @@
 
 .compact-keyboard button {
   --cap-alpha: 1;
+  --cap-scale: var(--nav-ks);
   position: relative;
   flex: var(--g-key) 1 0;
   min-width: 0;
   height: var(--nav-key-h);
   border-radius: var(--nav-key-r);
   color: #757575;
-  background: rgb(241 241 239 / var(--cap-alpha));
-  box-shadow:
-    0 calc(6.669px * var(--nav-ks)) calc(3.335px * var(--nav-ks))
-      rgb(0 0 0 / calc(25% * var(--cap-alpha))),
-    0 0 calc(2.5px * var(--nav-ks)) rgb(0 0 0 / calc(45% * var(--cap-alpha))),
-    inset 0 calc(5px * var(--nav-ks)) 0 rgb(255 255 255 / var(--cap-alpha));
+  background-color: rgb(241 241 239 / var(--cap-alpha));
   font-family: 'Inter:Regular', sans-serif;
   font-feature-settings: 'ss03' 1;
   transition:
