@@ -1259,7 +1259,7 @@
 
 .console-main {
   position: relative;
-  padding: clamp(20px, 3vw, 32px);
+  padding: clamp(18px, 3vw, 30px);
   border: 9px solid #6f716e;
   border-top-color: #565955;
   border-right-color: #858782;
@@ -1300,9 +1300,9 @@
 .console-extra-keys {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  width: min(100%, 244px);
-  margin-left: auto;
+  gap: clamp(12px, 2vw, 20px);
+  width: 100%;
+  margin: 0;
 }
 
 .console-extra-keys a {
@@ -1326,6 +1326,11 @@
   font-size: 14px;
   cursor: pointer;
   transition: transform 150ms ease;
+}
+
+.console-extra-keys a svg {
+  width: clamp(26px, 3vw, 38px);
+  height: clamp(26px, 3vw, 38px);
 }
 
 .console-extra-keys a:first-child {
@@ -1375,7 +1380,7 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  aspect-ratio: 1.25;
+  aspect-ratio: 0.92;
   overflow: hidden;
   border: 0;
   border-radius: 4px;
@@ -1403,10 +1408,10 @@
 .console-name {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin-top: 14px;
+  gap: 8px;
+  margin: 0 0 28px;
   color: var(--ink);
-  font-size: clamp(24px, 2.2vw, 29px);
+  font-size: clamp(22px, 2.2vw, 28px);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.04em;
@@ -1421,8 +1426,25 @@
 
 .contact-section .contact-console h2 {
   margin-bottom: 0;
-  font-size: clamp(34px, 4.1vw, 52px);
+  font-size: clamp(34px, 4vw, 50px);
   line-height: 1.06;
+}
+
+@media (max-width: 639px) {
+  .console-screen {
+    max-width: 190px;
+    aspect-ratio: 1.2;
+    margin-inline: auto;
+  }
+
+  .contact-console .contact-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .console-name {
+    margin-bottom: 20px;
+  }
 }
 
 .contact-section .contact-console .enter-key {
