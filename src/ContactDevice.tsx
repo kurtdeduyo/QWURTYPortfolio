@@ -16,7 +16,7 @@ const screenPhrases = [
   "Art Director",
   "Graphic Designer",
   "Illustrator",
-  "Shifter",
+  "A shifter",
 ]
 
 function ScreenIdentity() {
@@ -43,7 +43,7 @@ function ScreenIdentity() {
       let delay = deleting ? 42 : 85
       if (!deleting && length === phrase.length) {
         deleting = true
-        delay = 1550
+        delay = phraseIndex === screenPhrases.length - 1 ? 3100 : 1550
       } else if (deleting && length === 0) {
         deleting = false
         phraseIndex = (phraseIndex + 1) % screenPhrases.length
@@ -79,21 +79,27 @@ function ScreenIdentity() {
 
   return (
     <g ref={screenRef} fontFamily="Inter, Arial, sans-serif" fill="#242824">
-      <text x="250" y="105" fontSize="31" fontWeight="600" letterSpacing="-1.2">
+      <text
+        x="227"
+        y={reducedMotion ? 80 : 103}
+        fontSize="45"
+        fontWeight="600"
+        letterSpacing="-2"
+      >
         Kurt Deduyo
       </text>
       {reducedMotion ? (
-        <text x="251" y="133" fontSize="17" fill="#4a5147">
+        <text x="229" y="107" fontSize="19" fill="#4a5147">
           <tspan>{screenPhrases[0]}</tspan>
-          <tspan x="251" dy="23">
+          <tspan x="229" dy="24">
             {screenPhrases.slice(1, 3).join(" · ")}
           </tspan>
-          <tspan x="251" dy="23">
+          <tspan x="229" dy="24">
             {screenPhrases.slice(3).join(" · ")}
           </tspan>
         </text>
       ) : (
-        <text x="251" y="149" fontSize="25" fontWeight="500" fill="#4a5147">
+        <text x="229" y="145" fontSize="32" fontWeight="500" fill="#4a5147">
           {typed}
           <tspan className="hardware-screen-caret" dx="4" fill="#ff6215">
             ▎
@@ -284,7 +290,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
         />
         <svg
           className="hardware-chassis block h-auto w-full overflow-visible"
-          viewBox="-28 -25 716 590"
+          viewBox="-28 -25 716 566"
           aria-hidden
         >
           <defs>
@@ -332,7 +338,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
               <stop offset="1" stopColor="#f9faf6" />
             </linearGradient>
             <clipPath id="hw-portrait-clip">
-              <rect x="36" y="30" width="188" height="177" rx="7" />
+              <rect x="36" y="30" width="159" height="159" rx="7" />
             </clipPath>
           </defs>
 
@@ -340,7 +346,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
           <g>
             <rect
               width="660"
-              height="510"
+              height="486"
               rx="26.677"
               fill="url(#hw-silver)"
               stroke="#f6f6f2"
@@ -348,7 +354,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
             />
             <rect
               width="660"
-              height="510"
+              height="486"
               rx="26.677"
               fill="url(#hw-grain)"
               opacity=".22"
@@ -361,7 +367,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
           <span className="hardware-display-side" aria-hidden />
           <svg
             className="block h-full w-full overflow-visible"
-            viewBox="23 4 614 255"
+            viewBox="23 4 614 237"
             role="img"
             aria-label={`Kurt Deduyo — ${screenPhrases.join(", ")}.`}
           >
@@ -370,18 +376,18 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
                 x="-5"
                 y="-6"
                 width="614"
-                height="250"
+                height="232"
                 rx="19"
                 fill="url(#hw-silver)"
                 stroke="#f8f8f5"
                 strokeWidth="2"
               />
-              <rect width="604" height="238" rx="15" fill="#575a55" />
+              <rect width="604" height="220" rx="15" fill="#575a55" />
               <rect
                 x="14"
                 y="14"
                 width="576"
-                height="210"
+                height="192"
                 rx="12"
                 fill="url(#hw-glass)"
                 stroke="#151813"
@@ -390,8 +396,8 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
               <rect
                 x="28"
                 y="22"
-                width="204"
-                height="193"
+                width="175"
+                height="175"
                 rx="9"
                 fill="#f7f7f3"
                 stroke="#b7bcb1"
@@ -400,15 +406,15 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
               <rect
                 x="35"
                 y="29"
-                width="190"
-                height="179"
+                width="161"
+                height="161"
                 rx="8"
                 fill="#fff"
                 stroke="#d5d8ce"
                 strokeWidth=".6"
               />
               <text
-                x="130"
+                x="115.5"
                 y="125"
                 textAnchor="middle"
                 fontSize="46"
@@ -422,8 +428,8 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
                   href={portrait}
                   x="36"
                   y="30"
-                  width="188"
-                  height="177"
+                  width="159"
+                  height="159"
                   preserveAspectRatio="xMidYMid meet"
                   clipPath="url(#hw-portrait-clip)"
                   onError={() => setPortraitFailed(true)}
@@ -434,7 +440,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
                 x="14"
                 y="14"
                 width="576"
-                height="210"
+                height="192"
                 rx="12"
                 fill="url(#hw-display-lines)"
                 pointerEvents="none"
@@ -444,7 +450,7 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
                 x="14"
                 y="14"
                 width="576"
-                height="210"
+                height="192"
                 rx="12"
                 fill="url(#hw-reflection)"
                 pointerEvents="none"

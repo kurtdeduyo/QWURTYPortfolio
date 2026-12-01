@@ -1223,9 +1223,9 @@
 .contact-hardware::before {
   position: absolute;
   left: 3.91061%;
-  top: 4.23729%;
+  top: 4.41696%;
   width: 92.17877%;
-  height: 86.44068%;
+  height: 85.86572%;
   border-radius: 26.677px;
   background: linear-gradient(110deg, #b0b1ac, #92958c);
   transform: translateZ(-16px);
@@ -1236,7 +1236,7 @@
 .contact-hardware::after {
   position: absolute;
   left: calc(3.91061% + 26.677px);
-  top: 90.67797%;
+  top: 90.28269%;
   width: calc(92.17877% - 53.354px);
   height: 16px;
   border-radius: 0;
@@ -1249,9 +1249,9 @@
 .hardware-display-layer {
   position: absolute;
   left: 7.12291%;
-  top: 4.91525%;
+  top: 5.12367%;
   width: 85.75419%;
-  height: 43.22034%;
+  height: 41.87279%;
   border-radius: 19px;
   transform: translateZ(20px);
   transform-style: preserve-3d;
@@ -1312,9 +1312,9 @@
 .contact-key-row {
   position: absolute;
   left: 7.12291%;
-  top: 52.54237%;
+  top: 50.53004%;
   width: 85.75419%;
-  height: 32.42938%;
+  height: 33.80448%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3.25733%;
@@ -1451,9 +1451,9 @@
 .hardware-case-side {
   position: absolute;
   left: 3.91061%;
-  top: calc(4.23729% + 26.677px);
+  top: calc(4.41696% + 26.677px);
   width: 16px;
-  height: calc(86.44068% - 53.354px);
+  height: calc(85.86572% - 53.354px);
   background: linear-gradient(90deg, #c7c9c2, #94998c);
   transform: rotateY(90deg);
   transform-origin: left center;
