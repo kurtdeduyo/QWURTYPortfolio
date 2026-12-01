@@ -7,6 +7,8 @@ import {
 } from "./keyboardMotion"
 import { playKeyTap } from "./keySound"
 
+const contactLogo = `${import.meta.env.BASE_URL}assets/contact-logo.png`
+
 const contacts = [
   { label: "Mail", detail: "workwithkart@gmail.com", href: "mailto:workwithkart@gmail.com" },
   { label: "Instagram", detail: "@qwurty", href: "https://instagram.com/qwurty" },
@@ -368,28 +370,49 @@ export default function ContactDevice({ portrait }: { portrait: string }) {
                 stroke="#d5d8ce"
                 strokeWidth=".6"
               />
-              <text
-                x="115.5"
-                y="125"
-                textAnchor="middle"
-                fontSize="46"
-                fill="#343a31"
-                aria-hidden
-              >
-                KD
-              </text>
-              {!portraitFailed && (
-                <image
-                  href={portrait}
+              <g className="hardware-profile" clipPath="url(#hw-portrait-clip)">
+                <text
+                  x="115.5"
+                  y="125"
+                  textAnchor="middle"
+                  fontSize="46"
+                  fill="#343a31"
+                  aria-hidden
+                >
+                  KD
+                </text>
+                {!portraitFailed && (
+                  <image
+                    href={portrait}
+                    x="36"
+                    y="30"
+                    width="159"
+                    height="159"
+                    preserveAspectRatio="xMidYMid meet"
+                    onError={() => setPortraitFailed(true)}
+                  />
+                )}
+                <g className="hardware-profile-logo" aria-hidden>
+                  <rect x="36" y="30" width="159" height="159" fill="#fafaf7" />
+                  <image
+                    href={contactLogo}
+                    x="58"
+                    y="52"
+                    width="115"
+                    height="115"
+                    preserveAspectRatio="xMidYMid meet"
+                  />
+                </g>
+                <rect
+                  className="hardware-profile-hit"
                   x="36"
                   y="30"
                   width="159"
                   height="159"
-                  preserveAspectRatio="xMidYMid meet"
-                  clipPath="url(#hw-portrait-clip)"
-                  onError={() => setPortraitFailed(true)}
+                  fill="transparent"
+                  aria-hidden
                 />
-              )}
+              </g>
               <ScreenIdentity />
               <rect
                 x="14"

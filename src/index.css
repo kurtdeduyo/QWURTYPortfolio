@@ -1533,6 +1533,21 @@ html:has(.portfolio-root) {
   opacity: var(--device-glare, 0.65);
 }
 
+.hardware-profile-logo {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+@media (hover: hover) {
+  .hardware-profile-hit {
+    pointer-events: all;
+  }
+
+  .hardware-profile:hover .hardware-profile-logo {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hardware-screen-caret {
     animation: hardware-caret-blink 1.1s step-end infinite;
@@ -1559,6 +1574,10 @@ html:has(.portfolio-root) {
 }
 
 .hardware-key {
+  --contact-cap: var(--cap);
+  --contact-cap-side: var(--keyboard-cap-side);
+  --contact-cap-edge: #e0e0dd;
+  --contact-hint-ink: var(--orange);
   position: relative;
   display: grid;
   place-items: center;
@@ -1573,7 +1592,15 @@ html:has(.portfolio-root) {
   transform-origin: center;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), color 150ms ease;
+}
+
+.hardware-key:is(:hover, :focus-visible) {
+  --contact-cap: var(--orange);
+  --contact-cap-side: #b34216;
+  --contact-cap-edge: #db561c;
+  --contact-hint-ink: #321d14;
+  color: var(--contact-hint-ink);
 }
 
 .hardware-key::before {
@@ -1581,7 +1608,7 @@ html:has(.portfolio-root) {
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background: var(--keyboard-cap-side);
+  background: var(--contact-cap-side);
   transform: translateZ(-12px);
   content: '';
 }
@@ -1593,13 +1620,13 @@ html:has(.portfolio-root) {
   display: grid;
   place-items: center;
   border-radius: inherit;
-  background: var(--cap);
+  background: var(--contact-cap);
   box-shadow:
     inset 0 var(--keyboard-cap-highlight) 0 rgb(255 255 255 / 66%),
     inset 0 calc(-1 * clamp(5px, 0.6vw, 8px)) 0 rgb(44 39 33 / 30%);
   transform: translateZ(1px);
   filter: brightness(var(--key-light, 1)) var(--keyboard-cap-shadow);
-  transition: filter 150ms ease;
+  transition: filter 150ms ease, background-color 150ms ease;
 }
 
 .hardware-key::after {
@@ -1609,7 +1636,7 @@ html:has(.portfolio-root) {
   width: calc(100% - 26.676px);
   height: 12px;
   border-radius: 0;
-  background: linear-gradient(#e0e0dd, var(--keyboard-cap-side));
+  background: linear-gradient(var(--contact-cap-edge), var(--contact-cap-side));
   transform: rotateX(-90deg);
   transform-origin: center top;
   content: '';
@@ -1622,7 +1649,7 @@ html:has(.portfolio-root) {
   width: 12px;
   height: calc(100% - 26.676px);
   border-radius: 0;
-  background: linear-gradient(90deg, #e0e0dd, var(--keyboard-cap-side));
+  background: linear-gradient(90deg, var(--contact-cap-edge), var(--contact-cap-side));
   transform: rotateY(90deg);
   transform-origin: left center;
   pointer-events: none;
@@ -1644,7 +1671,7 @@ html:has(.portfolio-root) {
   top: 14px;
   right: 16px;
   max-width: calc(100% - 28px);
-  color: var(--orange);
+  color: var(--contact-hint-ink);
   font-family: var(--font-editorial);
   font-size: clamp(9px, 0.8vw, 11px);
   line-height: 1.3;
