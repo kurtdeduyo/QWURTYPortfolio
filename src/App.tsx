@@ -27,12 +27,6 @@ import {
 
 const assetPathPrefix = "/assets"
 const imgCuttingMat = `${assetPathPrefix}/cutting-mat.svg`
-const landingDeskProps = [
-  { name: "cord", width: 708, height: 116 },
-  { name: "sticky-notes", width: 405, height: 407 },
-  { name: "pen", width: 694, height: 252 },
-  { name: "pushpins", width: 367, height: 286 },
-] as const
 const imgGroup1171275350 = `${assetPathPrefix}/b5033.png`
 const imgUnion = `${assetPathPrefix}/eefa4.png`
 const imgUnion1 = `${assetPathPrefix}/cce8f.png`
@@ -210,6 +204,12 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<SectionName>("home")
   const [navVisible, setNavVisible] = useState(false)
   const [soundOn, setSoundOn] = useState(isSoundEnabled)
+  const sectionScroll = useRef<{
+    from: number
+    to: number
+    startedAt: number
+    duration: number
+  } | null>(null)
 
   const motion = useRef({
     pointer: null as { x: number; y: number } | null,
@@ -263,6 +263,16 @@ export default function App() {
       const vh = window.innerHeight
       const mobile = vw < 700
       const reduceMotion = motionPreference.matches
+      const scroll = sectionScroll.current
+      if (scroll) {
+        const progress = reduceMotion ? 1 : clamp01((now - scroll.startedAt) / scroll.duration)
+        window.scrollTo({
+          top: lerp(scroll.from, scroll.to, smoothstep(0, 1, progress)),
+          behavior: "instant",
+        })
+        if (progress === 1) sectionScroll.current = null
+      }
+
       const heroRect = hero.getBoundingClientRect()
       const marker = vh * 0.35
       const current = [...SECTIONS].reverse().find((section) => {
@@ -316,7 +326,6 @@ export default function App() {
 
       const heroStyle = hero.style
       heroStyle.setProperty("--kb-scale", scale.toString())
-      heroStyle.setProperty("--kb-rest-scale", baseScale.toString())
       heroStyle.setProperty("--kb-y", `${translateY}px`)
       heroStyle.setProperty("--bg-x", `${-m.x * 18 * live}px`)
       heroStyle.setProperty("--bg-y", `${-m.y * 12 * live}px`)
@@ -409,14 +418,45 @@ export default function App() {
       }
     }
 
+    const cancelSectionScroll = () => {
+      sectionScroll.current = null
+    }
+
+    window.addEventListener("wheel", cancelSectionScroll, { passive: true })
+    window.addEventListener("pointerdown", cancelSectionScroll, { passive: true })
     frameId = requestAnimationFrame(frame)
-    return () => cancelAnimationFrame(frameId)
+    return () => {
+      cancelAnimationFrame(frameId)
+      cancelSectionScroll()
+      window.removeEventListener("wheel", cancelSectionScroll)
+      window.removeEventListener("pointerdown", cancelSectionScroll)
+    }
   }, [])
 
   const goTo = (section: SectionName) => {
-    document
-      .getElementById(section)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" })
+    const target = document.getElementById(section)
+    if (!target) return
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      sectionScroll.current = null
+      target.scrollIntoView({ behavior: "instant", block: "start" })
+      return
+    }
+
+    const root = document.scrollingElement ?? document.documentElement
+    const offset = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+    const from = window.scrollY
+    const to = Math.max(0, Math.min(
+      root.scrollHeight - root.clientHeight,
+      from + target.getBoundingClientRect().top - offset,
+    ))
+    const distance = Math.abs(to - from)
+    sectionScroll.current = distance < 1 ? null : {
+      from,
+      to,
+      startedAt: performance.now(),
+      duration: Math.min(440, 240 + distance / 6),
+    }
   }
 
   const goRelative = (direction: 1 | -1) => {
@@ -501,6 +541,9 @@ export default function App() {
     let projectShortcutTimer: number | undefined
 
     const handleKey = (event: KeyboardEvent) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+        sectionScroll.current = null
+      }
       if (event.metaKey || event.ctrlKey || event.repeat) return
       const { shifted: isShifted } = stateRef.current
       const key = event.key.toLowerCase()
@@ -666,20 +709,6 @@ export default function App() {
               src={imgCuttingMat}
             />
           </div>
-        </div>
-        <div aria-hidden="true" className="hero-desk-props">
-          {landingDeskProps.map(({ name, width, height }) => (
-            <img
-              key={name}
-              alt=""
-              className={`hero-desk-prop hero-desk-prop--${name}`}
-              src={`${import.meta.env.BASE_URL}assets/landing-desk/${name}.webp`}
-              width={width}
-              height={height}
-              decoding="async"
-              draggable={false}
-            />
-          ))}
         </div>
         <div aria-hidden className="hero-shift-wave" />
         <div className="keyboard-center">
