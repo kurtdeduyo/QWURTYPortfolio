@@ -12,7 +12,7 @@ const contacts = [
 ]
 
 const screenPhrases = [
-  "Also Qwurty",
+  "also QWURTY",
   "Art Director",
   "Graphic Designer",
   "Illustrator",
@@ -116,7 +116,7 @@ function ContactIcon({ label }: { label: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -130,16 +130,13 @@ function ContactIcon({ label }: { label: string }) {
         <>
           <rect x="2" y="2" width="20" height="20" rx="5" />
           <circle cx="12" cy="12" r="4.5" />
-          <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" />
+          <circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none" />
         </>
       ) : (
         <>
           <rect x="2" y="2" width="20" height="20" rx="2" />
-          <circle cx="7.5" cy="7" r="1.2" fill="currentColor" stroke="none" />
-          <path
-            d="M7.5 10.5V17M11.5 17v-6.5m0 3a3 3 0 0 1 6 0V17"
-            strokeWidth="1.9"
-          />
+          <circle cx="7.5" cy="7" r="1.4" fill="currentColor" stroke="none" />
+          <path d="M7.5 10.5V17M11.5 17v-6.5m0 3a3 3 0 0 1 6 0V17" />
         </>
       )}
     </svg>
