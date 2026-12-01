@@ -1,5 +1,5 @@
 import { type RefObject, useEffect, useRef, useState } from "react"
-import { POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
+import { keyboardSceneTransform, POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
 import { playKeyTap } from "./keySound"
 
 const contactLogo = `${import.meta.env.BASE_URL}assets/contact-logo.png`
@@ -155,9 +155,11 @@ function ContactIcon({ label }: { label: string }) {
 export default function ContactDevice({
   portrait,
   pointerSurface,
+  sceneRef,
 }: {
   portrait: string
   pointerSurface: RefObject<HTMLElement | null>
+  sceneRef: RefObject<HTMLDivElement | null>
 }) {
   const [portraitFailed, setPortraitFailed] = useState(false)
   const deviceRef = useRef<HTMLDivElement>(null)
@@ -166,7 +168,8 @@ export default function ContactDevice({
   useEffect(() => {
     const surface = pointerSurface.current
     const style = deviceRef.current?.style
-    if (!surface || !style) return
+    const sceneStyle = sceneRef.current?.style
+    if (!surface || !style || !sceneStyle) return
 
     const media = window.matchMedia("(prefers-reduced-motion: reduce)")
     const position = { x: 0, y: 0 }
@@ -178,9 +181,7 @@ export default function ContactDevice({
     let liftVelocity = 0
 
     const applyPose = (pitch: number, yaw: number, roll: number) => {
-      style.setProperty("--device-rx", `${pitch}deg`)
-      style.setProperty("--device-ry", `${yaw}deg`)
-      style.setProperty("--device-rz", `${roll}deg`)
+      sceneStyle.transform = keyboardSceneTransform(pitch, yaw, roll)
       style.setProperty("--device-lift", `${lift}px`)
       style.setProperty("--device-glare", `${0.65 + Math.min(0.3, Math.abs(yaw) * 0.035)}`)
     }
@@ -260,7 +261,7 @@ export default function ContactDevice({
       resizeObserver?.disconnect()
       media.removeEventListener("change", updatePreference)
     }
-  }, [pointerSurface])
+  }, [pointerSurface, sceneRef])
 
   return (
     <div className="contact-hardware-stage w-full max-w-[760px]">

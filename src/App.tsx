@@ -11,7 +11,7 @@ import qrcode from "qrcode-generator"
 import { Link, useNavigate } from "react-router"
 import ContactDevice from "./ContactDevice"
 import ProjectSection from "./ProjectSection"
-import { POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
+import { keyboardSceneTransform, POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
 import {
   type KeyWeight,
   isSoundEnabled,
@@ -215,6 +215,7 @@ export default function App() {
   const requestHeroFrame = useRef<(() => void) | null>(null)
   const aboutRef = useRef<HTMLElement>(null)
   const contactRef = useRef<HTMLElement>(null)
+  const contactSceneRef = useRef<HTMLDivElement>(null)
   const percentRef = useRef<HTMLSpanElement>(null)
   const [shifted, setShifted] = useState(false)
   const [activeSection, setActiveSection] = useState<SectionName>("home")
@@ -313,7 +314,7 @@ export default function App() {
     const about = aboutRef.current
     if (!hero || !shell || !nav) return
 
-    const mat = hero.querySelector<HTMLElement>(".cutting-mat")
+    const scene = hero.querySelector<HTMLElement>(".hero-keyboard-scene")
     const wave = hero.querySelector<HTMLElement>(".hero-shift-wave")
     const shadow = hero.querySelector<HTMLElement>(".hero-ground-shadow")
     const sectionNodes = [...SECTIONS].reverse().map((section) => ({
@@ -388,17 +389,11 @@ export default function App() {
         m.dip += m.velocity
       }
 
-      const rotateX = tilt.pitch + m.dip * 0.35
-      const rotateY = tilt.yaw
-      const rotateZ = tilt.roll
       const translateY = reduceMotion ? 0 : travel * -72 + m.dip * 2.2
 
-      shell.style.transform = `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`
-      shadow?.style.setProperty("--ground-shadow-x", `${-rotateY * 0.7 * scale}px`)
-      shadow?.style.setProperty("--ground-shadow-y", `${travel * -72 + m.dip * 0.55}px`)
+      if (scene) scene.style.transform = keyboardSceneTransform(tilt.pitch, tilt.yaw, tilt.roll)
+      shell.style.transform = `translate3d(0, ${translateY}px, 0) rotateX(${m.dip * 0.35}deg) scale(${scale})`
       wave?.style.setProperty("--kb-y", `${translateY}px`)
-      mat?.style.setProperty("--bg-x", `${-m.x * 18 * live}px`)
-      mat?.style.setProperty("--bg-y", `${-m.y * 12 * live}px`)
 
       // Hand off in place, then let the row dock while the arrows merge into Contact.
       const t = reduceMotion ? 1 : smoothstep(0.115, 0.68, progress)
@@ -423,6 +418,7 @@ export default function App() {
       const heroStyle = hero.style
       wave?.style.setProperty("--kb-scale", scale.toString())
       shadow?.style.setProperty("--ground-shadow-scale", scale.toString())
+      shadow?.style.setProperty("--ground-shadow-y", `${travel * -72}px`)
       heroStyle.setProperty("--top-row-opacity", `${1 - handoff}`)
       heroStyle.setProperty("--body-opacity", `${1 - smoothstep(0.12, 0.46, progress)}`)
       heroStyle.setProperty("--detail-opacity", `${1 - smoothstep(0, 0.22, progress)}`)
@@ -754,9 +750,9 @@ export default function App() {
           } as CSSProperties
         }
       >
-        <CuttingMat nodeId="348:2057" />
-        <div aria-hidden className="hero-shift-wave" />
-        <div className="keyboard-center">
+        <div className="keyboard-scene hero-keyboard-scene">
+          <CuttingMat nodeId="348:2057" />
+          <div aria-hidden className="hero-shift-wave" />
           <div aria-hidden className="keyboard-ground-shadow hero-ground-shadow" />
           <div
             className="hero-keyboard-shell"
@@ -1413,8 +1409,14 @@ export default function App() {
         data-name="Contact"
         ref={contactRef}
       >
-        <CuttingMat />
-        <ContactDevice portrait={contactPortrait} pointerSurface={contactRef} />
+        <div ref={contactSceneRef} className="keyboard-scene contact-keyboard-scene">
+          <CuttingMat />
+          <ContactDevice
+            portrait={contactPortrait}
+            pointerSurface={contactRef}
+            sceneRef={contactSceneRef}
+          />
+        </div>
       </section>
     </div>
   )
