@@ -11,6 +11,7 @@ import qrcode from "qrcode-generator"
 import ContactDevice from "./ContactDevice"
 import {
   type KeyWeight,
+  playKeyHover,
   playKeyTap,
   playShiftChime,
   setSoundEnabled,
@@ -169,6 +170,7 @@ const TOP_ROW_GAP = 20
 const TOP_ROW_LINK_SHARE = 223 / (TOP_ROW.width - 3 * TOP_ROW_GAP)
 const TOP_ROW_CONTACT_SHARE = 1 - 3 * TOP_ROW_LINK_SHARE
 const SHIFT_CENTER = { x: 471.8, y: -12.1 }
+const POINTER_FRAME_MS = 1000 / 60
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value))
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t
@@ -378,8 +380,7 @@ export default function App() {
   const [soundOn, setSoundOn] = useState(true)
 
   const motion = useRef({
-    targetX: 0,
-    targetY: 0,
+    pointer: null as { x: number; y: number } | null,
     x: 0,
     y: 0,
     dip: 0,
@@ -411,12 +412,16 @@ export default function App() {
       "(prefers-reduced-motion: reduce)",
     )
     let frameId = 0
+    let previousFrame: number | undefined
     let lastSection = ""
     let lastNavVisible = false
     let lastPercent = -1
 
-    const frame = () => {
+    const frame = (now: number) => {
       frameId = requestAnimationFrame(frame)
+      const elapsed =
+        previousFrame === undefined ? POINTER_FRAME_MS : now - previousFrame
+      previousFrame = now
       const hero = heroRef.current
       const shell = keyboardShellRef.current
       const nav = navRef.current
@@ -427,6 +432,13 @@ export default function App() {
       const mobile = vw < 700
       const reduceMotion = motionPreference.matches
       const heroRect = hero.getBoundingClientRect()
+      const marker = vh * 0.35
+      const current = [...SECTIONS].reverse().find((section) => {
+        const element = document.getElementById(section)
+        return element ? element.getBoundingClientRect().top <= marker : false
+      }) ?? "home"
+      const about = aboutRef.current
+      const aboutRect = about?.getBoundingClientRect()
       const progress = clamp01(window.scrollY / Math.max(vh * 0.72, 1))
       const travel = reduceMotion ? 0 : progress
       const handoff = reduceMotion
@@ -444,8 +456,18 @@ export default function App() {
       const m = motion.current
       const settle = 1 - smoothstep(0, 0.075, progress)
 
-      m.x += (m.targetX - m.x) * 0.07
-      m.y += (m.targetY - m.y) * 0.07
+      const targetX = m.pointer
+        ? clamp01((m.pointer.x - heroRect.left) / Math.max(heroRect.width, 1)) -
+          0.5
+        : 0
+      const targetY = m.pointer
+        ? clamp01((m.pointer.y - heroRect.top) / Math.max(heroRect.height, 1)) -
+          0.5
+        : 0
+      // Retain the original 7% follow at 60 Hz without depending on refresh rate.
+      const follow = 1 - Math.pow(0.93, Math.min(elapsed / POINTER_FRAME_MS, 2))
+      m.x = lerp(m.x, targetX, follow)
+      m.y = lerp(m.y, targetY, follow)
       m.velocity += -m.dip * 0.14
       m.velocity *= 0.8
       m.dip += m.velocity
@@ -537,21 +559,14 @@ export default function App() {
         setNavVisible(navIsVisible)
       }
 
-      const marker = vh * 0.35
-      const current = [...SECTIONS].reverse().find((section) => {
-          const element = document.getElementById(section)
-          return element ? element.getBoundingClientRect().top <= marker : false
-        }) ?? "home"
       if (current !== lastSection) {
         lastSection = current
         setActiveSection(current)
       }
 
-      const about = aboutRef.current
-      if (about && percentRef.current) {
-        const rect = about.getBoundingClientRect()
+      if (about && aboutRect && percentRef.current) {
         const percent = Math.round(
-          clamp01((vh * 0.9 - rect.top) / (rect.height * 0.8)) * 100,
+          clamp01((vh * 0.9 - aboutRect.top) / (aboutRect.height * 0.8)) * 100,
         )
         if (percent !== lastPercent) {
           lastPercent = percent
@@ -690,7 +705,7 @@ export default function App() {
     if (key) tapSound(key)
   }
 
-  // Hover sound: play a light tap each time the pointer enters a new key.
+  // Hover sound is a quiet tick; presses still use the full mechanical tap.
   const handleKeyboardPointerOver = (
     event: ReactPointerEvent<HTMLDivElement>,
   ) => {
@@ -698,8 +713,7 @@ export default function App() {
     const key = (event.target as HTMLElement).closest<HTMLElement>("[data-key]")
     const from = event.relatedTarget as Node | null
     if (!key || (from && key.contains(from))) return
-    const weight = (key.dataset.weight ?? "medium") as KeyWeight
-    playKeyTap(weight === "large" ? "medium" : "small")
+    playKeyHover(key.dataset.weight === "large")
   }
 
   const handleKeyboardClick = (event: ReactMouseEvent<HTMLDivElement>) => {
@@ -712,16 +726,11 @@ export default function App() {
 
   const handleHeroPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "touch") return
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const x = clamp01((event.clientX - bounds.left) / bounds.width)
-    const y = clamp01((event.clientY - bounds.top) / bounds.height)
-    motion.current.targetX = x - 0.5
-    motion.current.targetY = y - 0.5
+    motion.current.pointer = { x: event.clientX, y: event.clientY }
   }
 
   const resetHeroPointer = () => {
-    motion.current.targetX = 0
-    motion.current.targetY = 0
+    motion.current.pointer = null
   }
 
   const navKeyLabels: Record<SectionName, string> = {
@@ -778,6 +787,7 @@ export default function App() {
         className="hero bg-[#d9d9d9] content-stretch flex flex-col gap-[10px] h-svh min-h-[720px] items-center justify-center overflow-clip relative shrink-0 w-full"
         data-node-id="348:1251"
         data-name="HERO"
+        onPointerCancel={resetHeroPointer}
         onPointerLeave={resetHeroPointer}
         onPointerMove={handleHeroPointer}
         ref={heroRef}

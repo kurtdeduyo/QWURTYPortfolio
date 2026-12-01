@@ -5,6 +5,7 @@ let context: AudioContext | null = null
 let master: GainNode | null = null
 let noiseBuffer: AudioBuffer | null = null
 let enabled = true
+let lastHoverAt = -Infinity
 
 export const setSoundEnabled = (value: boolean) => {
   enabled = value
@@ -108,6 +109,15 @@ export const playKeyTap = (weight: KeyWeight = "medium") => {
   thock(ctx, now, preset.thock * vary, preset.body, preset.decay)
   // Upstroke: quieter, slightly higher click as the key returns.
   click(ctx, now + 0.07 + Math.random() * 0.02, preset.click * 1.25, 0.12, 0.03)
+}
+
+export const playKeyHover = (large: boolean) => {
+  // Hover is not a user activation; wait for a press to start the audio context.
+  if (!enabled || context?.state !== "running") return
+  const now = context.currentTime
+  if (now - lastHoverAt < 0.05) return
+  lastHoverAt = now
+  click(context, now, large ? 3200 : 4200, 0.14, 0.025)
 }
 
 export const playShiftChime = () => {
