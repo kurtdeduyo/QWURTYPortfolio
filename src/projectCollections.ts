@@ -134,7 +134,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       id: "on-my-putte",
       title: "On My Puter",
       subtitle:
-        "A laptop reimagined as a ring-bound notebook, with orange keycaps, a pen, and a virtual pet keychain.",
+        "Inspired by the things I love about both worlds, On My Puter brings together technology, physical objects, and the charm of making things by hand. Reimagining the digital workspace through an analog lens, with a touch of old-school nostalgia.",
       year: "2026",
       role: "Graphic Design, Digital Illustration",
       images: [
