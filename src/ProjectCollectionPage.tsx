@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { Link, useLocation } from "react-router"
 import ProjectSection, { ProjectTitle } from "./ProjectSection"
 import {
@@ -6,12 +6,15 @@ import {
   PROJECTS_BY_COLLECTION,
   projectCollectionPath,
 } from "./projectCollections"
+import { useSectionSettling } from "./useSectionSettling"
 
 const collections = Object.values(PROJECT_COLLECTIONS)
 
 export default function ProjectCollectionPage() {
   const { hash } = useLocation()
   const current = collections.find(({ id }) => hash === `#${id}`) ?? collections[0]
+  const pageRef = useRef<HTMLElement>(null)
+  useSectionSettling(pageRef)
 
   useEffect(() => {
     const previousTitle = document.title
@@ -24,10 +27,10 @@ export default function ProjectCollectionPage() {
   let projectIndex = 0
 
   return (
-    <main>
+    <main ref={pageRef} data-scroll-root>
       <ProjectTitle title="Projects" heading="h1" animate={false} className="sr-only" />
       <nav aria-label="Project categories" className="compact-keyboard project-category-nav is-visible">
-        <Link to="/">
+        <Link to="/" viewTransition>
           <span className="nav-label">home</span>
         </Link>
         {collections.map(({ id, title }) => (
@@ -43,7 +46,7 @@ export default function ProjectCollectionPage() {
       {collections.map(({ id, title }) => {
         const projects = PROJECTS_BY_COLLECTION[id]
         return (
-          <section key={id} id={id} aria-label={title}>
+          <section key={id} id={id} aria-label={title} data-section-stop>
             {projects.length ? projects.map((project) => (
               <ProjectSection
                 key={project.id}

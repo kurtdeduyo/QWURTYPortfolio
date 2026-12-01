@@ -12,6 +12,7 @@ import { Link, useNavigate } from "react-router"
 import ContactDevice from "./ContactDevice"
 import ProjectSection from "./ProjectSection"
 import { POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
+import { useSectionSettling } from "./useSectionSettling"
 import {
   type KeyWeight,
   isSoundEnabled,
@@ -279,6 +280,7 @@ function CuttingMat({ nodeId }: { nodeId?: string }) {
 
 export default function App() {
   const navigate = useNavigate()
+  const portfolioRef = useRef<HTMLDivElement>(null)
   const heroRef = useRef<HTMLDivElement>(null)
   const keyboardShellRef = useRef<HTMLDivElement>(null)
   const navRef = useRef<HTMLElement>(null)
@@ -317,62 +319,7 @@ export default function App() {
     setSoundEnabled(soundOn)
   }, [soundOn])
 
-  useEffect(() => {
-    const portfolio = heroRef.current?.parentElement
-    if (!portfolio || !("onscrollend" in document)) return
-
-    const sections = portfolio.querySelectorAll<HTMLElement>(
-      ":scope > :is(#home, #about, .project-section, #contact)",
-    )
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const isZoomed = () => (window.visualViewport?.scale ?? 1) > 1.01
-    let gesture: { start: number; lastInput: number } | null = null
-
-    const trackGesture = () => {
-      if (reducedMotion.matches || isZoomed()) return
-      const now = performance.now()
-      if (!gesture || now - gesture.lastInput > 350) {
-        gesture = { start: window.scrollY, lastInput: now }
-      } else {
-        gesture.lastInput = now
-      }
-    }
-    const onWheel = (event: WheelEvent) => {
-      if (!event.ctrlKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) trackGesture()
-    }
-    const onTouchMove = (event: TouchEvent) => {
-      if (event.touches.length === 1) trackGesture()
-    }
-    const settle = () => {
-      const input = gesture
-      gesture = null
-      if (!input || reducedMotion.matches || isZoomed() || performance.now() - input.lastInput > 1800) return
-
-      const distance = window.scrollY - input.start
-      if (Math.abs(distance) < 2) return
-      const range = Math.min(420, window.innerHeight * 0.42)
-      let closest = range
-      let target: HTMLElement | undefined
-      for (const section of sections) {
-        const offset = section.getBoundingClientRect().top
-        if (Math.abs(offset) <= 2) return
-        // Widen the pull only in the direction of travel, never back to the
-        // section the visitor has just started leaving.
-        if (Math.sign(offset) === Math.sign(distance) && Math.abs(offset) <= closest) {
-          closest = Math.abs(offset)
-          target = section
-        }
-      }
-      target?.scrollIntoView({ block: "start", behavior: "smooth" })
-    }
-
-    const listeners = new AbortController()
-    const passive = { passive: true, signal: listeners.signal }
-    window.addEventListener("wheel", onWheel, passive)
-    window.addEventListener("touchmove", onTouchMove, passive)
-    document.addEventListener("scrollend", settle, { signal: listeners.signal })
-    return () => listeners.abort()
-  }, [])
+  useSectionSettling(portfolioRef)
 
   // One animation loop drives keyboard motion, the keyboard-to-nav morph,
   // scroll-linked state and the About "% complete" counter.
@@ -704,7 +651,9 @@ export default function App() {
           "(prefers-reduced-motion: reduce)",
         ).matches
         projectShortcutTimer = window.setTimeout(() => {
-          void navigate(projectCollectionPath(PROJECT_COLLECTIONS[key].id))
+          void navigate(projectCollectionPath(PROJECT_COLLECTIONS[key].id), {
+            viewTransition: !reduced,
+          })
         }, reduced ? 0 : 85)
       } else if (key === "arrowleft" || key === "arrowright") {
         event.preventDefault()
@@ -778,6 +727,8 @@ export default function App() {
       } ${soundOn ? "" : "is-muted"}`}
       data-node-id="348:1250"
       data-name="aaaaaaaa"
+      data-scroll-root
+      ref={portfolioRef}
     >
       <nav
         className={`compact-keyboard ${navVisible ? "is-visible" : ""}`}
@@ -818,6 +769,7 @@ export default function App() {
         className="hero bg-[#d9d9d9] content-stretch flex flex-col gap-[10px] h-svh min-h-[720px] items-center justify-center overflow-clip relative shrink-0 w-full"
         data-node-id="348:1251"
         data-name="HERO"
+        data-section-stop
         onPointerCancel={resetHeroPointer}
         onPointerLeave={resetHeroPointer}
         onPointerMove={handleHeroPointer}
@@ -1187,6 +1139,7 @@ export default function App() {
                   <Link
                     key={key}
                     to={projectCollectionPath(id)}
+                    viewTransition
                     aria-label={`View ${title.toLowerCase()} projects`}
                     aria-keyshortcuts={key}
                     className="project-key relative flex items-center justify-center rounded-[13.338px] shrink-0 size-[160.06px]"
@@ -1303,6 +1256,7 @@ export default function App() {
         className="about-bsod relative shrink-0 w-full"
         data-node-id="348:1926"
         data-name="About"
+        data-section-stop
         ref={aboutRef}
       >
         <div className="bsod-inner">
@@ -1486,6 +1440,7 @@ export default function App() {
         className="contact-section relative shrink-0 w-full"
         data-node-id="348:2018"
         data-name="Contact"
+        data-section-stop
         ref={contactRef}
       >
         <CuttingMat />

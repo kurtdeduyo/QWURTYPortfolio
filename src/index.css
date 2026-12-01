@@ -88,14 +88,39 @@ html:has(.portfolio-root) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.portfolio-root) {
+  html:has([data-scroll-root]:not([data-scroll-settle])) {
     scroll-snap-type: y proximity;
   }
 
-  .portfolio-root > :is(#home, #about, .project-section, #contact) {
+  [data-scroll-root] > :is([data-section-stop], .project-section) {
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
+}
+
+/* Resolve the destination anchor before the router captures the new view. */
+:root:active-view-transition:has([data-scroll-root]) {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: portfolio-page-out 170ms ease-out both;
+  }
+
+  ::view-transition-new(root) {
+    animation: portfolio-page-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes portfolio-page-out {
+  to { opacity: 0; }
+}
+
+@keyframes portfolio-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 .portfolio-root > :is(.project-section, #contact) {
@@ -2024,6 +2049,12 @@ html:has(.portfolio-root) {
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 
   *,
