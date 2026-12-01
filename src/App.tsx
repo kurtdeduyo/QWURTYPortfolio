@@ -10,12 +10,6 @@ import {
 import qrcode from "qrcode-generator"
 import ContactDevice from "./ContactDevice"
 import {
-  aimKeyboardMotion,
-  createKeyboardMotion,
-  releaseKeyboardMotion,
-  stepKeyboardMotion,
-} from "./keyboardMotion"
-import {
   type KeyWeight,
   playKeyTap,
   playShiftChime,
@@ -285,7 +279,10 @@ export default function App() {
   const [soundOn, setSoundOn] = useState(true)
 
   const motion = useRef({
-    ...createKeyboardMotion(),
+    targetX: 0,
+    targetY: 0,
+    x: 0,
+    y: 0,
     dip: 0,
     velocity: 0,
   })
@@ -311,21 +308,15 @@ export default function App() {
   // One animation loop drives keyboard motion, the keyboard-to-nav morph,
   // scroll-linked state and the About "% complete" counter.
   useEffect(() => {
-    const motionPreference = window.matchMedia(
+    const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
-    )
-    const stopMotion = () => {
-      Object.assign(motion.current, createKeyboardMotion(), { dip: 0, velocity: 0 })
-    }
-    const handleVisibility = () => {
-      if (document.hidden) stopMotion()
-    }
+    ).matches
     let frameId = 0
     let lastSection = ""
     let lastNavVisible = false
     let lastPercent = -1
 
-    const frame = (now: number) => {
+    const frame = () => {
       frameId = requestAnimationFrame(frame)
       const hero = heroRef.current
       const shell = keyboardShellRef.current
@@ -349,31 +340,28 @@ export default function App() {
       const m = motion.current
       const settle = 1 - smoothstep(0, 0.12, progress)
 
-      stepKeyboardMotion(m, now)
+      m.x += (m.targetX - m.x) * 0.07
+      m.y += (m.targetY - m.y) * 0.07
       m.velocity += -m.dip * 0.14
       m.velocity *= 0.8
       m.dip += m.velocity
 
-      const live = motionPreference.matches ? 0 : settle
-      const dip = motionPreference.matches ? 0 : m.dip
-      const rotateX = m.x * live + dip * 0.35
-      const rotateY = m.y * live
-      const lift = m.lift * live
-      const translateY = progress * -72 + lift + dip * 2.2
+      const live = reduceMotion ? 0 : settle
+      const rotateX = -m.y * 8 * live + m.dip * 0.35
+      const rotateY = m.x * 10 * live
+      const rotateZ = m.x * 0.9 * live
+      const lift = progress * -72
+      const translateY = lift + m.dip * 2.2
 
-      shell.style.transform = `perspective(1800px) translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${scale})`
-      const shadowScale = Math.max(scale, 0.1)
-      shell.style.setProperty("--shadow-x", `${(-rotateY * 1.5) / shadowScale}px`)
-      shell.style.setProperty(
-        "--shadow-y",
-        `${(rotateX * 0.8 - lift) / shadowScale - dip * 2}px`,
-      )
+      shell.style.transform = `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`
+      shell.style.setProperty("--shadow-x", `${-rotateY * 4}px`)
+      shell.style.setProperty("--shadow-y", `${m.dip * -2}px`)
 
       const heroStyle = hero.style
       heroStyle.setProperty("--kb-scale", scale.toString())
       heroStyle.setProperty("--kb-y", `${translateY}px`)
-      heroStyle.setProperty("--bg-x", `${-m.y * live}px`)
-      heroStyle.setProperty("--bg-y", `${(m.x * 12 / 14) * live}px`)
+      heroStyle.setProperty("--bg-x", `${-m.x * 18 * live}px`)
+      heroStyle.setProperty("--bg-y", `${-m.y * 12 * live}px`)
       heroStyle.setProperty(
         "--top-row-opacity",
         `${1 - smoothstep(0.015, 0.06, progress)}`,
@@ -473,15 +461,7 @@ export default function App() {
     }
 
     frameId = requestAnimationFrame(frame)
-    window.addEventListener("blur", stopMotion)
-    document.addEventListener("visibilitychange", handleVisibility)
-    motionPreference.addEventListener("change", stopMotion)
-    return () => {
-      cancelAnimationFrame(frameId)
-      window.removeEventListener("blur", stopMotion)
-      document.removeEventListener("visibilitychange", handleVisibility)
-      motionPreference.removeEventListener("change", stopMotion)
-    }
+    return () => cancelAnimationFrame(frameId)
   }, [])
 
   const goTo = (section: SectionName) => {
@@ -630,15 +610,17 @@ export default function App() {
   }
 
   const handleHeroPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse") return
+    if (event.pointerType === "touch") return
     const bounds = event.currentTarget.getBoundingClientRect()
     const x = clamp01((event.clientX - bounds.left) / bounds.width)
     const y = clamp01((event.clientY - bounds.top) / bounds.height)
-    aimKeyboardMotion(motion.current, x - 0.5, y - 0.5)
+    motion.current.targetX = x - 0.5
+    motion.current.targetY = y - 0.5
   }
 
   const resetHeroPointer = () => {
-    releaseKeyboardMotion(motion.current)
+    motion.current.targetX = 0
+    motion.current.targetY = 0
   }
 
   const navKeyLabels: Record<SectionName, string> = {
@@ -694,9 +676,7 @@ export default function App() {
         className="hero bg-[#d9d9d9] content-stretch flex flex-col gap-[10px] h-svh min-h-[720px] items-center justify-center overflow-clip relative shrink-0 w-full"
         data-node-id="348:1251"
         data-name="HERO"
-        onPointerEnter={handleHeroPointer}
         onPointerLeave={resetHeroPointer}
-        onPointerCancel={resetHeroPointer}
         onPointerMove={handleHeroPointer}
         ref={heroRef}
         style={
