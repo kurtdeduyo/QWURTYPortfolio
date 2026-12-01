@@ -133,11 +133,25 @@ export function ProjectTitle({
         <a
           className="project-title-link"
           href={href}
-          aria-label={title}
+          aria-label={`${title} (opens in a new tab)`}
           target="_blank"
           rel="noopener noreferrer"
         >
           {content}
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            className={`project-title-link-icon${animate && typedLength !== null ? " invisible" : ""}`}
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M11 3h6v6m0-6-8 8" />
+            <path d="M15 12v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4" />
+          </svg>
         </a>
       ) : content}
     </Heading>
