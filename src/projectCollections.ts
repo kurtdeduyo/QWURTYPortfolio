@@ -49,6 +49,13 @@ const gridAndChaosMockup = (file: string, alt: string): ProjectMedia => ({
   height: 1350,
 })
 
+const isangPirasoLangBoard = (file: string, alt: string): ProjectMedia => ({
+  src: `${import.meta.env.BASE_URL}assets/isang-piraso-lang/${file}.webp`,
+  alt,
+  width: 2560,
+  height: 1440,
+})
+
 const illustrationPiece = (
   file: string,
   alt: string,
@@ -172,6 +179,26 @@ export const PROJECTS_BY_COLLECTION: Record<
           width: 1080,
           height: 1350,
         },
+      ],
+    },
+    {
+      id: "isang-piraso-lang",
+      title: "Isang Piraso Lang",
+      subtitle: "Saka Na Kalendaryo, a 2025 calendar sold one month at a time.",
+      brief:
+        "Challenge Joaquin’s view of Filipino “smallness” by highlighting the strengths and cultural value found within it.",
+      insight: "Some filipinos dont live by the year, we live by the now",
+      bigIdea: {
+        title: "ISANG PIRASO LANG",
+        description:
+          "Reclaiming smallness as a mindful way of living through a single piece-sold calendar, showing how even the simplest acts of care, survival, and choice can be enough.",
+      },
+      role: "Calendar Design, Typography",
+      images: [
+        isangPirasoLangBoard("01-january-to-june", "Six brightly colored calendar cards from January through June, arranged in a staggered row"),
+        isangPirasoLangBoard("02-calendar-packaging", "Saka Na Kalendaryo packaging with a green 2025 date and the words “sold per month”"),
+        isangPirasoLangBoard("03-july-to-december", "Calendar cards from July through December fanned out against a dark background"),
+        isangPirasoLangBoard("04-all-twelve-months", "All twelve illustrated calendar cards on a dark background, arranged in two rows"),
       ],
     },
   ],
