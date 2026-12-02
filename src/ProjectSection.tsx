@@ -199,43 +199,36 @@ export default function ProjectSection({
     >
       <div className="project-spine" data-name="Spine">
         <div className="project-spine-content">
-          <div data-name="Hero Section">
-            {categoryLabel ? (
-              <div className="project-heading">
-                <p className="project-category-label">{categoryLabel}</p>
-                <ProjectTitle title={title} href={titleHref} />
-              </div>
-            ) : (
+          <header className="project-intro" data-name="Hero Section">
+            <div className="project-heading">
+              {categoryLabel && <p className="project-category-label">{categoryLabel}</p>}
               <ProjectTitle title={title} href={titleHref} />
-            )}
+            </div>
             <p className="project-subtitle">{subtitle}</p>
-          </div>
+          </header>
           {(brief || insight || shiftLead || shiftBody) && (
-            <>
-              <div className="project-rule" />
-              <div className="project-details" data-name="Spine Section">
-                {brief && (
-                  <div>
-                    <strong>Brief</strong>
-                    <p>{brief}</p>
-                  </div>
-                )}
-                {insight && (
-                  <div>
-                    <strong>Insight</strong>
-                    <p>{insight}</p>
-                  </div>
-                )}
-                {(shiftLead || shiftBody) && (
-                  <div>
-                    <strong>Shift</strong>
-                    <p>
-                      <b>{shiftLead}</b> {shiftBody}
-                    </p>
-                  </div>
-                )}
-              </div>
-            </>
+            <dl className="project-details" data-name="Spine Section">
+              {brief && (
+                <div>
+                  <dt>Brief</dt>
+                  <dd>{brief}</dd>
+                </div>
+              )}
+              {insight && (
+                <div>
+                  <dt>Insight</dt>
+                  <dd>{insight}</dd>
+                </div>
+              )}
+              {(shiftLead || shiftBody) && (
+                <div>
+                  <dt>Shift</dt>
+                  <dd>
+                    {shiftLead && <strong>{shiftLead}</strong>}{shiftLead && shiftBody && " "}{shiftBody}
+                  </dd>
+                </div>
+              )}
+            </dl>
           )}
           <div className="project-credit-block" data-name="Credits Section">
             <p className="project-meta">
@@ -248,7 +241,7 @@ export default function ProjectSection({
                   <time dateTime={year[1]}>{year[1]}</time>
                 </span>
               )}
-              <strong className="ms-auto">{role}</strong>
+              <strong>{role}</strong>
             </p>
             {credits.length > 0 && (
               <ul className="project-credits" role="list">
@@ -260,16 +253,16 @@ export default function ProjectSection({
                 ))}
               </ul>
             )}
+            {recognition && (
+              <div className="project-recognition">
+                <img {...recognition.stamp} />
+                <p className="project-recognition-label">
+                  <strong>{recognition.label}{recognition.category ? ":" : ""}</strong>
+                  {recognition.category && <span>{recognition.category}</span>}
+                </p>
+              </div>
+            )}
           </div>
-          {recognition && (
-            <div className="project-recognition">
-              <img {...recognition.stamp} />
-              <p className="project-recognition-label">
-                <strong>{recognition.label}{recognition.category ? ":" : ""}</strong>
-                {recognition.category && <span>{recognition.category}</span>}
-              </p>
-            </div>
-          )}
         </div>
       </div>
       <figure className={paired ? "project-visual is-paired" : "project-visual"}>

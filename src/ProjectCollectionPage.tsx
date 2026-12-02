@@ -58,7 +58,7 @@ export default function ProjectCollectionPage() {
               <div className="project-section project-category-empty">
                 <div className="project-spine" data-name="Spine">
                   <div className="project-spine-content">
-                    <div data-name="Hero Section">
+                    <div className="project-intro" data-name="Hero Section">
                       <ProjectTitle title={title} animate={false} />
                       <p className="project-subtitle">No projects yet.</p>
                     </div>
