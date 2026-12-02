@@ -1344,7 +1344,7 @@ export default function App() {
         }}
         role="Art Direction, Brand & UI/UX Designer"
         shift={{
-          title: "Tipo natin, teksto natin",
+          title: "Tipo natin, teksto natin.",
           description: "Connecting Filipino Design Culture and Philippine Languages.",
         }}
         subtitle="Web-based Resource for Filipino Typography Practice"
@@ -1374,7 +1374,7 @@ export default function App() {
         insight="We put off talking about death until a lamay gives us a reason to confront it."
         role="Art Direction, Brand and Layout Design"
         shift={{
-          title: "Pag-usapan bago paglamayan",
+          title: "Pag-usapan bago paglamayan.",
           description:
             "Shifting conversations about death to the moments when families can still prepare for it together.",
         }}
@@ -1403,7 +1403,7 @@ export default function App() {
         insight="Campus has reasons to celebrate, but no drink of its own."
         role="Art Direction, Brand and Packaging Design"
         shift={{
-          title: "A whole new campus spirit",
+          title: "A whole new campus spirit.",
           description: "A fresh take on campus drinking through playful, alcohol-free mocktails.",
         }}
         subtitle="A campus mocktail brand reimagining student drinking culture."
@@ -1425,7 +1425,7 @@ export default function App() {
         insight="We express who we are through what we choose to share, and music is no exception."
         role="Art Direction, Product Design"
         shift={{
-          title: "Curate who you are",
+          title: "Curate who you are.",
           description:
             "Turning the act of choosing and sharing songs into a way of expressing yourself through music.",
         }}

@@ -154,7 +154,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       brief: "Experiment with different approaches to visual composition.",
       insight: "Sometimes, breaking the pattern is what makes you notice it in the first place.",
       shift: {
-        title: "Woven in Grid & Chaos",
+        title: "Woven in Grid & Chaos.",
         description:
           "Taking the familiar structure of a grid and turning it on its head through a woven poster. A mix of order, disruption, and unexpected combinations that find their own way of working together.",
       },
@@ -188,7 +188,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       brief: "Create a personal manifesto that reflects your creative values, principles, and aspirations.",
       insight: "I'm still figuring out who I am, but every time I create, I get to express a little more of it.",
       shift: {
-        title: "Simply, I Create.",
+        title: "Simply, I create.",
         description:
           "A personal manifesto exploring the values, experiences, and intentions that shape who I am and the creative I aspire to become.",
       },
@@ -260,7 +260,7 @@ export const PROJECTS_BY_COLLECTION: Record<
         "Challenge Joaquin’s view of Filipino “smallness” by highlighting the strengths and cultural value found within it.",
       insight: "Some filipinos dont live by the year, we live by the now",
       shift: {
-        title: "Isang piraso lang",
+        title: "Isang piraso lang.",
         description:
           "Reclaiming smallness as a mindful way of living through a single piece-sold calendar, showing how even the simplest acts of care, survival, and choice can be enough.",
       },
@@ -362,7 +362,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       brief: "Refresh the comics organization’s event identity with a futuristic visual direction.",
       insight: "Every new chapter brings an opportunity to explore new possibilities.",
       shift: {
-        title: "Code-GA",
+        title: "Code-GA.",
         description:
           "A fresh visual identity that marks a new era for the organization, reimagining its comic book roots through a futuristic lens.",
       },
