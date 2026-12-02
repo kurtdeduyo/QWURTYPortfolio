@@ -119,6 +119,13 @@ export const PROJECTS_BY_COLLECTION: Record<
       title: "Grid & Chaos",
       subtitle:
         "Grid & Chaos explores what happens when structure and spontaneity come together. Expressed through a woven poster, the design plays with grids, typography, images, and unexpected combinations. It's about bringing together things that seem out of place and seeing how they work as one.",
+      brief: "Experiment with different approaches to visual composition.",
+      insight: "Sometimes, breaking the pattern is what makes you notice it in the first place.",
+      bigIdea: {
+        title: "GRID & CHAOS.",
+        description:
+          "Taking the familiar structure of a grid and turning it on its head through a woven poster. A mix of order, disruption, and unexpected combinations that find their own way of working together.",
+      },
       year: "2025",
       role: "Poster Design, Typography",
       images: [
