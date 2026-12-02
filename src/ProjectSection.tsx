@@ -24,7 +24,13 @@ export type ProjectSectionProps = {
   role: string
   credits?: ReadonlyArray<{ label: string; names: string }>
   images: readonly ProjectMedia[]
-  video?: { src: string; poster: string; label: string; width: number; height: number }
+  video?: {
+    sources: readonly { src: string; type: string }[]
+    poster: string
+    label: string
+    width: number
+    height: number
+  }
   imageLayout?: "paired"
   prioritizeCover?: boolean
   visualLeft?: boolean
@@ -281,6 +287,7 @@ export default function ProjectSection({
       <figure className={`project-visual${paired ? " is-paired" : ""}${video ? " is-video" : ""}`}>
         {video && (
           <video
+            key={video.sources[0]?.src}
             aria-label={video.label}
             controls
             playsInline
@@ -288,8 +295,11 @@ export default function ProjectSection({
             poster={video.poster}
             width={video.width}
             height={video.height}
-            src={video.src}
-          />
+          >
+            {video.sources.map(({ src, type }) => (
+              <source key={src} src={src} type={type} />
+            ))}
+          </video>
         )}
         {paired
           ? Array.from({ length: Math.ceil(artwork.length / 2) }, (_, row) => (

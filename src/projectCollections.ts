@@ -211,11 +211,20 @@ export const PROJECTS_BY_COLLECTION: Record<
       role: "Kinetic Typography",
       images: [],
       video: {
-        src: `${import.meta.env.BASE_URL}assets/loonatic/loonatic.mp4`,
+        sources: [
+          {
+            src: `${import.meta.env.BASE_URL}assets/loonatic/loonatic-hd.webm`,
+            type: 'video/webm; codecs="av01.0.08M.08, opus"',
+          },
+          {
+            src: `${import.meta.env.BASE_URL}assets/loonatic/loonatic.mp4`,
+            type: "video/mp4",
+          },
+        ],
         poster: `${import.meta.env.BASE_URL}assets/loonatic/loonatic-poster.webp`,
         label: "LOONATIC kinetic typography video set to music by LOONA Odd Eye Circle",
-        width: 960,
-        height: 540,
+        width: 1920,
+        height: 1080,
       },
     },
   ],
