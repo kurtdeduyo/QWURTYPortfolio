@@ -102,8 +102,8 @@ export const PROJECTS_BY_COLLECTION: Record<
         "Consider this my 2025 highlight reel, minus the actual highlights. A little archive of places, people, projects, and moments that made their way into the year. Basically, 2025 as I remember it.",
       brief: "A personal visual year-end recap documenting the moments, and little things that made up 2025.",
       insight: "Not everything worth keeping needs to stay digital.",
-      bigIdea: {
-        title: "FILED UNDER 2025.",
+      shift: {
+        title: "Filed under 2025.",
         description:
           "A year-end archive that takes things beyond the screen. Bringing together printed photos, handwritten notes, and little keepsakes in a format worth holding onto.",
       },
@@ -129,8 +129,8 @@ export const PROJECTS_BY_COLLECTION: Record<
         "Grid & Chaos explores what happens when structure and spontaneity come together. Expressed through a woven poster, the design plays with grids, typography, images, and unexpected combinations. It's about bringing together things that seem out of place and seeing how they work as one.",
       brief: "Experiment with different approaches to visual composition.",
       insight: "Sometimes, breaking the pattern is what makes you notice it in the first place.",
-      bigIdea: {
-        title: "Woven In Grid & Chaos",
+      shift: {
+        title: "Woven in Grid & Chaos",
         description:
           "Taking the familiar structure of a grid and turning it on its head through a woven poster. A mix of order, disruption, and unexpected combinations that find their own way of working together.",
       },
@@ -165,8 +165,8 @@ export const PROJECTS_BY_COLLECTION: Record<
       brief: "Explore the relationship between digital and analog through a visual design experiment.",
       insight:
         "We can love the convenience of the digital world while still finding joy in things we can touch, collect, and make by hand.",
-      bigIdea: {
-        title: "ON MY PUTER.",
+      shift: {
+        title: "On my puter.",
         description:
           "Reimagining the familiar computer desktop through an analog lens, bringing together digital elements, physical objects, and the charm of making things by hand.",
       },
@@ -188,8 +188,8 @@ export const PROJECTS_BY_COLLECTION: Record<
       brief:
         "Challenge Joaquin’s view of Filipino “smallness” by highlighting the strengths and cultural value found within it.",
       insight: "Some filipinos dont live by the year, we live by the now",
-      bigIdea: {
-        title: "ISANG PIRASO LANG",
+      shift: {
+        title: "Isang piraso lang",
         description:
           "Reclaiming smallness as a mindful way of living through a single piece-sold calendar, showing how even the simplest acts of care, survival, and choice can be enough.",
       },
@@ -266,8 +266,8 @@ export const PROJECTS_BY_COLLECTION: Record<
         "Rebrand Herani, a DIY hair color brand, with an identity that reflects self-expression and the freedom to experiment with color.",
       insight:
         "Hair color is more than changing how you look. It's a way to play around with who you want to be.",
-      bigIdea: {
-        title: "DYE IT LOUD.",
+      shift: {
+        title: "Dye it loud.",
         description:
           "A vibrant identity that celebrates the freedom to experiment, mix and match shades, and create a look that's entirely your own.",
       },

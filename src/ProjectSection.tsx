@@ -17,9 +17,7 @@ export type ProjectSectionProps = {
   recognition?: { label: string; category?: string; stamp: ProjectMedia }
   brief?: string
   insight?: string
-  bigIdea?: { title: string; description: string }
-  shiftLead?: string
-  shiftBody?: string
+  shift?: { title: string; description: string }
   year?: string | readonly [start: string, end: string]
   role: string
   credits?: ReadonlyArray<{ label: string; names: string }>
@@ -176,9 +174,7 @@ export default function ProjectSection({
   recognition,
   brief,
   insight,
-  bigIdea,
-  shiftLead,
-  shiftBody,
+  shift,
   year,
   role,
   credits = [],
@@ -216,7 +212,7 @@ export default function ProjectSection({
             </div>
             <p className="project-subtitle">{subtitle}</p>
           </header>
-          {(brief || insight || bigIdea || shiftLead || shiftBody) && (
+          {(brief || insight || shift) && (
             <dl className="project-details" data-name="Spine Section">
               {brief && (
                 <div>
@@ -230,20 +226,12 @@ export default function ProjectSection({
                   <dd>{insight}</dd>
                 </div>
               )}
-              {bigIdea && (
-                <div>
-                  <dt>Big Idea</dt>
-                  <dd>
-                    <strong>{bigIdea.title}</strong>
-                    <p className="mt-1">{bigIdea.description}</p>
-                  </dd>
-                </div>
-              )}
-              {(shiftLead || shiftBody) && (
+              {shift && (
                 <div>
                   <dt>Shift</dt>
                   <dd>
-                    {shiftLead && <strong>{shiftLead}</strong>}{shiftLead && shiftBody && " "}{shiftBody}
+                    <strong>{shift.title}</strong>
+                    <p className="mt-1">{shift.description}</p>
                   </dd>
                 </div>
               )}
