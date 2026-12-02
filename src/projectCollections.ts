@@ -90,6 +90,18 @@ const heraniBoard = (
   height,
 })
 
+const newBeginningsBoard = (
+  file: string,
+  alt: string,
+  width: number,
+  height: number,
+): ProjectMedia => ({
+  src: `${import.meta.env.BASE_URL}assets/new-beginnings/${file}.webp`,
+  alt,
+  width,
+  height,
+})
+
 export const PROJECTS_BY_COLLECTION: Record<
   ProjectCollection["id"],
   readonly ProjectSectionProps[]
@@ -306,6 +318,64 @@ export const PROJECTS_BY_COLLECTION: Record<
           "07-mixing-tools",
           "A mixing palette and applicator brushes resting inside the open Herani kit",
           1500,
+        ),
+      ],
+    },
+    {
+      id: "new-beginnings",
+      title: "New Beginnings",
+      subtitle: "A futuristic event identity for Pixel Hive’s General Assembly.",
+      brief: "Refresh the comics organization’s event identity with a futuristic visual direction.",
+      insight: "Every new chapter brings an opportunity to explore new possibilities.",
+      shift: {
+        title: "New beginnings.",
+        description:
+          "A fresh visual identity that marks a new era for the organization, reimagining its comic book roots through a futuristic lens.",
+      },
+      year: "2024",
+      role: "Event Identity, Graphic Design",
+      images: [
+        newBeginningsBoard(
+          "01-event-cover",
+          "New Beginnings event cover with a yellow wordmark and colorful honeycomb outlines",
+          1920,
+          1080,
+        ),
+        newBeginningsBoard(
+          "02-wordmark-and-emblem",
+          "Cyan New Beginnings wordmark and orange Pixel Hive emblem against contrasting gradients",
+          2408,
+          915,
+        ),
+        newBeginningsBoard(
+          "03-event-and-characters",
+          "General Assembly event poster paired with two illustrated characters in bright futuristic suits",
+          2175,
+          1350,
+        ),
+        newBeginningsBoard(
+          "04-color-palette",
+          "Eight event color swatches with hex codes, led by bright yellow",
+          2408,
+          1099,
+        ),
+        newBeginningsBoard(
+          "05-event-reminder",
+          "Yellow halftone reminder reading “Code GA: Starting now”",
+          1116,
+          1116,
+        ),
+        newBeginningsBoard(
+          "06-typography",
+          "Typography board comparing Golden Circle headlines with Inter Tight body text",
+          2408,
+          1099,
+        ),
+        newBeginningsBoard(
+          "07-welcome-to-the-hive",
+          "Four-panel Welcome to the Hive announcement with new member lists in orange frames",
+          2796,
+          2800,
         ),
       ],
     },
