@@ -170,6 +170,28 @@ export const PROJECTS_BY_COLLECTION: Record<
       ],
     },
     {
+      id: "simply-i-create",
+      title: "Simply, I Create",
+      subtitle: "A personal manifesto in portraits and handwritten notes.",
+      brief: "Create a personal manifesto that reflects your creative values, principles, and aspirations.",
+      insight: "I'm still figuring out who I am, but every time I create, I get to express a little more of it.",
+      shift: {
+        title: "Simply, I Create.",
+        description:
+          "A personal manifesto exploring the values, experiences, and intentions that shape who I am and the creative I aspire to become.",
+      },
+      year: "2025",
+      role: "Graphic Design",
+      images: [
+        {
+          src: `${import.meta.env.BASE_URL}assets/simply-i-create/manifesto.webp`,
+          alt: "Two orange folders on a cutting mat: a clipped portrait collage titled Simply, I Create and a handwritten manifesto of principles, practices, and promises",
+          width: 3261,
+          height: 2100,
+        },
+      ],
+    },
+    {
       id: "on-my-putte",
       title: "On My Puter",
       subtitle:
@@ -191,27 +213,6 @@ export const PROJECTS_BY_COLLECTION: Record<
           width: 1080,
           height: 1350,
         },
-      ],
-    },
-    {
-      id: "isang-piraso-lang",
-      title: "Saka Na Kalendaryo",
-      subtitle: "A 2025 calendar sold one month at a time.",
-      brief:
-        "Challenge Joaquin’s view of Filipino “smallness” by highlighting the strengths and cultural value found within it.",
-      insight: "Some filipinos dont live by the year, we live by the now",
-      shift: {
-        title: "Isang piraso lang",
-        description:
-          "Reclaiming smallness as a mindful way of living through a single piece-sold calendar, showing how even the simplest acts of care, survival, and choice can be enough.",
-      },
-      year: "2024",
-      role: "Calendar Design, Typography",
-      images: [
-        isangPirasoLangBoard("01-january-to-june", "Six brightly colored calendar cards from January through June, arranged in a staggered row"),
-        isangPirasoLangBoard("02-calendar-packaging", "Saka Na Kalendaryo packaging with a green 2025 date and the words “sold per month”"),
-        isangPirasoLangBoard("03-july-to-december", "Calendar cards from July through December fanned out against a dark background"),
-        isangPirasoLangBoard("04-all-twelve-months", "All twelve illustrated calendar cards on a dark background, arranged in two rows"),
       ],
     },
     {
@@ -240,25 +241,24 @@ export const PROJECTS_BY_COLLECTION: Record<
       },
     },
     {
-      id: "simply-i-create",
-      title: "Simply, I Create",
-      subtitle: "A personal manifesto in portraits and handwritten notes.",
-      brief: "Create a personal manifesto that reflects your creative values, principles, and aspirations.",
-      insight: "I'm still figuring out who I am, but every time I create, I get to express a little more of it.",
+      id: "isang-piraso-lang",
+      title: "Saka Na Kalendaryo",
+      subtitle: "A 2025 calendar sold one month at a time.",
+      brief:
+        "Challenge Joaquin’s view of Filipino “smallness” by highlighting the strengths and cultural value found within it.",
+      insight: "Some filipinos dont live by the year, we live by the now",
       shift: {
-        title: "Simply, I Create.",
+        title: "Isang piraso lang",
         description:
-          "A personal manifesto exploring the values, experiences, and intentions that shape who I am and the creative I aspire to become.",
+          "Reclaiming smallness as a mindful way of living through a single piece-sold calendar, showing how even the simplest acts of care, survival, and choice can be enough.",
       },
-      year: "2025",
-      role: "Graphic Design",
+      year: "2024",
+      role: "Calendar Design, Typography",
       images: [
-        {
-          src: `${import.meta.env.BASE_URL}assets/simply-i-create/manifesto.webp`,
-          alt: "Two orange folders on a cutting mat: a clipped portrait collage titled Simply, I Create and a handwritten manifesto of principles, practices, and promises",
-          width: 3261,
-          height: 2100,
-        },
+        isangPirasoLangBoard("01-january-to-june", "Six brightly colored calendar cards from January through June, arranged in a staggered row"),
+        isangPirasoLangBoard("02-calendar-packaging", "Saka Na Kalendaryo packaging with a green 2025 date and the words “sold per month”"),
+        isangPirasoLangBoard("03-july-to-december", "Calendar cards from July through December fanned out against a dark background"),
+        isangPirasoLangBoard("04-all-twelve-months", "All twelve illustrated calendar cards on a dark background, arranged in two rows"),
       ],
     },
   ],

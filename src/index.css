@@ -1346,6 +1346,10 @@ html:has(.portfolio-root) {
   background: #e8e8e6;
 }
 
+#simply-i-create > .project-visual {
+  align-self: center;
+}
+
 .project-visual.is-video {
   display: grid;
   align-items: center;
