@@ -93,6 +93,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       title: "2025 Year Log",
       subtitle:
         "Consider this my 2025 highlight reel, minus the actual highlights. A little archive of places, people, projects, and moments that made their way into the year. Basically, 2025 as I remember it.",
+      brief: "A personal visual year-end recap documenting the moments, and little things that made up 2025.",
       insight: "Not everything worth keeping needs to stay digital.",
       bigIdea: {
         title: "FILED UNDER 2025.",
