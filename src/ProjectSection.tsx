@@ -14,7 +14,7 @@ export type ProjectSectionProps = {
   titleHref?: string
   categoryLabel?: string
   subtitle: string
-  recognition?: { label: string; stamp: ProjectMedia }
+  recognition?: { label: string; category?: string; stamp: ProjectMedia }
   brief?: string
   insight?: string
   shiftLead?: string
@@ -264,7 +264,10 @@ export default function ProjectSection({
           {recognition && (
             <div className="project-recognition">
               <img {...recognition.stamp} />
-              <span>{recognition.label}</span>
+              <p className="project-recognition-label">
+                <strong>{recognition.label}{recognition.category ? ":" : ""}</strong>
+                {recognition.category && <span>{recognition.category}</span>}
+              </p>
             </div>
           )}
         </div>

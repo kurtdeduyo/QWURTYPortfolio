@@ -1333,7 +1333,8 @@ export default function App() {
         ]}
         insight="We put Filipino culture into the way our type looks, but not always into the words it speaks."
         recognition={{
-          label: "Top Capstone: Interactive Design Category",
+          label: "Top Capstone",
+          category: "Interactive Design Category",
           stamp: {
             src: `${assetPathPrefix}/ciit-capstone-stamp.png`,
             alt: "CIIT College of Innovation and Integrated Technology",

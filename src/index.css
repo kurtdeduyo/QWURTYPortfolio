@@ -1228,23 +1228,34 @@ html:has(.portfolio-root) {
 }
 
 .project-recognition {
-  display: flex;
+  display: grid;
+  grid-template-columns: min(40%, 176px) minmax(0, 1fr);
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 14px;
+  gap: clamp(8px, 2vw, 14px);
   color: #3d3a37;
   font-size: 0.8125rem;
-  font-weight: 600;
+  line-height: 1.35;
 }
 
 .project-recognition img {
-  width: clamp(142px, 15vw, 190px);
+  width: 100%;
   height: auto;
 }
 
-.project-recognition span {
-  padding-inline-start: 12px;
+.project-recognition-label {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: clamp(7px, 1.5vw, 12px);
   border-inline-start: 2px solid var(--project-caret-color, var(--orange));
+}
+
+.project-recognition-label strong {
+  font-weight: 600;
+}
+
+.project-recognition-label span {
+  color: #656565;
+  font-size: 0.75rem;
 }
 
 .project-rule {
