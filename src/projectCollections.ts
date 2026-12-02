@@ -239,6 +239,28 @@ export const PROJECTS_BY_COLLECTION: Record<
         height: 1080,
       },
     },
+    {
+      id: "simply-i-create",
+      title: "Simply, I Create",
+      subtitle: "A personal manifesto in portraits and handwritten notes.",
+      brief: "Create a personal manifesto that reflects your creative values, principles, and aspirations.",
+      insight: "I'm still figuring out who I am, but every time I create, I get to express a little more of it.",
+      shift: {
+        title: "Simply, I Create.",
+        description:
+          "A personal manifesto exploring the values, experiences, and intentions that shape who I am and the creative I aspire to become.",
+      },
+      year: "2025",
+      role: "Graphic Design",
+      images: [
+        {
+          src: `${import.meta.env.BASE_URL}assets/simply-i-create/manifesto.webp`,
+          alt: "Two orange folders on a cutting mat: a clipped portrait collage titled Simply, I Create and a handwritten manifesto of principles, practices, and promises",
+          width: 3261,
+          height: 2100,
+        },
+      ],
+    },
   ],
   illustration: [
     {
