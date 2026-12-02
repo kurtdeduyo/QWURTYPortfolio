@@ -29,7 +29,7 @@ export type ProjectSectionProps = {
     width: number
     height: number
   }
-  imageLayout?: "paired"
+  imageLayout?: "paired" | "cover-and-paired"
   prioritizeCover?: boolean
   visualLeft?: boolean
 }
@@ -184,7 +184,8 @@ export default function ProjectSection({
   prioritizeCover = false,
   visualLeft = false,
 }: ProjectSectionProps) {
-  const paired = imageLayout === "paired"
+  const paired = imageLayout === "paired" || imageLayout === "cover-and-paired"
+  const coverCount = imageLayout === "cover-and-paired" ? 1 : 0
   const artwork = images.map(({ src, alt, width, height }, index) => (
     <img
       key={src}
@@ -192,7 +193,7 @@ export default function ProjectSection({
       width={width}
       height={height}
       loading={prioritizeCover && index === 0 ? "eager" : "lazy"}
-      style={paired && width && height ? { flexGrow: width / height } : undefined}
+      style={paired && index >= coverCount && width && height ? { flexGrow: width / height } : undefined}
       src={src}
     />
   ))
@@ -289,13 +290,19 @@ export default function ProjectSection({
             ))}
           </video>
         )}
-        {paired
-          ? Array.from({ length: Math.ceil(artwork.length / 2) }, (_, row) => (
-              <div className="project-visual-row" key={images[row * 2].src}>
-                {artwork.slice(row * 2, row * 2 + 2)}
-              </div>
-            ))
-          : artwork}
+        {paired ? (
+          <>
+            {coverCount > 0 && artwork[0]}
+            {Array.from({ length: Math.ceil((artwork.length - coverCount) / 2) }, (_, row) => {
+              const start = coverCount + row * 2
+              return (
+                <div className="project-visual-row" key={images[start].src}>
+                  {artwork.slice(start, start + 2)}
+                </div>
+              )
+            })}
+          </>
+        ) : artwork}
       </figure>
     </section>
   )

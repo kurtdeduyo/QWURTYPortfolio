@@ -108,7 +108,7 @@ const honeyconGraphic = (
   width = 1920,
   height = 1920,
 ): ProjectMedia => ({
-  src: `${import.meta.env.BASE_URL}assets/pxh-honeycon/${file}.jpg`,
+  src: `${import.meta.env.BASE_URL}assets/pxh-honeycon/${file}`,
   alt,
   width,
   height,
@@ -426,31 +426,44 @@ export const PROJECTS_BY_COLLECTION: Record<
       },
       year: "2025",
       role: "Event Identity, Graphic Design",
+      imageLayout: "cover-and-paired",
       images: [
         honeyconGraphic(
-          "01-event-banner",
-          "Honeycon: Flowers and Thorns banner with a gilded bee crest and event dates July 14–16, 2025",
-          1620,
-          2025,
+          "banner.webp",
+          "Wide Honeycon: Flowers and Thorns banner with a gilded bee crest and blackletter wordmark on parchment",
+          1920,
+          711,
         ),
         honeyconGraphic(
-          "02-guest-artists",
+          "flowers-spotlight.webp",
+          "Delicate as a Flower spotlight with a pink tulip, gold bee, and an illustrated letter about rebirth",
+        ),
+        honeyconGraphic(
+          "thorns-spotlight.webp",
+          "A Thorn By My Side spotlight with a copper bee, dark envelopes, and a letter about growing through adversity",
+        ),
+        honeyconGraphic(
+          "pixel-hive-emblem.webp",
+          "Gold Pixel Hive monogram inside a hexagonal seal over textured parchment",
+        ),
+        honeyconGraphic(
+          "02-guest-artists.jpg",
           "Guest Artists announcement in red blackletter over a faint castle illustration",
         ),
         honeyconGraphic(
-          "03-flowers-artist",
+          "03-flowers-artist.jpg",
           "AWORKOFKART guest artist graphic with a glowing portrait framed by pink roses and a golden bee",
         ),
         honeyconGraphic(
-          "04-thorns-artist",
+          "04-thorns-artist.jpg",
           "Vexpyra guest artist graphic with jagged white lettering framed by dark briars and a copper bee",
         ),
         honeyconGraphic(
-          "05-comics-contest",
+          "05-comics-contest.jpg",
           "Think Outside the Panel, a four-panel comics contest poster with red lettering over a wax-seal motif",
         ),
         honeyconGraphic(
-          "06-contest-description",
+          "06-contest-description.jpg",
           "Contest prompt inviting artists to push the boundaries of the four-panel comics format",
         ),
       ],
