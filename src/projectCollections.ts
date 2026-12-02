@@ -323,7 +323,7 @@ export const PROJECTS_BY_COLLECTION: Record<
     },
     {
       id: "new-beginnings",
-      title: "New Beeginnings",
+      title: "PXH New Beeginnings 2025",
       subtitle: "A futuristic event identity for Pixel Hive’s General Assembly.",
       brief: "Refresh the comics organization’s event identity with a futuristic visual direction.",
       insight: "Every new chapter brings an opportunity to explore new possibilities.",
@@ -332,7 +332,7 @@ export const PROJECTS_BY_COLLECTION: Record<
         description:
           "A fresh visual identity that marks a new era for the organization, reimagining its comic book roots through a futuristic lens.",
       },
-      year: "2024",
+      year: "2025",
       role: "Event Identity, Graphic Design",
       images: [
         newBeginningsBoard(
