@@ -209,6 +209,15 @@ export const PROJECTS_BY_COLLECTION: Record<
       title: "Herani",
       subtitle:
         "A rebrand for Herani, a DIY hair color brand, built around the freedom to experiment. Through vibrant gradients, playful forms, and rounded typography, the identity captures the expressive side of hair color. The packaging takes this a step further, encouraging users to mix and match shades and create colors of their own. Made for those who aren't afraid to dye it loud.",
+      brief:
+        "Rebrand Herani, a DIY hair color brand, with an identity that reflects self-expression and the freedom to experiment with color.",
+      insight:
+        "Hair color is more than changing how you look. It's a way to play around with who you want to be.",
+      bigIdea: {
+        title: "DYE IT LOUD.",
+        description:
+          "A vibrant identity that celebrates the freedom to experiment, mix and match shades, and create a look that's entirely your own.",
+      },
       year: "2026",
       role: "Brand Identity, Packaging Design",
       images: [
