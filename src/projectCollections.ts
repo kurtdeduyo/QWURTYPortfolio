@@ -155,6 +155,14 @@ export const PROJECTS_BY_COLLECTION: Record<
       title: "On My Puter",
       subtitle:
         "Inspired by the things I love about both worlds, On My Puter brings together technology, physical objects, and the charm of making things by hand. Reimagining the digital workspace through an analog lens, with a touch of old-school nostalgia.",
+      brief: "Explore the relationship between digital and analog through a visual design experiment.",
+      insight:
+        "We can love the convenience of the digital world while still finding joy in things we can touch, collect, and make by hand.",
+      bigIdea: {
+        title: "ON MY PUTER.",
+        description:
+          "Reimagining the familiar computer desktop through an analog lens, bringing together digital elements, physical objects, and the charm of making things by hand.",
+      },
       year: "2026",
       role: "Graphic Design, Digital Illustration",
       images: [
