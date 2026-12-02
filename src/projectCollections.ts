@@ -323,12 +323,12 @@ export const PROJECTS_BY_COLLECTION: Record<
     },
     {
       id: "new-beginnings",
-      title: "New Beginnings",
+      title: "New Beeginnings",
       subtitle: "A futuristic event identity for Pixel Hive’s General Assembly.",
       brief: "Refresh the comics organization’s event identity with a futuristic visual direction.",
       insight: "Every new chapter brings an opportunity to explore new possibilities.",
       shift: {
-        title: "New beginnings.",
+        title: "New beeginnings.",
         description:
           "A fresh visual identity that marks a new era for the organization, reimagining its comic book roots through a futuristic lens.",
       },
@@ -337,27 +337,27 @@ export const PROJECTS_BY_COLLECTION: Record<
       images: [
         newBeginningsBoard(
           "01-event-cover",
-          "New Beginnings event cover with a yellow wordmark and colorful honeycomb outlines",
+          "New Beeginnings event cover with a yellow wordmark and colorful honeycomb outlines",
           1920,
           1080,
         ),
         newBeginningsBoard(
           "02-wordmark-and-emblem",
-          "Cyan New Beginnings wordmark and orange Pixel Hive emblem against contrasting gradients",
+          "Cyan New Beeginnings wordmark and orange Pixel Hive emblem against contrasting gradients",
           2408,
           915,
-        ),
-        newBeginningsBoard(
-          "03-event-and-characters",
-          "General Assembly event poster paired with two illustrated characters in bright futuristic suits",
-          2175,
-          1350,
         ),
         newBeginningsBoard(
           "04-color-palette",
           "Eight event color swatches with hex codes, led by bright yellow",
           2408,
           1099,
+        ),
+        newBeginningsBoard(
+          "03-event-and-characters",
+          "General Assembly event poster paired with two illustrated characters in bright futuristic suits",
+          2175,
+          1350,
         ),
         newBeginningsBoard(
           "05-event-reminder",
