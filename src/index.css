@@ -1239,8 +1239,9 @@ html:has(.portfolio-root) {
   display: grid;
   grid-template-columns: min(37%, 164px) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(10px, 2vw, 16px);
-  padding-block-start: 12px;
+  gap: clamp(13px, 2.2vw, 20px);
+  margin-block-start: 6px;
+  padding-block-start: clamp(16px, 2vw, 20px);
   border-block-start: 1px solid var(--spine-rule);
   color: #343434;
   font-size: 0.8125rem;
@@ -1254,8 +1255,8 @@ html:has(.portfolio-root) {
 
 .project-recognition-label {
   display: grid;
-  gap: 2px;
-  padding-inline-start: clamp(7px, 1.5vw, 12px);
+  gap: 4px;
+  padding-inline-start: clamp(9px, 1.5vw, 15px);
   border-inline-start: 2px solid var(--project-caret-color, var(--orange));
 }
 
