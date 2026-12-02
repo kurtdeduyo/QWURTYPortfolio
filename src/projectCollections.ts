@@ -130,7 +130,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       brief: "Experiment with different approaches to visual composition.",
       insight: "Sometimes, breaking the pattern is what makes you notice it in the first place.",
       bigIdea: {
-        title: "GRID & CHAOS.",
+        title: "Woven In Grid & Chaos",
         description:
           "Taking the familiar structure of a grid and turning it on its head through a woven poster. A mix of order, disruption, and unexpected combinations that find their own way of working together.",
       },
@@ -183,8 +183,8 @@ export const PROJECTS_BY_COLLECTION: Record<
     },
     {
       id: "isang-piraso-lang",
-      title: "Isang Piraso Lang",
-      subtitle: "Saka Na Kalendaryo, a 2025 calendar sold one month at a time.",
+      title: "Saka Na Kalendaryo",
+      subtitle: "A 2025 calendar sold one month at a time.",
       brief:
         "Challenge Joaquin’s view of Filipino “smallness” by highlighting the strengths and cultural value found within it.",
       insight: "Some filipinos dont live by the year, we live by the now",
@@ -193,6 +193,7 @@ export const PROJECTS_BY_COLLECTION: Record<
         description:
           "Reclaiming smallness as a mindful way of living through a single piece-sold calendar, showing how even the simplest acts of care, survival, and choice can be enough.",
       },
+      year: "2024",
       role: "Calendar Design, Typography",
       images: [
         isangPirasoLangBoard("01-january-to-june", "Six brightly colored calendar cards from January through June, arranged in a staggered row"),
