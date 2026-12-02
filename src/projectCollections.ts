@@ -426,13 +426,20 @@ export const PROJECTS_BY_COLLECTION: Record<
       },
       year: "2025",
       role: "Event Identity, Graphic Design",
-      imageLayout: "cover-and-paired",
+      imageLayout: "paired",
+      fullWidthImageCount: 2,
       images: [
         honeyconGraphic(
           "banner.webp",
           "Wide Honeycon: Flowers and Thorns banner with a gilded bee crest and blackletter wordmark on parchment",
           1920,
           711,
+        ),
+        honeyconGraphic(
+          "01-event-banner.jpg",
+          "Main Honeycon poster with a gilded bee crest, July 14–16, 2025 dates, and the Interweave Campus venue",
+          1620,
+          2025,
         ),
         honeyconGraphic(
           "flowers-spotlight.webp",
