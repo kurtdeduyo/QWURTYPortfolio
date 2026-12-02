@@ -328,7 +328,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       brief: "Refresh the comics organization’s event identity with a futuristic visual direction.",
       insight: "Every new chapter brings an opportunity to explore new possibilities.",
       shift: {
-        title: "New beeginnings.",
+        title: "Code-GA",
         description:
           "A fresh visual identity that marks a new era for the organization, reimagining its comic book roots through a futuristic lens.",
       },
