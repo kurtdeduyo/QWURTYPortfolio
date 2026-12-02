@@ -202,6 +202,22 @@ export const PROJECTS_BY_COLLECTION: Record<
         isangPirasoLangBoard("04-all-twelve-months", "All twelve illustrated calendar cards on a dark background, arranged in two rows"),
       ],
     },
+    {
+      id: "loonatic",
+      title: "LOONATIC",
+      subtitle:
+        "A kinetic typography piece for “LOONATIC” by LOONA Odd Eye Circle, translating the song’s quirky, dreamlike sound into moving type. Through playful letter distortions, shifting layouts, and rhythmic transitions.",
+      year: "2024",
+      role: "Kinetic Typography",
+      images: [],
+      video: {
+        src: `${import.meta.env.BASE_URL}assets/loonatic/loonatic.mp4`,
+        poster: `${import.meta.env.BASE_URL}assets/loonatic/loonatic-poster.webp`,
+        label: "LOONATIC kinetic typography video set to music by LOONA Odd Eye Circle",
+        width: 960,
+        height: 540,
+      },
+    },
   ],
   illustration: [
     {

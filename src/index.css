@@ -1346,7 +1346,13 @@ html:has(.portfolio-root) {
   background: #e8e8e6;
 }
 
-.project-visual img {
+.project-visual.is-video {
+  display: grid;
+  align-items: center;
+  align-self: stretch;
+}
+
+.project-visual :is(img, video) {
   display: block;
   width: 100%;
   height: auto;
