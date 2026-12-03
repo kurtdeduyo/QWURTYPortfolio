@@ -12,7 +12,6 @@ import { Link, useNavigate } from "react-router"
 import ContactDevice from "./ContactDevice"
 import ProjectSection from "./ProjectSection"
 import { POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
-import { useSectionSettling } from "./useSectionSettling"
 import {
   type KeyWeight,
   isSoundEnabled,
@@ -280,7 +279,6 @@ function CuttingMat({ nodeId }: { nodeId?: string }) {
 
 export default function App() {
   const navigate = useNavigate()
-  const portfolioRef = useRef<HTMLDivElement>(null)
   const heroRef = useRef<HTMLDivElement>(null)
   const keyboardShellRef = useRef<HTMLDivElement>(null)
   const navRef = useRef<HTMLElement>(null)
@@ -318,8 +316,6 @@ export default function App() {
   useEffect(() => {
     setSoundEnabled(soundOn)
   }, [soundOn])
-
-  useSectionSettling(portfolioRef)
 
   // One animation loop drives keyboard motion, the keyboard-to-nav morph,
   // scroll-linked state and the About "% complete" counter.
@@ -727,8 +723,6 @@ export default function App() {
       } ${soundOn ? "" : "is-muted"}`}
       data-node-id="348:1250"
       data-name="aaaaaaaa"
-      data-scroll-root
-      ref={portfolioRef}
     >
       <nav
         className={`compact-keyboard ${navVisible ? "is-visible" : ""}`}
@@ -769,7 +763,6 @@ export default function App() {
         className="hero bg-[#d9d9d9] content-stretch flex flex-col gap-[10px] h-svh min-h-[720px] items-center justify-center overflow-clip relative shrink-0 w-full"
         data-node-id="348:1251"
         data-name="HERO"
-        data-section-stop
         onPointerCancel={resetHeroPointer}
         onPointerLeave={resetHeroPointer}
         onPointerMove={handleHeroPointer}
@@ -1256,7 +1249,6 @@ export default function App() {
         className="about-bsod relative shrink-0 w-full"
         data-node-id="348:1926"
         data-name="About"
-        data-section-stop
         ref={aboutRef}
       >
         <div className="bsod-inner">
@@ -1439,7 +1431,6 @@ export default function App() {
         className="contact-section relative shrink-0 w-full"
         data-node-id="348:2018"
         data-name="Contact"
-        data-section-stop
         ref={contactRef}
       >
         <CuttingMat />

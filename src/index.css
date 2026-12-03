@@ -85,21 +85,9 @@ html:has(.portfolio-root) {
   scroll-padding-top: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html:has([data-scroll-root]:not([data-scroll-settle])) {
-    scroll-snap-type: y proximity;
-  }
-
-  [data-scroll-root] > :is([data-section-stop], .project-section) {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-}
-
 /* Resolve the destination anchor before the router captures the new view. */
-:root:active-view-transition:has([data-scroll-root]) {
+:root:active-view-transition {
   scroll-behavior: auto;
-  scroll-snap-type: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
