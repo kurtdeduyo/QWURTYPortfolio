@@ -171,6 +171,15 @@ type SectionName = "home" | "about" | "works" | "contact"
 
 const SECTIONS: SectionName[] = ["home", "about", "works", "contact"]
 
+const LANDING_NAV_KEYS = [
+  { key: "home", label: "HOME", hint: undefined, description: "Go to home", href: "#home" },
+  { key: "about", label: "ABOUT", hint: undefined, description: "Go to about", href: "#about" },
+  { key: "works", label: "WORKS", hint: undefined, description: "Go to works", href: "#works" },
+  { key: "left", label: "◀︎", hint: "PREV", description: "Previous section", href: undefined },
+  { key: "up", label: "▲", hint: "TOP", description: "Back to top", href: "#home" },
+  { key: "right", label: "▶︎", hint: "NEXT", description: "Next section", href: undefined },
+] as const
+
 // Keyboard geometry from the Figma frame (px, relative to hero centre).
 const KEYBOARD_WIDTH = 1497.229
 const KEYBOARD_HEIGHT = 640
@@ -279,7 +288,7 @@ function CuttingMat({ nodeId }: { nodeId?: string }) {
 
 export default function App() {
   const navigate = useNavigate()
-  const heroRef = useRef<HTMLDivElement>(null)
+  const heroRef = useRef<HTMLElement>(null)
   const keyboardShellRef = useRef<HTMLDivElement>(null)
   const navRef = useRef<HTMLElement>(null)
   const requestHeroFrame = useRef<(() => void) | null>(null)
@@ -695,10 +704,15 @@ export default function App() {
     if (!key?.dataset.key) return
     // detail === 0 means keyboard activation (Enter/Space on a focused key).
     if (event.detail === 0) tapSound(key)
+    if (key instanceof HTMLAnchorElement) {
+      if (!key.getAttribute("href")?.startsWith("#") || event.defaultPrevented ||
+          event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+    }
     runKeyAction(key.dataset.key)
   }
 
-  const handleHeroPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const handleHeroPointer = (event: ReactPointerEvent<HTMLElement>) => {
     if (event.pointerType === "touch") return
     motion.current.pointer = { x: event.clientX, y: event.clientY }
     requestHeroFrame.current?.()
@@ -758,11 +772,10 @@ export default function App() {
         ))}
       </nav>
 
-      <div
+      <section
         id="home"
-        className="hero bg-[#d9d9d9] content-stretch flex flex-col gap-[10px] h-svh min-h-[720px] items-center justify-center overflow-clip relative shrink-0 w-full"
-        data-node-id="348:1251"
-        data-name="HERO"
+        aria-label="Home"
+        className="hero"
         onPointerCancel={resetHeroPointer}
         onPointerLeave={resetHeroPointer}
         onPointerMove={handleHeroPointer}
@@ -774,360 +787,88 @@ export default function App() {
           } as CSSProperties
         }
       >
-        <CuttingMat nodeId="348:2057" />
+        <CuttingMat />
         <div aria-hidden className="hero-shift-wave" />
         <div className="keyboard-center">
           <div aria-hidden className="keyboard-ground-shadow hero-ground-shadow" />
-          <div
-            className="hero-keyboard-shell"
-            data-node-id="348:1255"
-            ref={keyboardShellRef}
-          >
-            <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute h-[613.564px] left-[calc(50%+0.39px)] top-[calc(50%+0.41px)] w-[1497.229px]"
-              data-node-id="348:1256"
-              data-name="Underplate"
-            >
-              <div className="absolute inset-[-9.03%_-4.9%_-9.91%_-4.9%]">
-                <img
-                  alt=""
-                  className="block max-w-none size-full"
-                  src={imgKeyboardUnderplate}
-                />
-              </div>
+          <div className="hero-keyboard-shell" ref={keyboardShellRef}>
+            <div className="hero-underplate" aria-hidden>
+              <img alt="" src={imgKeyboardUnderplate} />
             </div>
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute h-[602.916px] left-[calc(50%+0.39px)] overflow-clip rounded-[26.677px] top-[calc(50%-4.91px)] w-[1430.537px]"
-              data-node-id="348:1260"
-              data-name="Keyboard"
+              className="hero-keyboard"
               onClick={handleKeyboardClick}
               onPointerDown={handleKeyboardPointerDown}
               onPointerOver={handleKeyboardPointerOver}
             >
-              <div
-                aria-hidden
-                className="keyboard-plate-finish absolute inset-0 pointer-events-none rounded-[26.677px]"
-              />
-              <div
-                className="absolute bg-size-[366.80434465408325px_366.80434465408325px] bg-top-left h-[1193.781px] left-0 mix-blend-screen opacity-30 top-[-40.02px] w-[1505.565px]"
-                data-node-id="348:1261"
-                data-name="Noise"
-              />
-              <div
-                className="absolute drop-shadow-[0px_1.667px_1.667px_rgba(0,0,0,0.1)] h-[70.026px] left-[40.02px] top-[32.87px] w-[190.071px]"
-                data-node-id="348:1262"
-              />
-              <button
-                className="key-hit absolute content-stretch flex flex-col h-[70px] items-start justify-center left-[40.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[223px]"
-                data-node-id="348:1263"
-                data-key="home"
-                inert={navVisible}
-                data-weight="small"
-                aria-label="Go to home"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <div
-                  className="flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0"
-                  data-node-id="348:1264"
-                  style={{ fontFeatureSettings: '"ss03" 1', fontSize: TOP_ROW_LABEL_SIZE }}
-                >
-                  <p className="leading-[33.346px]">{navKeyLabels.home}</p>
-                </div>
-                <div className="hero-cap-highlight" />
-              </button>
-              <button
-                className="key-hit absolute content-stretch flex flex-col h-[70px] items-start justify-center left-[283.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[223px]"
-                data-node-id="348:1265"
-                data-key="about"
-                inert={navVisible}
-                data-weight="small"
-                aria-label="Go to about"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <div
-                  className="flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0"
-                  data-node-id="348:1266"
-                  style={{ fontFeatureSettings: '"ss03" 1', fontSize: TOP_ROW_LABEL_SIZE }}
-                >
-                  <p className="leading-[33.346px]">{navKeyLabels.about}</p>
-                </div>
-                <div className="hero-cap-highlight" />
-              </button>
-              <button
-                className="key-hit absolute content-stretch flex flex-col h-[70px] items-start justify-center left-[526.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[223px]"
-                data-node-id="348:1267"
-                data-key="works"
-                inert={navVisible}
-                data-weight="small"
-                aria-label="Go to works"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <div
-                  className="flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0"
-                  data-node-id="348:1268"
-                  style={{ fontFeatureSettings: '"ss03" 1', fontSize: TOP_ROW_LABEL_SIZE }}
-                >
-                  <p className="leading-[33.346px]">{navKeyLabels.works}</p>
-                </div>
-                <div className="hero-cap-highlight" />
-              </button>
-              <button
-                className="absolute content-stretch flex flex-col h-[71px] items-center justify-center left-[769.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[187px]"
-                data-node-id="348:1269"
-                data-key="left"
-                inert={navVisible}
-                data-hint="PREV"
-                data-weight="small"
-                aria-label="Previous section"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
-                  data-node-id="348:1270"
-                  style={{ fontFeatureSettings: '"ss03" 1' }}
-                >
-                  ◀︎
-                </p>
-                <div className="hero-cap-highlight" />
-              </button>
-              <button
-                className="absolute content-stretch flex flex-col h-[71px] items-center justify-center left-[976.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[188px]"
-                data-node-id="348:1271"
-                data-key="up"
-                inert={navVisible}
-                data-hint="TOP"
-                data-weight="small"
-                aria-label="Back to top"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
-                  data-node-id="348:1272"
-                  style={{ fontFeatureSettings: '"ss03" 1' }}
-                >
-                  ▲
-                </p>
-                <div className="hero-cap-highlight" />
-              </button>
-              <button
-                className="absolute content-stretch flex flex-col h-[71px] items-center justify-center left-[1184.02px] p-[20.008px] rounded-[13.338px] top-[32.89px] w-[187px]"
-                data-node-id="348:1273"
-                data-key="right"
-                inert={navVisible}
-                data-hint="NEXT"
-                data-weight="small"
-                aria-label="Next section"
-                type="button"
-              >
-                <div
-                  aria-hidden
-                  className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                />
-                <p
-                  className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[33.346px] not-italic relative shrink-0 text-[33.346px] text-center whitespace-nowrap"
-                  data-node-id="348:1274"
-                  style={{ fontFeatureSettings: '"ss03" 1' }}
-                >
-                  ▶︎
-                </p>
-                <div className="hero-cap-highlight" />
-              </button>
-              <div
-                className="absolute content-stretch drop-shadow-[0px_1.667px_1.667px_rgba(0,0,0,0.1)] flex gap-[20px] items-start left-[40.01px] top-[123.38px]"
-                data-node-id="348:1275"
-              >
-                <button
-                  className="letter-key content-stretch flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
-                  data-node-id="348:1276"
-                  data-key="q"
-                  data-weight="medium"
-                  aria-label="Type Q"
-                  style={{ "--i": 0 } as CSSProperties}
-                  type="button"
-                >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[41px]"
-                    data-node-id="348:1277"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
+              <div aria-hidden className="keyboard-plate-finish hero-plate-finish" />
+              <div aria-hidden className="hero-plate-grain" />
+              <nav className="hero-nav-row" aria-label="Keyboard navigation" inert={navVisible}>
+                {LANDING_NAV_KEYS.map(({ key, label, hint, description, href }) => {
+                  const props = {
+                    className: `hero-key hero-nav-key${hint ? " hero-arrow-key" : ""}`,
+                    "data-key": key,
+                    "data-hint": hint,
+                    "data-weight": "small",
+                    "aria-label": description,
+                  }
+                  const face = (
+                    <>
+                      <span className="key-cap" aria-hidden />
+                      <span className="hero-key-label">{label}</span>
+                    </>
+                  )
+                  return href ? (
+                    <a key={key} href={href} {...props}>{face}</a>
+                  ) : (
+                    <button key={key} type="button" {...props}>{face}</button>
+                  )
+                })}
+              </nav>
+              <div className="hero-key-row hero-letter-row">
+                {Array.from("QWERTY", (letter, index) => (
+                  <button
+                    key={letter}
+                    className={`hero-key hero-square-key letter-key${letter === "E" ? " e-key" : ""}`}
+                    data-key={letter.toLowerCase()}
+                    data-weight="medium"
+                    aria-label={`Type ${letter === "E" && shifted ? "U" : letter}`}
+                    style={{ "--i": index } as CSSProperties}
+                    type="button"
                   >
-                    <p className="leading-[80.03px]">Q</p>
-                  </div>
-                  <div className="hero-cap-highlight" />
-                </button>
-                <button
-                  className="letter-key content-stretch flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
-                  data-node-id="348:1278"
-                  data-key="w"
-                  data-weight="medium"
-                  aria-label="Type W"
-                  style={{ "--i": 1 } as CSSProperties}
-                  type="button"
-                >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[51px]"
-                    data-node-id="348:1279"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
-                  >
-                    <p className="leading-[80.03px]">W</p>
-                  </div>
-                  <div className="hero-cap-highlight" />
-                </button>
-                <button
-                  className="letter-key e-key content-stretch flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
-                  data-node-id="348:1280"
-                  data-key="e"
-                  data-weight="medium"
-                  aria-label={shifted ? "Type U" : "Type E"}
-                  style={{ "--i": 2 } as CSSProperties}
-                  type="button"
-                >
-                  <div
-                    aria-hidden
-                    className="key-cap absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <span aria-hidden className="shift-ring" />
-                  <span aria-hidden className="shift-ring shift-ring-late" />
-                  <span aria-hidden className="shift-sparks">
-                    {Array.from({ length: 10 }, (_, index) => (
-                      <i
-                        key={index}
-                        style={{ "--a": `${index * 36}deg` } as CSSProperties}
-                      />
-                    ))}
-                  </span>
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[40px]"
-                    data-node-id="348:1281"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
-                  >
-                    <p className="qwurty-letter leading-[80.03px]">
-                      <span className="glyph glyph-e">E</span>
-                      <span className="glyph glyph-u">U</span>
-                    </p>
-                  </div>
-                  <div className="hero-cap-highlight" />
-                </button>
-                <button
-                  className="letter-key content-stretch flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
-                  data-node-id="348:1282"
-                  data-key="r"
-                  data-weight="medium"
-                  aria-label="Type R"
-                  style={{ "--i": 3 } as CSSProperties}
-                  type="button"
-                >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[35px]"
-                    data-node-id="348:1283"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
-                  >
-                    <p className="leading-[80.03px]">R</p>
-                  </div>
-                  <div className="hero-cap-highlight" />
-                </button>
-                <button
-                  className="letter-key content-stretch flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
-                  data-node-id="348:1284"
-                  data-key="t"
-                  data-weight="medium"
-                  aria-label="Type T"
-                  style={{ "--i": 4 } as CSSProperties}
-                  type="button"
-                >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[35px]"
-                    data-node-id="348:1285"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
-                  >
-                    <p className="leading-[80.03px]">T</p>
-                  </div>
-                  <div className="hero-cap-highlight" />
-                </button>
-                <button
-                  className="letter-key content-stretch flex flex-col items-center justify-center p-[26.677px] relative rounded-[13.338px] shrink-0 size-[160.06px]"
-                  data-node-id="348:1286"
-                  data-key="y"
-                  data-weight="medium"
-                  aria-label="Type Y"
-                  style={{ "--i": 5 } as CSSProperties}
-                  type="button"
-                >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[38px] justify-center leading-[0] not-italic relative shrink-0 text-[48px] text-center uppercase w-[36px]"
-                    data-node-id="348:1287"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
-                  >
-                    <p className="leading-[80.03px]">Y</p>
-                  </div>
-                  <div className="hero-cap-highlight" />
-                </button>
+                    <span className="key-cap" aria-hidden />
+                    {letter === "E" ? (
+                      <>
+                        <span aria-hidden className="shift-ring" />
+                        <span aria-hidden className="shift-ring shift-ring-late" />
+                        <span aria-hidden className="shift-sparks">
+                          {Array.from({ length: 10 }, (_, spark) => (
+                            <i key={spark} style={{ "--a": `${spark * 36}deg` } as CSSProperties} />
+                          ))}
+                        </span>
+                        <span className="hero-key-label qwurty-letter" aria-hidden>
+                          <span className="glyph glyph-e">E</span>
+                          <span className="glyph glyph-u">U</span>
+                        </span>
+                      </>
+                    ) : (
+                      <span className="hero-key-label">{letter}</span>
+                    )}
+                  </button>
+                ))}
               </div>
-              <div
-                className="absolute content-stretch drop-shadow-[0px_1.667px_1.667px_rgba(0,0,0,0.1)] flex gap-[20.008px] items-start left-[40.01px] top-[303.45px] w-[1333.834px]"
-                data-node-id="348:1288"
-              >
-                <button
-                  className="content-stretch flex flex-col h-[160.06px] items-start justify-end p-[20.008px] relative rounded-[13.338px] shrink-0 w-[400.15px]"
-                  data-node-id="348:1289"
+              <div className="hero-key-row hero-project-row">
+                <a
+                  className="hero-key hero-name-key"
+                  href="#contact"
                   data-key="name"
                   data-hint="CONTACT"
                   data-weight="small"
                   aria-label="Contact Kurt Deduyo"
-                  type="button"
                 >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0 text-[32px] text-center w-[189px]"
-                    data-node-id="348:1290"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
-                  >
-                    <p className="leading-[33.346px]">Kurt Deduyo</p>
-                  </div>
-                  <div className="hero-cap-highlight" />
-                </button>
+                  <span className="key-cap" aria-hidden />
+                  <span className="hero-key-label">Kurt Deduyo</span>
+                </a>
                 {Object.values(PROJECT_COLLECTIONS).map(({ key, title, id }) => (
                   <Link
                     key={key}
@@ -1135,115 +876,68 @@ export default function App() {
                     viewTransition
                     aria-label={`View ${title.toLowerCase()} projects`}
                     aria-keyshortcuts={key}
-                    className="project-key relative flex items-center justify-center rounded-[13.338px] shrink-0 size-[160.06px]"
+                    className="hero-key hero-square-key project-key"
                     data-hint={title.toUpperCase()}
                     data-key={key}
                     data-weight="medium"
                   >
-                    <span
-                      aria-hidden
-                      className="absolute bg-(--cap) inset-0 rounded-[13.338px]"
-                    />
-                    <span
-                      aria-hidden
-                      className="relative font-['Inter:Regular'] text-[48px] leading-[80.03px]"
-                      style={{ fontFeatureSettings: '"ss03" 1' }}
-                    >
-                      {key}
-                    </span>
-                    <span aria-hidden className="hero-cap-highlight" />
+                    <span className="key-cap" aria-hidden />
+                    <span className="hero-key-label">{key}</span>
                   </Link>
                 ))}
               </div>
-              <div
-                className="absolute content-stretch drop-shadow-[0px_1.667px_1.667px_rgba(0,0,0,0.1)] flex gap-[20.008px] items-start left-[39.88px] top-[483.87px] w-[1334px]"
-                data-node-id="348:1300"
-              >
-                <button
-                  className="content-stretch flex flex-col h-[80.03px] items-start justify-end p-[20.008px] relative rounded-[13.338px] shrink-0 w-[160.06px]"
-                  data-node-id="348:1301"
+              <div className="hero-key-row hero-bottom-row">
+                <a
+                  className="hero-key hero-modifier-key"
+                  href="#about"
                   data-key="ad"
                   data-hint="ABOUT"
                   data-weight="small"
                   aria-label="About the art director"
-                  type="button"
                 >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[23px] justify-center leading-[0] not-italic relative shrink-0 text-[33.346px] text-center w-[47px]"
-                    data-node-id="348:1302"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
-                  >
-                    <p className="leading-[33.346px]">AD</p>
-                  </div>
-                  <div className="hero-cap-highlight" />
-                </button>
+                  <span className="key-cap" aria-hidden />
+                  <span className="hero-key-label">AD</span>
+                </a>
                 <button
-                  className="content-stretch flex flex-col h-[80px] items-center justify-between p-[20.008px] relative rounded-[13.338px] shrink-0 w-[970px]"
-                  data-node-id="348:1303"
+                  className="hero-key hero-space-key"
                   data-key="space"
                   data-hint="NEXT SECTION"
                   data-weight="large"
                   aria-label="Next section"
                   type="button"
                 >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 rounded-[13.338px]"
-                  />
-                  <div className="hero-cap-highlight" />
+                  <span className="key-cap" aria-hidden />
                 </button>
                 <button
-                  className="content-stretch flex flex-col h-[80.03px] items-start justify-end p-[20.008px] relative rounded-[13.338px] shrink-0 w-[160.06px]"
-                  data-node-id="348:1305"
+                  className="hero-key hero-modifier-key"
                   data-key="option"
                   data-hint="SOUND"
                   data-weight="small"
                   aria-label="Toggle key sound"
+                  aria-pressed={soundOn}
                   type="button"
                 >
-                  <div
-                    aria-hidden
-                    className="absolute bg-(--cap) inset-0 pointer-events-none rounded-[13.338px]"
-                  />
-                  <div
-                    className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal h-[24px] justify-center leading-[0] not-italic relative shrink-0 text-[32px] w-[45px]"
-                    data-node-id="348:1306"
-                    style={{ fontFeatureSettings: '"ss03" 1' }}
-                  >
-                    <p className="leading-[33.346px]">⌥</p>
-                  </div>
-                  <div className="hero-cap-highlight" />
+                  <span className="key-cap" aria-hidden />
+                  <span className="hero-key-label">⌥</span>
                 </button>
               </div>
               <button
                 aria-label="Activate QWURTY and explore"
-                className="shift-key absolute h-[338.46px] left-[1002.04px] top-[125.05px] w-[369.305px]"
-                data-node-id="348:1307"
+                className="shift-key"
                 data-key="shift"
                 data-weight="large"
                 type="button"
               >
-                <div className="absolute inset-[-1.48%_-1.81%_-3.94%_-1.81%]">
-                  <img
-                    alt=""
-                    className="block max-w-none size-full"
-                    src={imgRectangle6885}
-                  />
-                </div>
+                <img alt="" className="shift-key-image" src={imgRectangle6885} />
                 <span className="shift-key-legend" aria-hidden>
                   <span className="shift-symbol">⇧</span>
                   <span>SHIFT</span>
                 </span>
               </button>
-              <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_1.667px_1.667px_0px_0px_rgba(255,255,255,0.25)]" />
             </div>
           </div>
         </div>
-      </div>
+      </section>
       <section
         id="about"
         className="about-bsod relative shrink-0 w-full"

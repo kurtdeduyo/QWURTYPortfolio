@@ -24,8 +24,8 @@ const screenPhrases = [
 ]
 
 function ScreenIdentity() {
-  const screenRef = useRef<SVGGElement>(null)
-  const [typed, setTyped] = useState("")
+  const screenRef = useRef<HTMLDivElement>(null)
+  const [typed, setTyped] = useState(screenPhrases[0])
   const [reducedMotion, setReducedMotion] = useState(false)
 
   useEffect(() => {
@@ -36,10 +36,12 @@ function ScreenIdentity() {
     let visible = false
     let timer: number | undefined
     let phraseIndex = 0
-    let length = 0
-    let deleting = false
+    let length = screenPhrases[0].length
+    let deleting = true
+    let started = false
 
     const advance = () => {
+      started = true
       const phrase = screenPhrases[phraseIndex]
       length += deleting ? -1 : 1
       setTyped(phrase.slice(0, length))
@@ -60,7 +62,7 @@ function ScreenIdentity() {
       window.clearTimeout(timer)
       setReducedMotion(preference.matches)
       if (visible && !document.hidden && !preference.matches) {
-        timer = window.setTimeout(advance, 200)
+        timer = window.setTimeout(advance, started ? 200 : 1000)
       }
     }
 
@@ -82,41 +84,23 @@ function ScreenIdentity() {
   }, [])
 
   return (
-    <g ref={screenRef} fontFamily="Inter, Arial, sans-serif" fill="#242824">
-      <text
-        x="227"
-        y={reducedMotion ? 80 : 103}
-        fontSize="45"
-        fontWeight="600"
-        letterSpacing="-2"
-      >
-        Kurt Deduyo
-      </text>
+    <div className="hardware-screen-identity" ref={screenRef}>
+      <h2 className="hardware-screen-name">Kurt Deduyo</h2>
       {reducedMotion ? (
-        <text x="229" y="107" fontSize="19" fill="#4a5147">
-          <tspan>{screenPhrases[0]}</tspan>
-          <tspan x="229" dy="24">
-            {screenPhrases.slice(1, 3).join(" · ")}
-          </tspan>
-          <tspan x="229" dy="24">
-            {screenPhrases.slice(3).join(" · ")}
-          </tspan>
-        </text>
+        <p className="hardware-screen-roles">
+          {screenPhrases[0]}<br />
+          {screenPhrases.slice(1, 3).join(" · ")}<br />
+          {screenPhrases.slice(3).join(" · ")}
+        </p>
       ) : (
-        <text x="229" y="145" fontSize="32" fontWeight="500" fill="#4a5147">
-          {typed}
-          <tspan
-            className="hardware-screen-caret"
-            dx="4"
-            fill="#ff6215"
-            textLength="0.5em"
-            lengthAdjust="spacingAndGlyphs"
-          >
-            ▎
-          </tspan>
-        </text>
+        <>
+          <p className="sr-only">{screenPhrases.join(", ")}</p>
+          <p className="hardware-screen-typing" aria-hidden>
+            {typed}<span className="hardware-screen-caret">▎</span>
+          </p>
+        </>
       )}
-    </g>
+    </div>
   )
 }
 
@@ -281,182 +265,27 @@ export default function ContactDevice({
           className="hardware-case-side hardware-case-side-right"
           aria-hidden
         />
-        <svg
-          className="pointer-events-none block h-auto w-full"
-          viewBox="-28 -25 716 500"
-          aria-hidden
-        >
-          <defs>
-            <linearGradient id="hw-silver" x1="0" y1="0" x2="1" y2="1">
-              <stop stopColor="#e6e6e4" />
-              <stop offset=".31" stopColor="#c5c5c4" />
-              <stop offset=".48" stopColor="#dededd" />
-              <stop offset=".64" stopColor="#d5d5d3" />
-              <stop offset="1" stopColor="#cececc" />
-            </linearGradient>
-            <linearGradient id="hw-display-recess" x1="0" y1="0" x2="0" y2="1">
-              <stop stopColor="#252824" />
-              <stop offset=".4" stopColor="#424640" />
-              <stop offset="1" stopColor="#797d75" />
-            </linearGradient>
-            <linearGradient id="hw-glass" x1="0" y1="0" x2="1" y2="1">
-              <stop stopColor="#fafaf7" />
-              <stop offset="1" stopColor="#e5e7e2" />
-            </linearGradient>
-            <linearGradient id="hw-reflection" x1="0" y1="0" x2="1" y2=".5">
-              <stop stopColor="#fff" stopOpacity=".3" />
-              <stop offset=".48" stopColor="#fff" stopOpacity="0" />
-              <stop offset=".5" stopColor="#fff" stopOpacity=".12" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-            <pattern
-              id="hw-display-lines"
-              width="4"
-              height="4"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M0 3.5h4"
-                stroke="#29392b"
-                strokeWidth=".6"
-                opacity=".065"
-              />
-            </pattern>
-            <linearGradient id="hw-portrait-rim" x1="0" y1="0" x2="0" y2="1">
-              <stop stopColor="#8a8e86" />
-              <stop offset=".55" stopColor="#c8cbc3" />
-              <stop offset="1" stopColor="#f9faf6" />
-            </linearGradient>
-            <clipPath id="hw-portrait-clip">
-              <rect x="36" y="30" width="159" height="159" rx="7" />
-            </clipPath>
-          </defs>
-
-        </svg>
         <div className="hardware-display-layer">
           <span className="hardware-display-seat" aria-hidden />
           <span className="hardware-display-side" aria-hidden />
-          <svg
-            className="block h-full w-full overflow-visible"
-            viewBox="23 4 614 237"
-            role="img"
-            aria-label={`Kurt Deduyo — ${screenPhrases.join(", ")}`}
-          >
-            <g transform="matrix(1 0 0 1.012605 28 10)">
-              <rect
-                x="-5"
-                y="-6"
-                width="614"
-                height="232"
-                rx="19"
-                fill="url(#hw-silver)"
-                stroke="#f8f8f5"
-                strokeWidth="2"
-              />
-              <rect width="604" height="220" rx="15" fill="#575a55" />
-              <rect
-                x="7"
-                y="7"
-                width="590"
-                height="206"
-                rx="13"
-                fill="url(#hw-display-recess)"
-              />
-              <rect
-                x="14"
-                y="14"
-                width="576"
-                height="192"
-                rx="12"
-                fill="url(#hw-glass)"
-                stroke="#151813"
-                strokeWidth="2"
-              />
-              <rect
-                x="28"
-                y="22"
-                width="175"
-                height="175"
-                rx="9"
-                fill="#f7f7f3"
-                stroke="#b7bcb1"
-                strokeWidth="1"
-              />
-              <rect
-                x="35"
-                y="29"
-                width="161"
-                height="161"
-                rx="8"
-                fill="#fff"
-                stroke="#d5d8ce"
-                strokeWidth=".6"
-              />
-              <g className="hardware-profile" clipPath="url(#hw-portrait-clip)">
-                <text
-                  x="115.5"
-                  y="125"
-                  textAnchor="middle"
-                  fontSize="46"
-                  fill="#343a31"
-                  aria-hidden
-                >
-                  KD
-                </text>
-                {!portraitFailed && (
-                  <image
-                    href={portrait}
-                    x="36"
-                    y="30"
-                    width="159"
-                    height="159"
-                    preserveAspectRatio="xMidYMid meet"
-                    onError={() => setPortraitFailed(true)}
-                  />
-                )}
-                <g className="hardware-profile-logo" aria-hidden>
-                  <rect x="36" y="30" width="159" height="159" fill="#fafaf7" />
-                  <image
-                    href={contactLogo}
-                    x="58"
-                    y="52"
-                    width="115"
-                    height="115"
-                    preserveAspectRatio="xMidYMid meet"
-                  />
-                </g>
-                <rect
-                  className="hardware-profile-hit"
-                  x="36"
-                  y="30"
-                  width="159"
-                  height="159"
-                  fill="transparent"
-                  aria-hidden
-                />
-              </g>
+          <div className="hardware-display-face">
+            <div className="hardware-display-frame" aria-hidden />
+            <div className="hardware-display-bezel" aria-hidden />
+            <div className="hardware-display-glass">
+              <div className="hardware-profile" aria-hidden>
+                <div className="hardware-profile-photo">
+                  {portraitFailed ? (
+                    <span className="hardware-profile-fallback">KD</span>
+                  ) : (
+                    <img src={portrait} alt="" onError={() => setPortraitFailed(true)} />
+                  )}
+                  <img className="hardware-profile-logo" src={contactLogo} alt="" />
+                </div>
+              </div>
               <ScreenIdentity />
-              <rect
-                x="14"
-                y="14"
-                width="576"
-                height="192"
-                rx="12"
-                fill="url(#hw-display-lines)"
-                pointerEvents="none"
-              />
-              <rect
-                className="hardware-screen-glare"
-                x="14"
-                y="14"
-                width="576"
-                height="192"
-                rx="12"
-                fill="url(#hw-reflection)"
-                pointerEvents="none"
-              />
-            </g>
-          </svg>
+              <span className="hardware-screen-glare" aria-hidden />
+            </div>
+          </div>
         </div>
         <nav className="contact-key-row" aria-label="Contact Kurt Deduyo">
           {contacts.map(({ label, detail, href }, index) => (
