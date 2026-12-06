@@ -2,10 +2,11 @@ import { type RefObject, useEffect, useRef, useState } from "react"
 import {
   KEYBOARD_PRESS_IMPULSE,
   POINTER_FRAME_MS,
+  keyboardMatOffset,
   stepKeyboardPress,
   stepKeyboardTilt,
 } from "./keyboardMotion"
-import { playKeyTap } from "./keySound"
+import { playKeyHover, playKeyTap } from "./keySound"
 
 const contactLogo = `${import.meta.env.BASE_URL}assets/contact-logo.png`
 
@@ -156,6 +157,7 @@ export default function ContactDevice({
 }) {
   const [portraitFailed, setPortraitFailed] = useState(false)
   const deviceRef = useRef<HTMLDivElement>(null)
+  const shadowRef = useRef<HTMLDivElement>(null)
   const pressDevice = useRef<(() => void) | null>(null)
 
   useEffect(() => {
@@ -163,6 +165,8 @@ export default function ContactDevice({
     const style = deviceRef.current?.style
     if (!surface || !style) return
 
+    const matStyle = surface.querySelector<HTMLElement>(".cutting-mat")?.style
+    const shadowStyle = shadowRef.current?.style
     const media = window.matchMedia("(prefers-reduced-motion: reduce)")
     const position = { x: 0, y: 0 }
     let pointer: { x: number; y: number } | null = null
@@ -177,6 +181,11 @@ export default function ContactDevice({
       style.setProperty("--device-rz", `${roll}deg`)
       style.setProperty("--device-lift", `${press.lift}px`)
       style.setProperty("--device-glare", `${0.65 + Math.min(0.3, Math.abs(yaw) * 0.035)}`)
+      const matOffset = keyboardMatOffset(position)
+      matStyle?.setProperty("--bg-x", `${matOffset.x}px`)
+      matStyle?.setProperty("--bg-y", `${matOffset.y}px`)
+      shadowStyle?.setProperty("--ground-shadow-x", `${-yaw * 0.7}px`)
+      shadowStyle?.setProperty("--ground-shadow-y", `${press.lift * 0.25}px`)
     }
     const requestFrame = () => {
       if (frameId === undefined) frameId = requestAnimationFrame(animateTilt)
@@ -255,7 +264,7 @@ export default function ContactDevice({
 
   return (
     <div className="contact-hardware-stage w-full">
-      <div className="keyboard-ground-shadow contact-ground-shadow" aria-hidden />
+      <div ref={shadowRef} className="keyboard-ground-shadow contact-ground-shadow" aria-hidden />
       <div ref={deviceRef} className="contact-hardware w-full">
         <div
           className="hardware-chassis-surface keyboard-plate-finish"
@@ -298,7 +307,7 @@ export default function ContactDevice({
               aria-label={`${label} — ${detail}`}
               className="hardware-key"
               onPointerEnter={(event) => {
-                if (event.pointerType !== "touch") playKeyTap("small")
+                if (event.pointerType !== "touch") playKeyHover(false)
               }}
               onPointerDown={(event) => {
                 if (event.button !== 0) return
@@ -312,13 +321,15 @@ export default function ContactDevice({
                 }
               }}
             >
-              <span className="hardware-key-face">
-                <ContactIcon label={label} />
-                <span className="key-descriptor" aria-hidden>
-                  {detail}
+              <span className="hardware-key-cap">
+                <span className="hardware-key-face">
+                  <ContactIcon label={label} />
+                  <span className="key-descriptor" aria-hidden>
+                    {detail}
+                  </span>
                 </span>
+                <span className="hardware-key-side" aria-hidden />
               </span>
-              <span className="hardware-key-side" aria-hidden />
             </a>
           ))}
         </nav>

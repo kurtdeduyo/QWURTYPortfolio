@@ -14,6 +14,7 @@ import ProjectSection from "./ProjectSection"
 import {
   KEYBOARD_PRESS_IMPULSE,
   POINTER_FRAME_MS,
+  keyboardMatOffset,
   stepKeyboardPress,
   stepKeyboardTilt,
 } from "./keyboardMotion"
@@ -423,8 +424,9 @@ export default function App() {
       shadow?.style.setProperty("--ground-shadow-x", `${-tilt.yaw * 0.7 * scale}px`)
       shadow?.style.setProperty("--ground-shadow-y", `${travel * -72 + m.lift * 0.25}px`)
       wave?.style.setProperty("--kb-y", `${translateY}px`)
-      mat?.style.setProperty("--bg-x", `${-m.x * 18 * live}px`)
-      mat?.style.setProperty("--bg-y", `${-m.y * 12 * live}px`)
+      const matOffset = keyboardMatOffset(m, live)
+      mat?.style.setProperty("--bg-x", `${matOffset.x}px`)
+      mat?.style.setProperty("--bg-y", `${matOffset.y}px`)
 
       // Hand off in place, then let the row dock while the arrows merge into Contact.
       const t = reduceMotion ? 1 : smoothstep(0.115, 0.68, progress)

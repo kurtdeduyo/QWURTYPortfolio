@@ -5,6 +5,10 @@ type Point = { x: number; y: number }
 type PointerSurface = Pick<DOMRectReadOnly, "left" | "top" | "width" | "height">
 type PressMotion = { lift: number; liftVelocity: number }
 
+export function keyboardMatOffset({ x, y }: Point, strength = 1) {
+  return { x: -x * 18 * strength, y: -y * 12 * strength }
+}
+
 export function stepKeyboardPress(motion: PressMotion, elapsed: number) {
   const dt = Math.min(elapsed, 32) / 1000
   motion.liftVelocity += (-motion.lift * 160 - motion.liftVelocity * 21) * dt
