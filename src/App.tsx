@@ -11,7 +11,12 @@ import qrcode from "qrcode-generator"
 import { Link, useNavigate } from "react-router"
 import ContactDevice from "./ContactDevice"
 import ProjectSection from "./ProjectSection"
-import { POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
+import {
+  KEYBOARD_PRESS_IMPULSE,
+  POINTER_FRAME_MS,
+  stepKeyboardPress,
+  stepKeyboardTilt,
+} from "./keyboardMotion"
 import {
   type KeyWeight,
   isSoundEnabled,
@@ -304,8 +309,8 @@ export default function App() {
     pointer: null as { x: number; y: number } | null,
     x: 0,
     y: 0,
-    dip: 0,
-    velocity: 0,
+    lift: 0,
+    liftVelocity: 0,
   })
   const stateRef = useRef({ shifted, activeSection })
   stateRef.current = { shifted, activeSection }
@@ -406,23 +411,17 @@ export default function App() {
       const m = motion.current
       const live = reduceMotion ? 0 : 1 - smoothstep(0, 0.075, progress)
       const tilt = stepKeyboardTilt(m, m.pointer, heroRect, elapsed, live)
-      if (reduceMotion || progress >= 0.46 || Math.abs(m.dip) + Math.abs(m.velocity) < 0.01) {
-        m.dip = 0
-        m.velocity = 0
+      if (reduceMotion || progress >= 0.46) {
+        m.lift = m.liftVelocity = 0
       } else {
-        m.velocity += -m.dip * 0.14
-        m.velocity *= 0.8
-        m.dip += m.velocity
+        stepKeyboardPress(m, elapsed)
       }
 
-      const rotateX = tilt.pitch + m.dip * 0.35
-      const rotateY = tilt.yaw
-      const rotateZ = tilt.roll
-      const translateY = reduceMotion ? 0 : travel * -72 + m.dip * 2.2
+      const translateY = travel * -72 + m.lift
 
-      shell.style.transform = `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`
-      shadow?.style.setProperty("--ground-shadow-x", `${-rotateY * 0.7 * scale}px`)
-      shadow?.style.setProperty("--ground-shadow-y", `${travel * -72 + m.dip * 0.55}px`)
+      shell.style.transform = `perspective(var(--keyboard-perspective)) translateY(${translateY}px) rotateX(${tilt.pitch}deg) rotateY(${tilt.yaw}deg) rotateZ(${tilt.roll}deg) scale(${scale})`
+      shadow?.style.setProperty("--ground-shadow-x", `${-tilt.yaw * 0.7 * scale}px`)
+      shadow?.style.setProperty("--ground-shadow-y", `${travel * -72 + m.lift * 0.25}px`)
       wave?.style.setProperty("--kb-y", `${translateY}px`)
       mat?.style.setProperty("--bg-x", `${-m.x * 18 * live}px`)
       mat?.style.setProperty("--bg-y", `${-m.y * 12 * live}px`)
@@ -439,7 +438,7 @@ export default function App() {
         nav.style.setProperty("--nav-y", `${navY}px`)
       }
 
-      if (!tilt.settled || m.dip || m.velocity) {
+      if (!tilt.settled || m.lift || m.liftVelocity) {
         requestFrame()
       } else {
         previousFrame = undefined
@@ -549,8 +548,8 @@ export default function App() {
     goTo(next)
   }
 
-  const kick = (amount: number) => {
-    motion.current.velocity += amount
+  const kick = (strength = 1) => {
+    motion.current.liftVelocity += KEYBOARD_PRESS_IMPULSE * strength
     requestHeroFrame.current?.()
   }
 
@@ -558,7 +557,7 @@ export default function App() {
     if (!stateRef.current.shifted) {
       setShifted(true)
       playShiftChime()
-      kick(5)
+      kick(2)
     } else {
       // Replay the full E -> U sequence by restarting the class-driven animations.
       const root = document.querySelector<HTMLElement>(".portfolio-root")
@@ -568,7 +567,7 @@ export default function App() {
         root.classList.add("is-shifted")
       }
       playShiftChime()
-      kick(5)
+      kick(2)
     }
   }
 
@@ -607,7 +606,7 @@ export default function App() {
   const tapSound = (element: HTMLElement) => {
     const weight = (element.dataset.weight ?? "medium") as KeyWeight
     playKeyTap(weight)
-    kick(weight === "large" ? 2.4 : weight === "medium" ? 1.4 : 0.9)
+    kick(weight === "large" ? 1.4 : weight === "small" ? 0.7 : 1)
   }
 
   // Physical keyboard: animate the matching on-screen key and run its action.
@@ -684,6 +683,7 @@ export default function App() {
   const handleKeyboardPointerDown = (
     event: ReactPointerEvent<HTMLDivElement>,
   ) => {
+    if (event.button !== 0) return
     const key = (event.target as HTMLElement).closest<HTMLElement>("[data-key]")
     if (key) tapSound(key)
   }
@@ -777,6 +777,7 @@ export default function App() {
         aria-label="Home"
         className="hero"
         onPointerCancel={resetHeroPointer}
+        onPointerEnter={handleHeroPointer}
         onPointerLeave={resetHeroPointer}
         onPointerMove={handleHeroPointer}
         ref={heroRef}
@@ -808,7 +809,6 @@ export default function App() {
                   const props = {
                     className: `hero-key hero-nav-key${hint ? " hero-arrow-key" : ""}`,
                     "data-key": key,
-                    "data-hint": hint,
                     "data-weight": "small",
                     "aria-label": description,
                   }
@@ -816,6 +816,7 @@ export default function App() {
                     <>
                       <span className="key-cap" aria-hidden />
                       <span className="hero-key-label">{label}</span>
+                      {hint && <span className="key-descriptor" aria-hidden>{hint}</span>}
                     </>
                   )
                   return href ? (
@@ -862,12 +863,12 @@ export default function App() {
                   className="hero-key hero-name-key"
                   href="#contact"
                   data-key="name"
-                  data-hint="CONTACT"
                   data-weight="small"
                   aria-label="Contact Kurt Deduyo"
                 >
                   <span className="key-cap" aria-hidden />
                   <span className="hero-key-label">Kurt Deduyo</span>
+                  <span className="key-descriptor" aria-hidden>CONTACT</span>
                 </a>
                 {Object.values(PROJECT_COLLECTIONS).map(({ key, title, id }) => (
                   <Link
@@ -877,12 +878,12 @@ export default function App() {
                     aria-label={`View ${title.toLowerCase()} projects`}
                     aria-keyshortcuts={key}
                     className="hero-key hero-square-key project-key"
-                    data-hint={title.toUpperCase()}
                     data-key={key}
                     data-weight="medium"
                   >
                     <span className="key-cap" aria-hidden />
                     <span className="hero-key-label">{key}</span>
+                    <span className="key-descriptor" aria-hidden>{title.toUpperCase()}</span>
                   </Link>
                 ))}
               </div>
@@ -891,27 +892,26 @@ export default function App() {
                   className="hero-key hero-modifier-key"
                   href="#about"
                   data-key="ad"
-                  data-hint="ABOUT"
                   data-weight="small"
                   aria-label="About the art director"
                 >
                   <span className="key-cap" aria-hidden />
                   <span className="hero-key-label">AD</span>
+                  <span className="key-descriptor" aria-hidden>ABOUT</span>
                 </a>
                 <button
                   className="hero-key hero-space-key"
                   data-key="space"
-                  data-hint="NEXT SECTION"
                   data-weight="large"
                   aria-label="Next section"
                   type="button"
                 >
                   <span className="key-cap" aria-hidden />
+                  <span className="key-descriptor" aria-hidden>NEXT SECTION</span>
                 </button>
                 <button
                   className="hero-key hero-modifier-key"
                   data-key="option"
-                  data-hint="SOUND"
                   data-weight="small"
                   aria-label="Toggle key sound"
                   aria-pressed={soundOn}
@@ -919,6 +919,7 @@ export default function App() {
                 >
                   <span className="key-cap" aria-hidden />
                   <span className="hero-key-label">⌥</span>
+                  <span className="key-descriptor" aria-hidden>SOUND</span>
                 </button>
               </div>
               <button

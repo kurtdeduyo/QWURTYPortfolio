@@ -1,7 +1,18 @@
 export const POINTER_FRAME_MS = 1000 / 60
+export const KEYBOARD_PRESS_IMPULSE = 25
 
 type Point = { x: number; y: number }
 type PointerSurface = Pick<DOMRectReadOnly, "left" | "top" | "width" | "height">
+type PressMotion = { lift: number; liftVelocity: number }
+
+export function stepKeyboardPress(motion: PressMotion, elapsed: number) {
+  const dt = Math.min(elapsed, 32) / 1000
+  motion.liftVelocity += (-motion.lift * 160 - motion.liftVelocity * 21) * dt
+  motion.lift += motion.liftVelocity * dt
+  if (Math.abs(motion.lift) < 0.015 && Math.abs(motion.liftVelocity) < 0.04) {
+    motion.lift = motion.liftVelocity = 0
+  }
+}
 
 const centered = (offset: number, size: number) =>
   Math.min(1, Math.max(0, offset / Math.max(size, 1))) - 0.5

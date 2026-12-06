@@ -1,5 +1,10 @@
 import { type RefObject, useEffect, useRef, useState } from "react"
-import { POINTER_FRAME_MS, stepKeyboardTilt } from "./keyboardMotion"
+import {
+  KEYBOARD_PRESS_IMPULSE,
+  POINTER_FRAME_MS,
+  stepKeyboardPress,
+  stepKeyboardTilt,
+} from "./keyboardMotion"
 import { playKeyTap } from "./keySound"
 
 const contactLogo = `${import.meta.env.BASE_URL}assets/contact-logo.png`
@@ -164,14 +169,13 @@ export default function ContactDevice({
     let bounds: DOMRect | undefined
     let frameId: number | undefined
     let previousFrame: number | undefined
-    let lift = 0
-    let liftVelocity = 0
+    const press = { lift: 0, liftVelocity: 0 }
 
     const applyPose = (pitch: number, yaw: number, roll: number) => {
       style.setProperty("--device-rx", `${pitch}deg`)
       style.setProperty("--device-ry", `${yaw}deg`)
       style.setProperty("--device-rz", `${roll}deg`)
-      style.setProperty("--device-lift", `${lift}px`)
+      style.setProperty("--device-lift", `${press.lift}px`)
       style.setProperty("--device-glare", `${0.65 + Math.min(0.3, Math.abs(yaw) * 0.035)}`)
     }
     const requestFrame = () => {
@@ -180,7 +184,6 @@ export default function ContactDevice({
     const animateTilt = (now: number) => {
       frameId = undefined
       const elapsed = previousFrame === undefined ? POINTER_FRAME_MS : now - previousFrame
-      const dt = (previousFrame === undefined ? 16 : Math.min(elapsed, 32)) / 1000
       previousFrame = now
       // Follow the stationary section, not the device's transformed bounds.
       const view = (bounds ??= surface.getBoundingClientRect())
@@ -188,11 +191,9 @@ export default function ContactDevice({
         pointer.y >= view.top && pointer.y <= view.bottom
       const tilt = stepKeyboardTilt(position, inside ? pointer : null, view, elapsed)
 
-      liftVelocity += (-lift * 160 - liftVelocity * 21) * dt
-      lift += liftVelocity * dt
-      if (Math.abs(lift) < 0.015 && Math.abs(liftVelocity) < 0.04) lift = liftVelocity = 0
+      stepKeyboardPress(press, elapsed)
       applyPose(tilt.pitch, tilt.yaw, tilt.roll)
-      if (!tilt.settled || lift || liftVelocity) requestFrame()
+      if (!tilt.settled || press.lift || press.liftVelocity) requestFrame()
       else previousFrame = undefined
     }
     const trackPointer = (event: PointerEvent) => {
@@ -214,7 +215,7 @@ export default function ContactDevice({
       frameId = previousFrame = undefined
       bounds = undefined
       pointer = null
-      position.x = position.y = lift = liftVelocity = 0
+      position.x = position.y = press.lift = press.liftVelocity = 0
       applyPose(0, 0, 0)
     }
     const updatePreference = () => {
@@ -226,7 +227,7 @@ export default function ContactDevice({
     applyPose(0, 0, 0)
     pressDevice.current = () => {
       if (media.matches) return
-      liftVelocity += 25
+      press.liftVelocity += KEYBOARD_PRESS_IMPULSE
       requestFrame()
     }
     const listeners = new AbortController()
@@ -313,7 +314,7 @@ export default function ContactDevice({
             >
               <span className="hardware-key-face">
                 <ContactIcon label={label} />
-                <span className="hardware-key-hint" aria-hidden>
+                <span className="key-descriptor" aria-hidden>
                   {detail}
                 </span>
               </span>
