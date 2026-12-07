@@ -2,6 +2,10 @@
 
 In Figma Make, open **Files → File actions → Download code** to get the project ZIP. If **Files** is hidden, use **Add tab → Files**. The ZIP contains the React/TypeScript source and the original images and videos in `public/assets/`.
 
+## Open the standalone HTML file
+
+After unzipping, open `portfolio.html` in a browser. The file embeds the site’s styles, scripts, images, and videos; it doesn’t need a server. It’s still an interactive website, not an editable Framer document. To regenerate it after editing the source, run `pnpm install` and `pnpm export:html` in the project directory.
+
 ## Move the layout
 
 1. Open the published portfolio in Chrome and use Framer’s [HTML to Framer extension](https://www.framer.com/html-to-framer/) to copy sections individually. Start with Landing (`#home`) and Contact (`#contact`) if you want to test the keyboards first.

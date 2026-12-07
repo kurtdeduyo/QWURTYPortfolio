@@ -1,4 +1,5 @@
 import { type RefObject, useEffect, useRef, useState } from "react"
+import { assetUrl } from "./assets"
 import {
   KEYBOARD_PRESS_IMPULSE,
   POINTER_FRAME_MS,
@@ -8,7 +9,7 @@ import {
 } from "./keyboardMotion"
 import { playKeyHover, playKeyTap } from "./keySound"
 
-const contactLogo = `${import.meta.env.BASE_URL}assets/contact-logo.png`
+const contactLogo = assetUrl("contact-logo.png")
 
 const contacts = [
   { label: "Mail", detail: "workwithkart@gmail.com", href: "mailto:workwithkart@gmail.com" },

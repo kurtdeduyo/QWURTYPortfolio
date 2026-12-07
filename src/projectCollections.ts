@@ -1,4 +1,5 @@
 import type { ProjectMedia, ProjectSectionProps } from "./ProjectSection"
+import { assetUrl } from "./assets"
 
 export const PROJECTS_PATH = "/projects"
 
@@ -36,21 +37,21 @@ const yearLogSpread = (
   width = 1080,
   height = 1350,
 ): ProjectMedia => ({
-  src: `${import.meta.env.BASE_URL}assets/2025-year-log/${file}.webp`,
+  src: assetUrl(`2025-year-log/${file}.webp`),
   alt,
   width,
   height,
 })
 
 const gridAndChaosMockup = (file: string, alt: string): ProjectMedia => ({
-  src: `${import.meta.env.BASE_URL}assets/grid-and-chaos/${file}.webp`,
+  src: assetUrl(`grid-and-chaos/${file}.webp`),
   alt,
   width: 1424,
   height: 1350,
 })
 
 const isangPirasoLangBoard = (file: string, alt: string): ProjectMedia => ({
-  src: `${import.meta.env.BASE_URL}assets/isang-piraso-lang/${file}.webp`,
+  src: assetUrl(`isang-piraso-lang/${file}.webp`),
   alt,
   width: 2560,
   height: 1440,
@@ -62,7 +63,7 @@ const illustrationPiece = (
   height = 1760,
   width = 1760,
 ): ProjectMedia => ({
-  src: `${import.meta.env.BASE_URL}assets/illustration/${file}.webp`,
+  src: assetUrl(`illustration/${file}.webp`),
   alt,
   width,
   height,
@@ -84,7 +85,7 @@ const heraniBoard = (
   height = 1413,
   width = 2000,
 ): ProjectMedia => ({
-  src: `${import.meta.env.BASE_URL}assets/herani/${file}.webp`,
+  src: assetUrl(`herani/${file}.webp`),
   alt,
   width,
   height,
@@ -96,7 +97,7 @@ const newBeginningsBoard = (
   width: number,
   height: number,
 ): ProjectMedia => ({
-  src: `${import.meta.env.BASE_URL}assets/new-beginnings/${file}.webp`,
+  src: assetUrl(`new-beginnings/${file}.webp`),
   alt,
   width,
   height,
@@ -108,7 +109,7 @@ const honeyconGraphic = (
   width = 1920,
   height = 1920,
 ): ProjectMedia => ({
-  src: `${import.meta.env.BASE_URL}assets/pxh-honeycon/${file}`,
+  src: assetUrl(`pxh-honeycon/${file}`),
   alt,
   width,
   height,
@@ -174,7 +175,7 @@ export const PROJECTS_BY_COLLECTION: Record<
           "Portrait Grid & Chaos poster with orange ellipses and cutout images on a silver grid",
         ),
         {
-          src: `${import.meta.env.BASE_URL}assets/grid-and-chaos/04-woven-poster.webp`,
+          src: assetUrl("grid-and-chaos/04-woven-poster.webp"),
           alt: "The finished Grid & Chaos poster, woven from orange and silver printed strips and photographed on concrete",
           width: 1800,
           height: 1800,
@@ -196,7 +197,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       role: "Graphic Design",
       images: [
         {
-          src: `${import.meta.env.BASE_URL}assets/simply-i-create/manifesto.webp`,
+          src: assetUrl("simply-i-create/manifesto.webp"),
           alt: "Two orange folders on a cutting mat: a clipped portrait collage titled Simply, I Create and a handwritten manifesto of principles, practices, and promises",
           width: 3261,
           height: 2100,
@@ -220,7 +221,7 @@ export const PROJECTS_BY_COLLECTION: Record<
       role: "Graphic Design, Digital Illustration",
       images: [
         {
-          src: `${import.meta.env.BASE_URL}assets/on-my-putte/01-cover.webp`,
+          src: assetUrl("on-my-putte/01-cover.webp"),
           alt: "An open orange-and-gray ring binder with lettering on the left, a laptop keyboard on the right, and a virtual pet keychain hanging from the rings",
           width: 1080,
           height: 1350,
@@ -238,15 +239,15 @@ export const PROJECTS_BY_COLLECTION: Record<
       video: {
         sources: [
           {
-            src: `${import.meta.env.BASE_URL}assets/loonatic/loonatic-hd.webm`,
+            src: assetUrl("loonatic/loonatic-hd.webm"),
             type: 'video/webm; codecs="av01.0.08M.08, opus"',
           },
           {
-            src: `${import.meta.env.BASE_URL}assets/loonatic/loonatic.mp4`,
+            src: assetUrl("loonatic/loonatic.mp4"),
             type: "video/mp4",
           },
         ],
-        poster: `${import.meta.env.BASE_URL}assets/loonatic/loonatic-poster.webp`,
+        poster: assetUrl("loonatic/loonatic-poster.webp"),
         label: "LOONATIC kinetic typography video set to music by LOONA Odd Eye Circle",
         width: 1920,
         height: 1080,

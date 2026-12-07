@@ -11,6 +11,7 @@ import qrcode from "qrcode-generator"
 import { Link, useNavigate } from "react-router"
 import ContactDevice from "./ContactDevice"
 import ProjectSection from "./ProjectSection"
+import { assetUrl } from "./assets"
 import {
   KEYBOARD_PRESS_IMPULSE,
   POINTER_FRAME_MS,
@@ -33,7 +34,7 @@ import {
 } from "./projectCollections"
 
 const assetPathPrefix = "/assets"
-const imgCuttingMat = `${assetPathPrefix}/cutting-mat.svg`
+const imgCuttingMat = assetUrl("cutting-mat.svg")
 const imgGroup1171275350 = `${assetPathPrefix}/b5033.png`
 const imgUnion = `${assetPathPrefix}/eefa4.png`
 const imgUnion1 = `${assetPathPrefix}/cce8f.png`
@@ -57,13 +58,13 @@ const imgFrame1597880621 = `${assetPathPrefix}/f78e1.png`
 const imgInstagramPost17 = `${assetPathPrefix}/24387.png`
 const imgUnion33 = `${assetPathPrefix}/2aee8.png`
 const imgGroup1171275351 = `${assetPathPrefix}/a605b.png`
-const contactPortrait = `${assetPathPrefix}/contact-portrait.jpg`
-const imgPangramatika = `${assetPathPrefix}/pangramatika.png`
-const imgPaanoFlat = `${assetPathPrefix}/paano-ka-mamamatay.png`
-const imgSansFlat = `${assetPathPrefix}/sans-spirit.png`
-const imgChuneFlat = `${assetPathPrefix}/chune.png`
-const imgKeyboardUnderplate = `${assetPathPrefix}/24531.svg`
-const imgRectangle6885 = `${assetPathPrefix}/fd708.svg`
+const contactPortrait = assetUrl("contact-portrait.jpg")
+const imgPangramatika = assetUrl("pangramatika.png")
+const imgPaanoFlat = assetUrl("paano-ka-mamamatay.png")
+const imgSansFlat = assetUrl("sans-spirit.png")
+const imgChuneFlat = assetUrl("chune.png")
+const imgKeyboardUnderplate = assetUrl("24531.svg")
+const imgRectangle6885 = assetUrl("fd708.svg")
 const imgVector80 = `${assetPathPrefix}/d7389.svg`
 const imgChuneAccent = `${assetPathPrefix}/chune-accent.svg`
 const imgVector81 = `${assetPathPrefix}/abd6b.svg`
@@ -1025,7 +1026,7 @@ export default function App() {
           label: "Top Capstone",
           category: "Interactive Design Category",
           stamp: {
-            src: `${assetPathPrefix}/ciit-capstone-stamp.png`,
+            src: assetUrl("ciit-capstone-stamp.png"),
             alt: "CIIT College of Innovation and Integrated Technology",
             width: 960,
             height: 147,

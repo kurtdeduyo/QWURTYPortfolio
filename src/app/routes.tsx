@@ -1,4 +1,4 @@
-import { createBrowserRouter, Link, Outlet, redirect, ScrollRestoration } from "react-router"
+import { createBrowserRouter, createHashRouter, Link, Outlet, redirect, ScrollRestoration, type RouteObject } from "react-router"
 import Portfolio from "../App"
 import ProjectCollectionPage from "../ProjectCollectionPage"
 import { ProjectTitle } from "../ProjectSection"
@@ -26,21 +26,25 @@ function NotFound() {
   )
 }
 
-export const router = createBrowserRouter(
-  [
-    {
-      path: "/",
-      Component: PortfolioLayout,
-      children: [
-        { index: true, Component: Portfolio },
-        { path: PROJECTS_PATH, Component: ProjectCollectionPage },
-        ...Object.values(PROJECT_COLLECTIONS).map(({ id }) => ({
-          path: `${PROJECTS_PATH}/${id}`,
-          loader: () => redirect(projectCollectionPath(id)),
-        })),
-        { path: "*", Component: NotFound },
-      ],
-    },
-  ],
-  { basename: new URL(import.meta.env.BASE_URL, window.location.href).pathname },
-)
+const routes: RouteObject[] = [
+  {
+    path: "/",
+    Component: PortfolioLayout,
+    children: [
+      { index: true, Component: Portfolio },
+      { path: PROJECTS_PATH, Component: ProjectCollectionPage },
+      ...Object.values(PROJECT_COLLECTIONS).map(({ id }) => ({
+        path: `${PROJECTS_PATH}/${id}`,
+        loader: () => redirect(projectCollectionPath(id)),
+      })),
+      { path: "*", Component: NotFound },
+    ],
+  },
+]
+
+// File URLs can change their fragment without navigating to a different file.
+export const router = import.meta.env.MODE === "standalone-html"
+  ? createHashRouter(routes)
+  : createBrowserRouter(routes, {
+      basename: new URL(import.meta.env.BASE_URL, window.location.href).pathname,
+    })
